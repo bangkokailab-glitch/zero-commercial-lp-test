@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="description" content="株式会社ZEROのLP制作専用お問い合わせフォーム。制作プラン、オプション、公開希望時期をお選びいただけます。">
+<title>LP制作専用お問い合わせ｜株式会社ZERO｜確定版テスト</title>
+<link rel="stylesheet" href="contact-lp-test.css?v=1">
+<script defer src="contact-lp-test.js?v=1"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner"><a href="ai-rewrite-before-merge-20261030.html" aria-label="株式会社ZERO LP制作ページへ戻る"><img src="../../site-preview/wp-content/themes/zero/img/common/sp/logo.svg" width="420" height="98" alt="株式会社ZERO"></a></div>
+</header>
+<main class="contact-page">
+  <div class="contact-title"><img src="../../site-preview/wp-content/themes/zero/img/ttl/contact.png" alt="CONTACT お問合せ" width="290" height="132"><h1>LP制作専用お問い合わせ</h1></div>
+  <div id="input-screen">
+    <section class="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">LP制作の料金</h2>
+      <div class="pricing-table-wrap"><table class="pricing-table"><caption class="sr-only">LP制作プランと料金。金額は税別です。</caption><thead><tr><th scope="col">プラン</th><th scope="col">対応端末</th><th scope="col">制作料金</th></tr></thead><tbody>
+        <tr><th scope="row"><a href="#plan" data-plan-choice="dual">PC＋スマホプラン</a></th><td>PC・スマートフォンの両方</td><td><strong>30万円</strong><span>（税別）</span></td></tr>
+        <tr><th scope="row"><a href="#plan" data-plan-choice="single">片方のみのプラン</a></th><td>PCまたはスマートフォン</td><td><strong>27万円</strong><span>（税別）</span></td></tr>
+      </tbody></table></div>
+      <dl class="plan-common">
+        <div><dt>両プラン共通</dt><dd>企画構成・原稿編集・デザイン・構築</dd></div>
+        <div><dt>お客様にお願いすること</dt><dd>原稿の最終編集・内容確認（お客様責任）</dd></div>
+        <div><dt>料金に含まれる修正</dt><dd><ul><li>ファーストビュー（CVエリア）：3回</li><li>下層ページ：2回</li><li>原稿挿入後の文面修正：2回</li></ul><p>当社の誤りに起因する修正は、修正回数に含みません。規定回数を超える修正は、有料の追加修正をご利用いただけます。</p></dd></div>
+      </dl>
+      <p class="pricing-note">オプションをご希望の場合は、下のフォームでお選びください。</p>
+    </section>
+    <p class="main-lead">LPの制作プランやオプション、公開の希望時期をお選びください。<br class="desktop-break">まだ決まっていない内容は、ご相談しながら整理できます。</p>
+    <p class="required-note"><span class="required">必須</span>の項目は、必ずご入力・ご選択ください。</p>
+    <noscript><p class="notice">フォームの選択と確認にはJavaScriptを有効にしてください。このテストページからは送信されません。</p></noscript>
+    <form id="lp-contact-form" action="#" method="post">
+      <section class="form-section" aria-labelledby="plan-section-title">
+        <h2 id="plan-section-title">ご希望の制作プラン</h2>
+        <div class="form-row" id="plan"><div class="row-label" id="plan-label">制作プラン<span class="required">必須</span></div><div class="row-content">
+          <fieldset class="choice-group" aria-labelledby="plan-label"><legend class="sr-only">制作プラン</legend><div class="choice-grid two-columns">
+            <label class="choice-card plan-choice"><input type="radio" name="plan" value="dual" required><span class="choice-body"><span class="choice-title">PC＋スマホプラン</span><span class="choice-price">30万円<span>（税別）</span></span><span class="choice-description">PC・スマートフォンの両方に対応</span></span></label>
+            <label class="choice-card plan-choice"><input type="radio" name="plan" value="single" required><span class="choice-body"><span class="choice-title">片方のみのプラン</span><span class="choice-price">27万円<span>（税別）</span></span><span class="choice-description">PCまたはスマートフォンのどちらかに対応</span></span></label>
+          </div></fieldset>
+          <p class="field-help">どちらも企画構成・原稿編集・デザイン・構築を含みます。原稿の最終編集・内容確認（お客様責任）は、お客様にお願いします。</p>
+          <fieldset id="single-device" class="device-choice" hidden disabled><legend>対応する端末<span class="required">必須</span></legend><div class="choice-grid two-columns">
+            <label class="choice-card compact"><input type="radio" name="device" value="sp"><span class="choice-body">スマートフォンのみ</span></label>
+            <label class="choice-card compact"><input type="radio" name="device" value="pc"><span class="choice-body">PCのみ</span></label>
+          </div></fieldset>
+        </div></div>
+        <div class="form-row"><label class="row-label" for="launch">LP公開の希望時期<span class="required">必須</span></label><div class="row-content"><select id="launch" name="launch" required><option value="">選択してください</option><option>1か月後</option><option>2か月後</option><option>3か月以内</option><option>相談して決めたい</option></select></div></div>
+      </section>
+
+      <section class="form-section" aria-labelledby="options-title">
+        <h2 id="options-title">ご希望のオプション<span class="heading-note">複数選択可・任意</span></h2>
+        <div class="options-panel"><p class="section-help" id="options-help">気になるものをすべてお選びください。選択した内容をもとに、必要な範囲をご相談できます。金額はすべて税別です。</p>
+          <fieldset class="choice-group" aria-describedby="options-help"><legend>LP制作・公開に関するオプション</legend><div class="choice-grid two-columns option-grid">
+            <label class="choice-card"><input type="checkbox" name="options" value="worksheet"><span class="choice-body"><span class="choice-title">ワークシート入力サポート</span><span class="choice-price">5万円</span><span class="choice-description">詳細なヒアリングから、ワークシートに入力すべき情報を整理します。</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="writing"><span class="choice-body"><span class="choice-title">原稿執筆代行</span><span class="choice-price">5万円</span><span class="choice-description">原稿の最終編集・内容確認は、お客様の責任でお願いします。</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="revision-ticket"><span class="choice-body"><span class="choice-title">追加修正チケット</span><span class="choice-price">3万円／3回</span><span class="choice-description">初回発注時のみ。後日購入は5万円／3回、通常の追加修正は1回2万円。チケットの有効期限はデザイン確定から1年間です。当社の誤りに起因する修正は、回数に含みません。</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="single-revision"><span class="choice-body"><span class="choice-title">単発の追加修正</span><span class="choice-price">2万円／1回</span><span class="choice-description">規定回数を超える修正をご希望の場合。当社の誤りに起因する修正は、修正回数に含みません。</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="ab-pattern"><span class="choice-body"><span class="choice-title">ABテスト用パターン納品</span><span class="choice-price">3万円</span><span class="choice-description">ファーストビュー・アクション動線のパターンを納品します。</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="form"><span class="choice-body"><span class="choice-title">申し込みフォーム構築</span><span class="choice-price">3万円</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="cart"><span class="choice-body"><span class="choice-title">ショッピングカート実装</span><span class="choice-price">3万円〜</span><span class="choice-description">内容によってお見積もりします。</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="analytics"><span class="choice-body"><span class="choice-title">アクセス解析・タグマネージャー設定</span><span class="choice-price">1万円</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="heatmap"><span class="choice-body"><span class="choice-title">ヒートマップツール導入・初期設定</span><span class="choice-price">3万円</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="banner"><span class="choice-body"><span class="choice-title">広告用バナー制作</span><span class="choice-price">1個 5,000円</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="banner-resize"><span class="choice-body"><span class="choice-title">広告用バナーのサイズ違い制作</span><span class="choice-price">1個 1,000円</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="ads"><span class="choice-body"><span class="choice-title">月額広告運用代行</span><span class="choice-price">月額5万円 または 広告費の20％</span><span class="choice-description">広告費25万円以下は一律5万円、25万円超は20％。初期費用は1媒体5万円。3か月から。広告費は別途必要です。</span></span></label>
+          </div></fieldset>
+          <fieldset class="choice-group operation-options"><legend>その他の制作・公開後の相談</legend><div class="choice-grid two-columns option-grid">
+            <label class="choice-card"><input type="checkbox" name="options" value="article"><span class="choice-body"><span class="choice-title">記事LP制作</span><span class="choice-price">30万円〜</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="video"><span class="choice-body"><span class="choice-title">動画LP制作</span><span class="choice-price">38万円〜</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="line"><span class="choice-body"><span class="choice-title">LINE構築</span><span class="choice-price">10万円〜</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="manga"><span class="choice-body"><span class="choice-title">漫画制作</span><span class="choice-price">10万円〜</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="multilingual"><span class="choice-body"><span class="choice-title">多言語LP対応</span><span class="choice-price">20万円〜</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="seo"><span class="choice-body"><span class="choice-title">SEO記事制作・継続更新</span><span class="choice-price">個別お見積もり</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="sns"><span class="choice-body"><span class="choice-title">SNS投稿制作・運用</span><span class="choice-price">個別お見積もり</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="improvement"><span class="choice-body"><span class="choice-title">LP運用改善</span><span class="choice-price">月額10万円〜</span><span class="choice-description">3か月から。初期設定費は必要な範囲を確認してお見積もりします。</span></span></label>
+          </div></fieldset>
+          <div class="options-status"><p id="options-count" aria-live="polite">選択中：0件</p><button class="text-button" id="clear-options" type="button">オプションの選択を解除</button></div>
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="project-title">
+        <h2 id="project-title">制作したいLPについて</h2>
+        <div class="form-row"><div class="row-label" id="type-label">制作のご相談内容<span class="optional">任意</span></div><div class="row-content"><fieldset class="choice-group" aria-labelledby="type-label"><legend class="sr-only">制作のご相談内容</legend><div class="choice-grid two-columns">
+          <label class="choice-card compact"><input type="radio" name="project_type" value="新規のLPを制作したい"><span class="choice-body">新規のLPを制作したい</span></label><label class="choice-card compact"><input type="radio" name="project_type" value="既存のLPを改善・作り直したい"><span class="choice-body">既存のLPを改善・作り直したい</span></label>
+        </div></fieldset></div></div>
+        <div class="form-row"><div class="row-label" id="purpose-label">LPで獲得したい行動<span class="optional">任意</span></div><div class="row-content"><fieldset class="choice-group" aria-labelledby="purpose-label"><legend class="sr-only">LPで獲得したい行動</legend><div class="choice-grid two-columns">
+          <label class="choice-card compact"><input type="radio" name="purpose" value="お問い合わせ"><span class="choice-body">お問い合わせ</span></label><label class="choice-card compact"><input type="radio" name="purpose" value="予約"><span class="choice-body">予約</span></label><label class="choice-card compact"><input type="radio" name="purpose" value="商品購入"><span class="choice-body">商品購入</span></label><label class="choice-card compact"><input type="radio" name="purpose" value="資料請求"><span class="choice-body">資料請求</span></label><label class="choice-card compact"><input type="radio" name="purpose" value="相談して決めたい"><span class="choice-body">相談して決めたい</span></label>
+        </div></fieldset></div></div>
+        <div class="form-row"><label class="row-label" for="existing-url">現在のLP・サイトURL<span class="optional">任意</span></label><div class="row-content"><input type="url" id="existing-url" name="existing_url" inputmode="url" autocomplete="url" placeholder="https://example.com/"><p class="field-help">既存のLPや、ご紹介する商品・サービスのページがあればご入力ください。</p></div></div>
+        <div class="form-row"><label class="row-label" for="product">商品・サービスについて<span class="optional">任意</span></label><div class="row-content"><textarea id="product" name="product" rows="4" maxlength="3000" placeholder="業種、商品・サービス名、どのようなお客様に届けたいかなど"></textarea></div></div>
+        <div class="form-row"><div class="row-label" id="copy-label">原稿・商品情報の準備状況<span class="optional">任意</span></div><div class="row-content"><fieldset class="choice-group" aria-labelledby="copy-label"><legend class="sr-only">原稿・商品情報の準備状況</legend><div class="choice-grid two-columns">
+          <label class="choice-card compact"><input type="radio" name="copy_status" value="参考になる原稿や資料がある"><span class="choice-body">参考になる原稿や資料がある</span></label><label class="choice-card compact"><input type="radio" name="copy_status" value="情報の整理から相談したい"><span class="choice-body">情報の整理から相談したい</span></label>
+        </div></fieldset><p class="field-help">原稿執筆代行をご希望の場合は、オプションでお選びください。原稿の最終編集・内容確認（お客様責任）は、お客様にお願いします。</p></div></div>
+        <div class="form-row"><div class="row-label" id="material-label">写真・画像素材の準備状況<span class="optional">任意</span></div><div class="row-content"><fieldset class="choice-group" aria-labelledby="material-label"><legend class="sr-only">写真・画像素材の準備状況</legend><div class="choice-grid two-columns">
+          <label class="choice-card compact"><input type="radio" name="material_status" value="使いたい写真・画像がある"><span class="choice-body">使いたい写真・画像がある</span></label><label class="choice-card compact"><input type="radio" name="material_status" value="素材について相談したい"><span class="choice-body">素材について相談したい</span></label>
+        </div></fieldset></div></div>
+        <div class="form-row"><label class="row-label" for="message">その他のご希望・ご相談<span class="optional">任意</span></label><div class="row-content"><textarea id="message" name="message" rows="5" maxlength="5000" placeholder="制作したいイメージや、ご不明な点などをご入力ください。"></textarea></div></div>
+      </section>
+
+      <section class="form-section" aria-labelledby="details-title">
+        <h2 id="details-title">お客様について</h2>
+        <div class="form-row"><label class="row-label" for="company">会社名・屋号<span class="required">必須</span></label><div class="row-content"><input type="text" id="company" name="company" autocomplete="organization" maxlength="150" required placeholder="株式会社〇〇／〇〇商店"><p class="field-help">個人の方は「個人」とご入力ください。</p></div></div>
+        <div class="form-row"><label class="row-label" for="name">お名前<span class="required">必須</span></label><div class="row-content"><input type="text" id="name" name="name" autocomplete="name" maxlength="100" required placeholder="山田 太郎"></div></div>
+        <div class="form-row"><label class="row-label" for="email">メールアドレス<span class="required">必須</span></label><div class="row-content"><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="example@company.co.jp"></div></div>
+        <div class="form-row"><label class="row-label" for="phone">電話番号<span class="optional">任意</span></label><div class="row-content"><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="03-1234-5678"></div></div>
+      </section>
+      <div class="form-actions"><p class="preview-note">このフォームは確定版テスト用です。入力内容の確認までお試しいただけます。送信は行われません。</p><button type="submit" class="primary-button">入力内容を確認する<span aria-hidden="true">›</span></button></div>
+    </form>
+  </div>
+
+  <section id="confirmation-screen" class="confirmation" aria-labelledby="confirmation-title" hidden>
+    <h2 id="confirmation-title" tabindex="-1">お問い合わせ内容の確認</h2>
+    <p>選択・入力した内容をご確認ください。</p>
+    <dl id="confirmation-list"></dl>
+    <p class="preview-note">このフォームは確定版テスト用です。内容は送信されていません。</p>
+    <button id="edit-button" type="button" class="primary-button secondary-button">入力内容を修正する</button>
+  </section>
+  <p class="return-link"><a href="ai-rewrite-before-merge-20261030.html">LP制作ページに戻る</a></p>
+</main>
+<footer class="site-footer"><p>株式会社ZERO</p><small>© ZERO Co., Ltd.</small></footer>
+</body>
+</html>

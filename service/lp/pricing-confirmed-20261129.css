@@ -1,0 +1,41 @@
+/* Confirmed test pricing: two device plans and shared production terms. */
+#price #pricing-final-b .pcf-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0 36px}
+#price #pricing-final-b .pcf-plan-card{display:flex;flex-direction:column;margin:0;padding:0 24px 24px;border:1px solid #d3d3d3;background:#fff;text-align:center;min-width:0}
+#price #pricing-final-b .pcf-plan-card>h5{margin:0 -24px 22px;padding:20px 12px;background:#272727;color:#fff;font-family:var(--zero-shingo-bold);font-size:24px;line-height:1.5;text-align:center}
+#price #pricing-final-b .pcf-plan-price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:0 0 14px;line-height:1.3;color:#ed6411}
+#price #pricing-final-b .pcf-plan-price>strong{font-family:var(--zero-shingo-bold);font-size:58px;line-height:1.2}
+#price #pricing-final-b .pcf-plan-price>strong>span{font-size:28px}
+#price #pricing-final-b .pcf-plan-price>small{color:#252120;font-size:14px}
+#price #pricing-final-b .pcf-plan-card>p:not(.pcf-plan-price){margin:0 0 22px;font-size:17px;line-height:1.8;text-align:left}
+#price #pricing-final-b a.pcf-plan-cta{display:block;margin-top:auto;padding:15px 12px;background:#ed6411;color:#fff;font-family:var(--zero-shingo-bold);font-size:17px;line-height:1.5;text-align:center;text-decoration:none;border-radius:5px}
+#price #pricing-final-b a.pcf-plan-cta:hover{background:#c84b00}
+#price #pricing-final-b a.pcf-plan-cta:focus-visible{outline:3px solid #20aebd;outline-offset:4px}
+#price #pricing-final-b .pcf-table-heading{margin:32px 0 14px;padding:0;font-family:var(--zero-shingo-bold);font-size:22px;line-height:1.5;text-align:left}
+#price #pricing-final-b .pcf-common-table,#price #pricing-final-b .pcf-options-table{width:100%;min-width:0;table-layout:fixed;font-size:16px;line-height:1.8}
+#price #pricing-final-b .pcf-common-table th{width:30%}
+#price #pricing-final-b .pcf-common-table th,#price #pricing-final-b .pcf-common-table td,#price #pricing-final-b .pcf-options-table th,#price #pricing-final-b .pcf-options-table td{padding:16px;font-size:inherit;overflow-wrap:anywhere}
+#price #pricing-final-b .pcf-options-table th:first-child{width:26%}
+#price #pricing-final-b .pcf-options-table th:nth-child(2){width:25%}
+#price #pricing-final-b .pcf-options-table td:nth-child(2){color:#d75a0d;font-family:var(--zero-shingo-bold);font-size:16px;white-space:normal}
+#price #pricing-final-b .pcf-options-table td>span{display:block}
+#price #pricing-final-b .pcf-revision-table td{font-family:var(--zero-shingo-bold);font-size:20px;text-align:center}
+@media(max-width:767px){
+ #price #pricing-final-b .pcf-plan-grid{grid-template-columns:1fr;gap:20px;margin:20px 0 28px}
+ #price #pricing-final-b .pcf-plan-card{padding:0 20px 20px}
+ #price #pricing-final-b .pcf-plan-card>h5{margin:0 -20px 18px;padding:17px 10px;font-size:22px}
+ #price #pricing-final-b .pcf-plan-price>strong{font-size:52px}
+ #price #pricing-final-b .pcf-plan-price>strong>span{font-size:26px}
+ #price #pricing-final-b .pcf-plan-card>p:not(.pcf-plan-price){font-size:16px}
+ #price #pricing-final-b .pcf-table-heading{font-size:20px;margin-top:28px}
+ #price #pricing-final-b .pcf-common-table,#price #pricing-final-b .pcf-options-table{display:block;font-size:16px}
+ #price #pricing-final-b .pcf-common-table tbody,#price #pricing-final-b .pcf-options-table tbody{display:block}
+ #price #pricing-final-b .pcf-common-table tr,#price #pricing-final-b .pcf-options-table tr{display:block;margin:0 0 16px;border:1px solid #d3d3d3}
+ #price #pricing-final-b .pcf-common-table th,#price #pricing-final-b .pcf-common-table td,#price #pricing-final-b .pcf-options-table th,#price #pricing-final-b .pcf-options-table td{display:block;position:static;width:auto!important;min-width:0;max-width:none;padding:13px 15px;border:0;box-shadow:none;text-align:left}
+ #price #pricing-final-b .pcf-options-table thead{display:none}
+ #price #pricing-final-b .pcf-options-table td:nth-child(2){border-bottom:1px solid #e4e0db;background:#fff4e9;font-size:18px}
+ #price #pricing-final-b .pcf-revision-table tr{display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:stretch}
+ #price #pricing-final-b .pcf-revision-table td{display:grid;place-items:center;text-align:center;font-size:20px;padding:12px 6px}
+}
+
+/* Keep the single-device price condition readable beside the updated CTA price. */
+.cta.cta-offer--gold .offer-proposal__note > .pcf-offer-condition{white-space:normal}
