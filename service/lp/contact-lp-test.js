@@ -8,8 +8,8 @@
   const confirmationScreen = document.getElementById('confirmation-screen');
   const confirmationList = document.getElementById('confirmation-list');
   const planLabel = {
-    dual: 'PC＋スマホプラン：30万円（税別）',
-    single: '片方のみのプラン：27万円（税別）'
+    dual: 'PC＋スマホLP制作プラン：30万円（税別）',
+    single: '片方のみのLP制作プラン：27万円（税別）'
   };
   // Read the displayed option text so the confirmation always matches the price cards.
   const optionLabels = Object.fromEntries(optionInputs.map(input => {

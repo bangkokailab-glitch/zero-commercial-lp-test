@@ -8,7 +8,7 @@
 <meta name="description" content="株式会社ZEROのLP制作専用お問い合わせフォーム。制作プラン、オプション、公開希望時期をお選びいただけます。">
 <title>LP制作専用お問い合わせフォーム｜コンテンツマーケティング×ランディングページ制作。株式会社ZERO</title>
 <link rel="stylesheet" href="contact-lp-test.css?v=3">
-<script defer src="contact-lp-test.js?v=1"></script>
+<script defer src="contact-lp-test.js?v=2"></script>
 </head>
 <body>
 <header class="site-header">
@@ -21,19 +21,6 @@
   <div class="contact-title"><img src="../../site-preview/wp-content/themes/zero/img/ttl/contact.png" alt="CONTACT お問合せ" width="290" height="132"></div>
   <div id="input-screen">
     <p class="proposal-lead">フォームに入力・送信いただいた後、弊社よりヒアリングを行い、<br class="desktop-break">LP構成案とラフデザインを無料でご提案します。</p>
-    <section class="pricing" aria-labelledby="pricing-title">
-      <h2 id="pricing-title">LP制作の料金</h2>
-      <div class="pricing-table-wrap"><table class="pricing-table"><caption class="sr-only">LP制作プランと料金。金額は税別です。</caption><thead><tr><th scope="col">プラン</th><th scope="col">対応端末</th><th scope="col">制作料金</th></tr></thead><tbody>
-        <tr><th scope="row"><a href="#plan" data-plan-choice="dual">PC＋スマホプラン</a></th><td>PC・スマートフォンの両方</td><td><strong>30万円</strong><span>（税別）</span></td></tr>
-        <tr><th scope="row"><a href="#plan" data-plan-choice="single">片方のみのプラン</a></th><td>PCまたはスマートフォン</td><td><strong>27万円</strong><span>（税別）</span></td></tr>
-      </tbody></table></div>
-      <dl class="plan-common">
-        <div><dt>両プラン共通</dt><dd>企画構成・原稿編集・デザイン・構築</dd></div>
-        <div><dt>お客様にお願いすること</dt><dd>原稿の最終編集・内容確認（お客様責任）</dd></div>
-        <div><dt>料金に含まれる修正</dt><dd><ul><li>ファーストビュー（CVエリア）：3回</li><li>下層ページ：2回</li><li>原稿挿入後の文面修正：2回</li></ul><p>当社の誤りに起因する修正は、修正回数に含みません。規定回数を超える修正は、有料の追加修正をご利用いただけます。</p></dd></div>
-      </dl>
-      <p class="pricing-note">オプションをご希望の場合は、下のフォームでお選びください。</p>
-    </section>
     <p class="main-lead">LPの制作プランやオプション、公開の希望時期をお選びください。<br class="desktop-break">まだ決まっていない内容は、ご相談しながら整理できます。</p>
     <p class="required-note"><span class="required">必須</span>の項目は、必ずご入力・ご選択ください。</p>
     <noscript><p class="notice">フォームの選択と確認にはJavaScriptを有効にしてください。このテストページからは送信されません。</p></noscript>
@@ -41,15 +28,19 @@
       <section class="form-section" aria-labelledby="plan-section-title">
         <h2 id="plan-section-title">ご希望の制作プラン</h2>
         <div class="form-row" id="plan"><div class="row-label" id="plan-label">制作プラン<span class="required">必須</span></div><div class="row-content">
-          <fieldset class="choice-group" aria-labelledby="plan-label"><legend class="sr-only">制作プラン</legend><div class="choice-grid two-columns">
-            <label class="choice-card plan-choice"><input type="radio" name="plan" value="dual" required><span class="choice-body"><span class="choice-title">PC＋スマホプラン</span><span class="choice-price">30万円<span>（税別）</span></span><span class="choice-description">PC・スマートフォンの両方に対応</span></span></label>
-            <label class="choice-card plan-choice"><input type="radio" name="plan" value="single" required><span class="choice-body"><span class="choice-title">片方のみのプラン</span><span class="choice-price">27万円<span>（税別）</span></span><span class="choice-description">PCまたはスマートフォンのどちらかに対応</span></span></label>
+          <fieldset class="choice-group" aria-labelledby="plan-label" aria-describedby="plan-common"><legend class="sr-only">制作プラン</legend><div class="choice-grid two-columns">
+            <label class="choice-card plan-choice"><input type="radio" name="plan" value="dual" required><span class="choice-body"><span class="choice-title">PC＋スマホLP制作プラン</span><span class="choice-price">30万円<span>（税別）</span></span><span class="choice-description">PC・スマートフォンの両方に対応</span></span></label>
+            <label class="choice-card plan-choice"><input type="radio" name="plan" value="single" required><span class="choice-body"><span class="choice-title">片方のみのLP制作プラン</span><span class="choice-price">27万円<span>（税別）</span></span><span class="choice-description">PCまたはスマートフォンのどちらかに対応</span></span></label>
           </div></fieldset>
-          <p class="field-help">どちらも企画構成・原稿編集・デザイン・構築を含みます。原稿の最終編集・内容確認（お客様責任）は、お客様にお願いします。</p>
           <fieldset id="single-device" class="device-choice" hidden disabled><legend>対応する端末<span class="required">必須</span></legend><div class="choice-grid two-columns">
             <label class="choice-card compact"><input type="radio" name="device" value="sp"><span class="choice-body">スマートフォンのみ</span></label>
             <label class="choice-card compact"><input type="radio" name="device" value="pc"><span class="choice-body">PCのみ</span></label>
           </div></fieldset>
+          <dl class="plan-common" id="plan-common">
+            <div><dt>両プラン共通</dt><dd>企画構成・原稿編集・デザイン・構築</dd></div>
+            <div><dt>お客様にお願いすること</dt><dd>原稿の最終編集・内容確認（お客様責任）</dd></div>
+            <div><dt>料金に含まれる修正</dt><dd><ul><li>ファーストビュー（CVエリア） 3回</li><li>下層ページ 2回</li><li>原稿挿入後の文面修正 2回</li></ul><p>当社の誤りに起因する修正は、修正回数に含みません。規定回数を超える修正は、有料の追加修正をご利用いただけます。</p></dd></div>
+          </dl>
         </div></div>
         <div class="form-row"><label class="row-label" for="launch">LP公開の希望時期<span class="required">必須</span></label><div class="row-content"><select id="launch" name="launch" required><option value="">選択してください</option><option>1か月後</option><option>2か月後</option><option>3か月以内</option><option>相談して決めたい</option></select></div></div>
       </section>
