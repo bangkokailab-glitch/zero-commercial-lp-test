@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="description" content="株式会社ZEROのLP制作専用お問い合わせフォーム。制作プラン、オプション、公開希望時期をお選びいただけます。">
 <title>LP制作専用お問い合わせフォーム｜コンテンツマーケティング×ランディングページ制作。株式会社ZERO</title>
-<link rel="stylesheet" href="contact-lp-test.css?v=2">
+<link rel="stylesheet" href="contact-lp-test.css?v=3">
 <script defer src="contact-lp-test.js?v=1"></script>
 </head>
 <body>
@@ -20,6 +20,7 @@
 <main class="contact-page">
   <div class="contact-title"><img src="../../site-preview/wp-content/themes/zero/img/ttl/contact.png" alt="CONTACT お問合せ" width="290" height="132"></div>
   <div id="input-screen">
+    <p class="proposal-lead">フォームに入力・送信いただいた後、弊社よりヒアリングを行い、<br class="desktop-break">LP構成案とラフデザインを無料でご提案します。</p>
     <section class="pricing" aria-labelledby="pricing-title">
       <h2 id="pricing-title">LP制作の料金</h2>
       <div class="pricing-table-wrap"><table class="pricing-table"><caption class="sr-only">LP制作プランと料金。金額は税別です。</caption><thead><tr><th scope="col">プラン</th><th scope="col">対応端末</th><th scope="col">制作料金</th></tr></thead><tbody>
@@ -110,7 +111,7 @@
         <div class="form-row"><label class="row-label" for="email">メールアドレス<span class="required">必須</span></label><div class="row-content"><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="example@company.co.jp"></div></div>
         <div class="form-row"><label class="row-label" for="phone">電話番号<span class="optional">任意</span></label><div class="row-content"><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="03-1234-5678"></div></div>
       </section>
-      <div class="form-actions"><p class="preview-note">このフォームは確定版テスト用です。入力内容の確認までお試しいただけます。送信は行われません。</p><button type="submit" class="primary-button">入力内容を確認する<span aria-hidden="true">›</span></button></div>
+      <div class="form-actions"><button type="submit" class="primary-button">入力内容を確認する<span aria-hidden="true">›</span></button></div>
     </form>
   </div>
 
@@ -122,6 +123,6 @@
     <button id="edit-button" type="button" class="primary-button secondary-button">入力内容を修正する</button>
   </section>
 </main>
-<footer class="site-footer"><p>株式会社ZERO</p><small>© ZERO Co., Ltd.</small></footer>
+<footer id="footer" class="site-footer"><div id="copyright">Copyright（c）2026　株式会社ZERO　All rights reserved.</div></footer>
 </body>
 </html>
