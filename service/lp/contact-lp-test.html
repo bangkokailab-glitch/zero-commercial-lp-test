@@ -8,7 +8,7 @@
 <meta name="description" content="株式会社ZEROのLP制作専用お問い合わせフォーム。制作プラン、オプション、公開希望時期をお選びいただけます。">
 <title>LP制作専用お問い合わせフォーム｜コンテンツマーケティング×ランディングページ制作。株式会社ZERO</title>
 <link rel="stylesheet" href="contact-lp-test.css?v=3">
-<script defer src="contact-lp-test.js?v=2"></script>
+<script defer src="contact-lp-test.js?v=3"></script>
 </head>
 <body>
 <header class="site-header">
@@ -20,7 +20,8 @@
 <main class="contact-page">
   <div class="contact-title"><img src="../../site-preview/wp-content/themes/zero/img/ttl/contact.png" alt="CONTACT お問合せ" width="290" height="132"></div>
   <div id="input-screen">
-    <p class="proposal-lead">フォームに入力・送信いただいた後、弊社よりヒアリングを行い、<br class="desktop-break">LP構成案とラフデザインを無料でご提案します。</p>
+    <p class="proposal-lead">フォームからお問い合わせいただいた後、ヒアリングフォームへのご回答と打ち合わせを通じて、<br class="desktop-break">LP初期構成案とファーストビューのラフデザイン1案を無料でご提案します。</p>
+    <p class="main-lead">無料提案は、当社へのLP制作をご検討の方が対象です。ヒアリングで必要な情報が揃ってから作成します。</p>
     <p class="main-lead">LPの制作プランやオプション、公開の希望時期をお選びください。<br class="desktop-break">まだ決まっていない内容は、ご相談しながら整理できます。</p>
     <p class="required-note"><span class="required">※必須</span>の項目は、必ずご入力・ご選択ください。</p>
     <noscript><p class="notice">フォームの選択と確認にはJavaScriptを有効にしてください。このテストページからは送信されません。</p></noscript>
@@ -37,42 +38,43 @@
             <label class="choice-card compact"><input type="radio" name="device" value="pc"><span class="choice-body">PCのみ</span></label>
           </div></fieldset>
           <dl class="plan-common" id="plan-common">
-            <div><dt>両プラン共通</dt><dd>企画構成・原稿編集・デザイン・構築</dd></div>
+            <div><dt>両プラン共通</dt><dd>企画構成・原稿編集・デザイン・構築。ご提供いただいた情報や原稿をもとに、掲載内容・伝える順番・文章を整えます。原稿を新たに書く作業は、5万円の原稿執筆代行オプションです。</dd></div>
             <div><dt>お客様にお願いすること</dt><dd>原稿の最終編集・内容確認（お客様責任）</dd></div>
-            <div><dt>料金に含まれる修正</dt><dd><ul><li>ファーストビュー（CVエリア） 3回</li><li>下層ページ 2回</li><li>原稿挿入後の文面修正 2回</li></ul><p>当社の誤りに起因する修正は、修正回数に含みません。規定回数を超える修正は、有料の追加修正をご利用いただけます。</p></dd></div>
+            <div><dt>料金に含まれる修正</dt><dd><ul><li>ファーストビュー（CVエリア） 3回</li><li>下層ページ 2回</li><li>原稿挿入後の文面修正 2回</li></ul><p>当社の誤りに起因する修正は、修正回数に含みません。規定回数を超える修正は、有料の追加修正をご利用いただけます。確定済みの構成・デザインの全面的な作り直しや制作範囲の追加は、費用とスケジュールを事前にご相談します。</p></dd></div>
+            <div><dt>制作範囲と費用</dt><dd>制作量・納期・必要な機能・納品物の範囲を確認し、ご契約前にお見積書で明確にします。有料素材、サーバー・ドメイン、外部サービス・ツール等の利用料は別途です。</dd></div>
           </dl>
         </div></div>
-        <div class="form-row"><label class="row-label" for="launch">LP公開の希望時期<span class="required">※必須</span></label><div class="row-content"><select id="launch" name="launch" required><option value="">選択してください</option><option>1ヶ月以内</option><option>2ヶ月以内</option><option>3ヶ月以内</option><option>相談して決めたい</option></select></div></div>
+        <div class="form-row"><label class="row-label" for="launch">LP公開の希望時期<span class="required">※必須</span></label><div class="row-content"><select id="launch" name="launch" required><option value="">選択してください</option><option>1ヶ月以内</option><option>2ヶ月以内</option><option>3ヶ月以内</option><option>相談して決めたい</option></select><p class="field-help">公開時期のご希望をお選びください。実際の日程は、必要な工程を確認したうえでご案内します。</p></div></div>
       </section>
 
       <section class="form-section" aria-labelledby="options-title">
         <h2 id="options-title">ご希望のオプション<span class="heading-note">複数選択可・任意</span></h2>
-        <div class="options-panel"><p class="section-help" id="options-help">気になるものをすべてお選びください。選択した内容をもとに、必要な範囲をご相談できます。金額はすべて税別です。</p>
+        <div class="options-panel"><p class="section-help" id="options-help">気になるものをすべてお選びください。選択した内容をもとに、必要な範囲をご相談できます。金額はすべて税別です。外部サービス・ツールの利用料は別途です。</p>
           <fieldset class="choice-group" aria-describedby="options-help"><legend>LP制作・公開に関するオプション</legend><div class="choice-grid two-columns option-grid">
             <label class="choice-card"><input type="checkbox" name="options" value="worksheet"><span class="choice-body"><span class="choice-title">ワークシート入力サポート</span><span class="choice-price">5万円</span><span class="choice-description">詳細なヒアリングから、ワークシートに入力すべき情報を整理します。</span></span></label>
-            <label class="choice-card"><input type="checkbox" name="options" value="writing"><span class="choice-body"><span class="choice-title">原稿執筆代行</span><span class="choice-price">5万円</span><span class="choice-description">原稿の最終編集・内容確認は、お客様の責任でお願いします。</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="writing"><span class="choice-body"><span class="choice-title">原稿執筆代行</span><span class="choice-price">5万円</span><span class="choice-description">企画構成に沿って原稿を執筆します。原稿の最終編集・内容確認は、お客様の責任でお願いします。</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="revision-ticket"><span class="choice-body"><span class="choice-title">追加修正チケット</span><span class="choice-price">3万円／3回</span><span class="choice-description">初回発注時のみ。後日購入は5万円／3回、通常の追加修正は1回2万円。チケットの有効期限はデザイン確定から1年間です。当社の誤りに起因する修正は、回数に含みません。</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="single-revision"><span class="choice-body"><span class="choice-title">単発の追加修正</span><span class="choice-price">2万円／1回</span><span class="choice-description">規定回数を超える修正をご希望の場合。当社の誤りに起因する修正は、修正回数に含みません。</span></span></label>
-            <label class="choice-card"><input type="checkbox" name="options" value="ab-pattern"><span class="choice-body"><span class="choice-title">ABテスト用パターン納品</span><span class="choice-price">3万円</span><span class="choice-description">ファーストビュー・アクション動線のパターンを納品します。</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="ab-pattern"><span class="choice-body"><span class="choice-title">ABテスト用パターン納品</span><span class="choice-price">3万円</span><span class="choice-description">ファーストビュー・アクション動線のパターンを納品します。テストの設定・運用は別途です。</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="form"><span class="choice-body"><span class="choice-title">申し込みフォーム構築</span><span class="choice-price">3万円</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="cart"><span class="choice-body"><span class="choice-title">ショッピングカート実装</span><span class="choice-price">2万円〜</span><span class="choice-description">内容によってお見積もりします。</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="analytics"><span class="choice-body"><span class="choice-title">アクセス解析・タグマネージャー設定</span><span class="choice-price">1万円</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="heatmap"><span class="choice-body"><span class="choice-title">ヒートマップツール導入・初期設定</span><span class="choice-price">1万円</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="banner"><span class="choice-body"><span class="choice-title">広告用バナー制作</span><span class="choice-price">1個 5,000円</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="banner-resize"><span class="choice-body"><span class="choice-title">広告用バナーのサイズ違い制作</span><span class="choice-price">1個 1,000円</span></span></label>
-            <label class="choice-card"><input type="checkbox" name="options" value="ads"><span class="choice-body"><span class="choice-title">月額広告運用代行</span><span class="choice-price">月額5万円 または 広告費の20％</span><span class="choice-description">広告費25万円以下は一律5万円、25万円超は20％。初期費用は1媒体5万円。3か月から。広告費は別途必要です。</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="ads"><span class="choice-body"><span class="choice-title">月額広告運用代行</span><span class="choice-price">月額5万円 または 広告費の20％</span><span class="choice-description">広告費25万円以下は一律5万円、25万円超は20％。初期費用は1媒体5万円。3か月から。広告費は別途必要です。Google広告は1媒体、Instagram・Facebookは合わせてMeta広告1媒体として扱います。複数媒体の月額手数料はお見積書で明示します。</span></span></label>
           </div></fieldset>
           <fieldset class="choice-group operation-options"><legend>その他の制作・公開後の相談</legend><div class="choice-grid two-columns option-grid">
             <label class="choice-card"><input type="checkbox" name="options" value="article"><span class="choice-body"><span class="choice-title">記事LP制作</span><span class="choice-price">20万円〜</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="video"><span class="choice-body"><span class="choice-title">動画LP制作</span><span class="choice-price">20万円〜</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="line"><span class="choice-body"><span class="choice-title">LINE構築</span><span class="choice-price">3万円〜</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="manga"><span class="choice-body"><span class="choice-title">漫画制作</span><span class="choice-price">1万円〜</span></span></label>
-            <label class="choice-card"><input type="checkbox" name="options" value="multilingual"><span class="choice-body"><span class="choice-title">多言語LP対応</span><span class="choice-price">10万円〜</span></span></label>
+            <label class="choice-card"><input type="checkbox" name="options" value="multilingual"><span class="choice-body"><span class="choice-title">多言語LP対応</span><span class="choice-price">10万円〜</span><span class="choice-description">日本語LPの翻訳とネイティブチェックを行います。表示調整・デザイン変更・コーディング・追加市場調査は別途です。</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="seo"><span class="choice-body"><span class="choice-title">SEO記事制作・継続更新</span><span class="choice-price">個別お見積もり</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="sns"><span class="choice-body"><span class="choice-title">SNS投稿制作・運用</span><span class="choice-price">個別お見積もり</span></span></label>
             <label class="choice-card"><input type="checkbox" name="options" value="improvement"><span class="choice-body"><span class="choice-title">LP運用改善</span><span class="choice-price">月額3万円〜</span><span class="choice-description">3か月から。初期設定費は必要な範囲を確認してお見積もりします。</span></span></label>
           </div></fieldset>
-          <div class="options-status"><p id="options-count" aria-live="polite">選択中：0件</p><button class="text-button" id="clear-options" type="button">オプションの選択を解除</button></div>
+          <div class="options-status"><p id="options-count" aria-live="polite">選択中 0件</p><button class="text-button" id="clear-options" type="button">オプションの選択を解除</button></div>
         </div>
       </section>
 

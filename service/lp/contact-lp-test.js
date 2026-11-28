@@ -7,17 +7,17 @@
   const inputScreen = document.getElementById('input-screen');
   const confirmationScreen = document.getElementById('confirmation-screen');
   const confirmationList = document.getElementById('confirmation-list');
-  const planLabel = {
-    dual: 'PC＋スマホLP制作プラン：30万円（税別）',
-    single: '片方のみのLP制作プラン：27万円（税別）'
-  };
+  const planLabel = Object.fromEntries([...form.querySelectorAll('input[name="plan"]')].map(input => {
+    const card = input.closest('.choice-card');
+    return [input.value, `${card.querySelector('.choice-title').textContent.trim()} ${card.querySelector('.choice-price').textContent.trim()}`];
+  }));
   // Read the displayed option text so the confirmation always matches the price cards.
   const optionLabels = Object.fromEntries(optionInputs.map(input => {
     const card = input.closest('.choice-card');
     const title = card.querySelector('.choice-title').textContent.trim();
     const price = card.querySelector('.choice-price').textContent.trim();
     const description = card.querySelector('.choice-description')?.textContent.trim();
-    return [input.value, `${title}：${price}（税別）${description ? '。' + description : ''}`];
+    return [input.value, `${title} ${price}（税別）${description ? '。' + description : ''}`];
   }));
   function updatePlan() {
     const isSingle = form.querySelector('input[name="plan"]:checked')?.value === 'single';
@@ -26,7 +26,7 @@
     deviceGroup.querySelectorAll('input').forEach(input => { input.required = isSingle; });
   }
   function updateOptions() {
-    document.getElementById('options-count').textContent = `選択中：${optionInputs.filter(input => input.checked).length}件`;
+    document.getElementById('options-count').textContent = `選択中 ${optionInputs.filter(input => input.checked).length}件`;
   }
   form.querySelectorAll('input[name="plan"]').forEach(input => input.addEventListener('change', updatePlan));
   optionInputs.forEach(input => input.addEventListener('change', updateOptions));
@@ -75,8 +75,9 @@
     confirmationList.replaceChildren();
     appendRow('制作プラン', planLabel[data.get('plan')]);
     appendRow('対応端末', data.get('plan') === 'dual' ? 'PC・スマートフォンの両方' : data.get('device') === 'pc' ? 'PCのみ' : 'スマートフォンのみ');
-    appendRow('制作に含まれる内容', '企画構成・原稿編集・デザイン・構築。原稿の最終編集・内容確認はお客様の責任でお願いします。');
-    appendRow('料金に含まれる修正', 'ファーストビュー（CVエリア）：3回\n下層ページ：2回\n原稿挿入後の文面修正：2回\n当社の誤りに起因する修正は、修正回数に含みません。\n追加修正チケットは初回発注時3万円／3回、後日5万円／3回（税別）。通常の追加修正は1回2万円（税別）。チケットの有効期限はデザイン確定から1年間です。');
+    document.querySelectorAll('#plan-common > div').forEach(row => {
+      appendRow(row.querySelector('dt').textContent.trim(), row.querySelector('dd').innerText.trim());
+    });
     appendRow('LP公開の希望時期', data.get('launch'));
     const selectedOptions = data.getAll('options').map(value => optionLabels[value]).filter(Boolean);
     appendRow('ご希望のオプション', selectedOptions.length ? selectedOptions : '選択なし');

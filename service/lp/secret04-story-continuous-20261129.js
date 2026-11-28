@@ -49,7 +49,7 @@
         link.href = `#${detail.id}`;
         link.textContent = marker.textContent;
         link.dataset.pointOrigin = parseFloat(marker.style.getPropertyValue('--point-y'));
-        link.setAttribute('aria-label', `${heading?.textContent || ''}：${detail.querySelector('dt')?.textContent || ''}`);
+        link.setAttribute('aria-label', `${heading?.textContent || ''} ${detail.querySelector('dt')?.textContent || ''}`);
         marker.replaceWith(link);
       });
       strip.append(figure);
