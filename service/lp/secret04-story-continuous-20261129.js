@@ -48,12 +48,13 @@
         link.setAttribute('style', marker.getAttribute('style') || '');
         link.href = `#${detail.id}`;
         link.textContent = marker.textContent;
+        link.dataset.pointOrigin = parseFloat(marker.style.getPropertyValue('--point-y'));
         link.setAttribute('aria-label', `${heading?.textContent || ''}：${detail.querySelector('dt')?.textContent || ''}`);
         marker.replaceWith(link);
       });
       strip.append(figure);
       notes.append(row);
-      pieces.push({figure, row});
+      pieces.push({figure, row, details, markers: Array.from(figure.querySelectorAll('.story-point-marker'))});
     }
     story.append(strip, notes);
     // The legacy page binds smooth scrolling directly to every anchor. Handle these
@@ -74,19 +75,46 @@
       pending = false;
       if (matchMedia('(max-width: 768px)').matches) {
         notes.style.removeProperty('height');
-        pieces.forEach(({row}) => {row.style.removeProperty('top');row.style.removeProperty('min-height');});
+        pieces.forEach(({row, details, markers}) => {
+          row.style.removeProperty('top');row.style.removeProperty('min-height');
+          details.forEach(detail => detail.style.removeProperty('margin-top'));
+          markers.forEach(marker => marker.style.setProperty('--point-y', `${marker.dataset.pointOrigin}%`));
+        });
         return;
       }
-      const top = strip.getBoundingClientRect().top;
+      const stripBounds = strip.getBoundingClientRect();
+      if (!stripBounds.width || !stripBounds.height) return;
+      const top = stripBounds.top;
       let bottom = 0;
-      pieces.forEach(({figure, row}) => {
+      pieces.forEach(({figure, row, details, markers}) => {
         row.style.minHeight = '0';
+        details.forEach(detail => detail.style.removeProperty('margin-top'));
         const bounds = figure.getBoundingClientRect();
         const y = Math.max(bounds.top - top, bottom);
-        if (row.dataset.storyStep === '6' || row.dataset.storyStep === '10') {
-          row.style.minHeight = `${Math.max(0, bounds.bottom - top - y - 28)}px`;
-        }
         row.style.top = `${Math.round(y * 100) / 100}px`;
+        // Fit each explanation alongside its subject, reserving enough room for
+        // the remaining copy and the next part. Never stretch text with space-evenly.
+        const rowTop = row.getBoundingClientRect().top;
+        const sizes = details.map(detail => detail.getBoundingClientRect().height);
+        const firstTop = details[0].getBoundingClientRect().top - rowTop;
+        const tail = row.getBoundingClientRect().bottom - details.at(-1).getBoundingClientRect().bottom;
+        const available = Math.max(row.getBoundingClientRect().height, bounds.bottom - rowTop - 28);
+        let nextTop = firstTop;
+        details.forEach((detail, index) => {
+          const origin = Number(markers[index].dataset.pointOrigin);
+          const intended = bounds.top - rowTop + bounds.height * origin / 100 - 14;
+          const remaining = sizes.slice(index).reduce((sum, height) => sum + height, 0) + 24 * (sizes.length - index - 1);
+          const desired = Math.max(nextTop, Math.min(intended, available - tail - remaining));
+          const natural = detail.getBoundingClientRect().top - rowTop;
+          const gap = index ? 24 : 0;
+          detail.style.marginTop = `${Math.max(gap, gap + desired - natural)}px`;
+          const actual = detail.getBoundingClientRect().top - rowTop;
+          const aligned = (rowTop + actual + 14 - bounds.top) / bounds.height * 100;
+          // Small shifts are allowed within the same visual subject; do not move
+          // a label into an unrelated part of the LP just to force alignment.
+          markers[index].style.setProperty('--point-y', `${Math.max(origin - 6, Math.min(origin + 6, aligned))}%`);
+          nextTop = actual + sizes[index] + 24;
+        });
         bottom = y + row.getBoundingClientRect().height + 28;
       });
       notes.style.height = `${Math.ceil(Math.max(0, bottom - 28))}px`;
