@@ -2,11 +2,43 @@
   'use strict';
   const form = document.getElementById('lp-contact-form');
   if (!form) return;
+  // Recompute matching addresses before running native constraints, including autofill.
+  form.noValidate = true;
   const deviceGroup = document.getElementById('single-device');
   const optionInputs = [...form.querySelectorAll('input[name="options"]')];
   const inputScreen = document.getElementById('input-screen');
   const confirmationScreen = document.getElementById('confirmation-screen');
   const confirmationList = document.getElementById('confirmation-list');
+  const emailInput = document.getElementById('email');
+  const emailConfirmation = document.getElementById('email-confirm');
+  const emailConfirmationError = document.getElementById('email-confirm-error');
+  let showEmailConfirmationError = false;
+  function validateEmailConfirmation() {
+    const mismatch = emailConfirmation.value !== '' && emailInput.value.trim() !== emailConfirmation.value.trim();
+    emailConfirmation.setCustomValidity(mismatch ? 'メールアドレスが一致していません。同じメールアドレスをご入力ください。' : '');
+    const invalid = !emailConfirmation.validity.valid;
+    const showError = showEmailConfirmationError && invalid;
+    emailConfirmationError.hidden = !showError;
+    emailConfirmationError.textContent = !showError ? '' : emailConfirmation.validity.valueMissing
+      ? '確認用のメールアドレスをご入力ください。'
+      : emailConfirmation.validity.typeMismatch
+        ? 'メールアドレスの形式をご確認ください。'
+        : emailConfirmation.validationMessage;
+    if (showError) emailConfirmation.setAttribute('aria-invalid', 'true');
+    else emailConfirmation.removeAttribute('aria-invalid');
+  }
+  [emailInput, emailConfirmation].forEach(input => {
+    input.addEventListener('input', validateEmailConfirmation);
+    input.addEventListener('change', validateEmailConfirmation);
+  });
+  emailConfirmation.addEventListener('blur', () => {
+    showEmailConfirmationError = true;
+    validateEmailConfirmation();
+  });
+  emailConfirmation.addEventListener('invalid', () => {
+    showEmailConfirmationError = true;
+    validateEmailConfirmation();
+  });
   const planLabel = Object.fromEntries([...form.querySelectorAll('input[name="plan"]')].map(input => {
     const card = input.closest('.choice-card');
     return [input.value, `${card.querySelector('.choice-title').textContent.trim()} ${card.querySelector('.choice-price').textContent.trim()}`];
@@ -70,6 +102,7 @@
   }
   form.addEventListener('submit', event => {
     event.preventDefault();
+    validateEmailConfirmation();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     confirmationList.replaceChildren();
@@ -84,7 +117,7 @@
     for (const [key, label] of [
       ['project_type', '制作のご相談内容'], ['purpose', 'LPで獲得したい行動'], ['existing_url', '現在のLP・サイトURL'],
       ['product', '商品・サービスについて'], ['copy_status', '原稿・商品情報の準備状況'], ['material_status', '写真・画像素材の準備状況'],
-      ['message', 'その他のご希望・ご相談'], ['company', '会社名・屋号'], ['name', 'お名前'], ['email', 'メールアドレス'], ['phone', '電話番号']
+      ['message', 'その他のご希望・ご相談'], ['company', '会社名・屋号'], ['name', 'お名前'], ['email', 'メールアドレス'], ['sharing_email', '共有用Gmailアドレス'], ['phone', '電話番号']
     ]) appendRow(label, data.get(key)?.trim());
     inputScreen.hidden = true;
     confirmationScreen.hidden = false;

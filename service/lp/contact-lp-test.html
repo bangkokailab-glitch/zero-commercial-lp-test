@@ -7,8 +7,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="description" content="株式会社ZEROのLP制作専用お問い合わせフォーム。制作プラン、オプション、公開希望時期をお選びいただけます。">
 <title>LP制作専用お問い合わせフォーム｜コンテンツマーケティング×ランディングページ制作。株式会社ZERO</title>
-<link rel="stylesheet" href="contact-lp-test.css?v=4">
-<script defer src="contact-lp-test.js?v=3"></script>
+<link rel="stylesheet" href="contact-lp-test.css?v=5">
+<script defer src="contact-lp-test.js?v=4"></script>
 </head>
 <body>
 <header class="site-header">
@@ -104,6 +104,8 @@
         <div class="form-row"><label class="row-label" for="company">会社名・屋号<span class="required">※必須</span></label><div class="row-content"><input type="text" id="company" name="company" autocomplete="organization" maxlength="150" required placeholder="株式会社〇〇／〇〇商店"><p class="field-help">個人の方は「個人」とご入力ください。</p></div></div>
         <div class="form-row"><label class="row-label" for="name">お名前<span class="required">※必須</span></label><div class="row-content"><input type="text" id="name" name="name" autocomplete="name" maxlength="100" required placeholder="山田 太郎"></div></div>
         <div class="form-row"><label class="row-label" for="email">メールアドレス<span class="required">※必須</span></label><div class="row-content"><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="example@company.co.jp"></div></div>
+        <div class="form-row"><label class="row-label" for="email-confirm">メールアドレス（確認用）<span class="required">※必須</span></label><div class="row-content"><input type="email" id="email-confirm" name="email_confirm" autocomplete="off" inputmode="email" maxlength="254" required placeholder="メールアドレスを再入力" aria-describedby="email-confirm-error"><p id="email-confirm-error" class="field-error" role="alert" hidden></p></div></div>
+        <div class="form-row"><label class="row-label" for="sharing-email">共有用Gmailアドレス<span class="optional">任意</span></label><div class="row-content"><input type="email" id="sharing-email" name="sharing_email" autocomplete="section-sharing email" inputmode="email" maxlength="254" placeholder="example@gmail.com" aria-describedby="sharing-email-help"><p id="sharing-email-help" class="field-help">ヒアリング用のGoogleスプレッドシートを共有する際に使用します（上記メールアドレスと異なる場合のみご入力ください）。</p></div></div>
         <div class="form-row"><label class="row-label" for="phone">電話番号<span class="optional">任意</span></label><div class="row-content"><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="03-1234-5678"></div></div>
       </section>
       <div class="form-actions"><button type="submit" class="primary-button">入力内容を確認する<span aria-hidden="true">›</span></button></div>

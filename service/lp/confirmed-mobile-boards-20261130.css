@@ -1,0 +1,31 @@
+/* Confirmed page only. The mobile closing boards have two copy rows.
+   Keep desktop typography, approved colors and reveal animations unchanged. */
+@media (max-width:768px) {
+  #secret :is(#secret-01,#secret-02,#secret-03,#secret-04,#secret-05,#secret-06,#secret-07,#secret-08,#secret-09,#secret-10) .secrets-closing.secrets-closing--text {
+    height:160px!important;
+    min-height:160px!important;
+    grid-template-rows:64px 64px!important;
+    gap:12px!important;
+    padding:10px 6px!important;
+    align-items:center;
+    align-content:center;
+  }
+  #secret :is(#secret-01,#secret-02,#secret-03,#secret-04,#secret-05,#secret-06,#secret-07,#secret-08,#secret-09,#secret-10) .secrets-closing--text > p {
+    font-size:var(--closing-mobile-size,min(20px,5.2cqi))!important;
+    line-height:1.6!important;
+    min-width:0!important;
+    width:100%!important;
+    max-width:none!important;
+    white-space:normal!important;
+    text-wrap:wrap!important;
+  }
+  #secret .secrets-closing--text > p > .zero-content-wipe,
+  #secret .secrets-closing--text > p .zero-content-wipe__copy {
+    display:block!important;
+    min-width:0!important;
+    width:100%!important;
+    max-width:none!important;
+    white-space:normal!important;
+    text-wrap:wrap!important;
+  }
+}
