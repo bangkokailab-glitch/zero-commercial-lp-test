@@ -26,11 +26,13 @@
     const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise(resolve => window.addEventListener('load', resolve, {once:true}));
     const fonts = Promise.race([document.fonts?.ready, new Promise(resolve => setTimeout(resolve, 1800))]);
     Promise.all([loaded, fonts]).then(() => {
-      requestAnimationFrame(() => requestAnimationFrame(() => {
+      requestAnimationFrame(() => requestAnimationFrame(async () => {
         if (moved) return;
         const toggle = document.querySelector('[aria-controls="secrets-box-328-panel"]');
         if (toggle?.getAttribute('aria-expanded') === 'false') toggle.click();
-        choice.scrollIntoView({block:'start'});
+        const panel = document.getElementById('secrets-box-328-panel');
+        await Promise.allSettled((panel?.getAnimations?.() || []).map(animation => animation.finished));
+        requestAnimationFrame(() => {if (!moved) choice.scrollIntoView({block:'start'});});
       }));
     });
   }
