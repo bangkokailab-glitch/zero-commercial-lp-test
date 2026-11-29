@@ -43,3 +43,6 @@
 
 /* The post-publication phase is separate from the seven production steps. */
 #price .pricing-flow-after{margin-top:24px}
+
+/* Separate the production-flow controls from the revision-policy note. */
+#price #pricing-flow-panel > .pricing-flow-list + .pricing-note{margin-top:16px}
