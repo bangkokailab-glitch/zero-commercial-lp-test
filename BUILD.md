@@ -1,9 +1,10 @@
 # LP asset build
 
-> 2026-11-30 — This repository is now private and GitHub Pages is disabled at
-> the user's request. Validate locally and push updates to the private main
-> branch. Do not re-enable Pages or make the repository public for QA. Resuming
-> public hosting requires a new explicit user instruction.
+> 2026-11-30 — The user clarified that all preview URLs must remain publicly
+> viewable while excluded from Google indexing. This supersedes the temporary
+> shutdown instruction. Keep all HTML noindex directives, validate locally,
+> push to main, then verify the deployed Pages URLs. Do not interpret search
+> exclusion as authorization to disable the shared preview again.
 
 
 The editable CSS and JavaScript remain in `service/lp/`. Inline source blocks from the original page are kept in `service/lp/source-inline/`.

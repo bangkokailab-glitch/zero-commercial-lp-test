@@ -1,13 +1,14 @@
 # バンコク店舗集客セット・漫画版テストLP
 
-## 現在の公開状態（2026-11-30更新）
+## 現在の公開方針（2026-11-30 最終訂正）
 
-ユーザーはGitHub Pagesの公開停止と、このリポジトリの非公開化を承認しました。現在はprivateで、Pagesを無効にしています。以下の以前の公開確認手順より、この指示を優先します。
+ユーザーの最終指示は「全ページをURLで閲覧できる状態にし、Googleにはインデックスさせない」です。一時的な公開停止の指示を上書きします。
 
-- 修正はローカルで検証して非公開リポジトリのmainへ通常pushする。
-- 実URLの404は現在の意図した状態。修正の確認目的でもPagesを再有効化しない。
-- 公開再開・別の公開先・リポジトリpublic化は、改めて明示指示を受けた場合のみ行う。
-- 既存noindexと全HTML検査を維持する。本番zero-s.jpはこの公開停止の対象外。
+- GitHub Pagesの全ページを公開し、全HTMLのnoindex/nofollow/noimageindexを維持する。
+- 修正はローカルで検証し、mainへ通常pushしてPages実URLで反映を確認する。
+- 「検索に出さない」という指示を、サイトの公開停止・共有URLの無効化と取り違えない。
+- 公開前に `python3 scripts/check-noindex.py` を実行し、日本語URL・保存版・HTML断片も対象にする。
+- 本番zero-s.jpと他リポジトリはこの検索除外設定の対象外。
 
 
 - この漫画版の公開先は `https://bangkokailab-glitch.github.io/zero-commercial-lp-test/service/lp/manga/`。
