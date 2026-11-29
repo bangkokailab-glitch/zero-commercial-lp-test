@@ -60,6 +60,7 @@
     // The legacy page binds smooth scrolling directly to every anchor. Handle these
     // figure-local links before that handler so the fixed header cannot cover the note.
     story.addEventListener('click', event => {
+      if (story.classList.contains('story-mobile-reader')) return;
       const link = event.target.closest('a.story-point-marker,a.story-artwork-return');
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = document.getElementById(link.hash.slice(1));
