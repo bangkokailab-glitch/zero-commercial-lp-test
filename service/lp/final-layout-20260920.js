@@ -277,7 +277,7 @@
       full.textContent = heading.textContent;
       const short = document.createElement('span');
       short.className = 'pricing-flow-title-short';
-      (mobileTitles[index] || [heading.textContent]).forEach(text => {
+      (heading.dataset.mobileTitle?.split('|') || mobileTitles[index] || [heading.textContent]).forEach(text => {
         const line = document.createElement('span');
         line.textContent = text;
         short.append(line);

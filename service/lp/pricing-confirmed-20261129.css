@@ -33,9 +33,13 @@
  #price #pricing-final-b .pcf-common-table th,#price #pricing-final-b .pcf-common-table td,#price #pricing-final-b .pcf-options-table th,#price #pricing-final-b .pcf-options-table td{display:block;position:static;width:auto!important;min-width:0;max-width:none;padding:13px 15px;border:0;box-shadow:none;text-align:left}
  #price #pricing-final-b .pcf-options-table thead{display:none}
  #price #pricing-final-b .pcf-options-table td:nth-child(2){border-bottom:1px solid #e4e0db;background:#fff4e9;font-size:18px}
+ #price #pricing-final-b .pcf-common-table th,#price #pricing-final-b .pcf-options-table th{white-space:normal}
  #price #pricing-final-b .pcf-revision-table tr{display:grid;grid-template-columns:minmax(0,1fr) 64px;align-items:stretch}
  #price #pricing-final-b .pcf-revision-table td{display:grid;place-items:center;text-align:center;font-size:20px;padding:12px 6px}
 }
 
 /* Keep the single-device price condition readable beside the updated CTA price. */
 .cta.cta-offer--gold .offer-proposal__note > .pcf-offer-condition{white-space:normal}
+
+/* The post-publication phase is separate from the seven production steps. */
+#price .pricing-flow-after{margin-top:24px}
