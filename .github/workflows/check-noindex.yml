@@ -1,0 +1,18 @@
+name: Check preview search exclusion
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-noindex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all preview HTML, including source fragments
+        run: python3 scripts/check-noindex.py

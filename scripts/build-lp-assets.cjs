@@ -1,5 +1,7 @@
 // npm install, then npm run build. Source files remain the editing source of truth.
 const fs=require('fs'),path=require('path');
+// Fail before writing bundles when preview search-exclusion metadata is missing.
+require('child_process').execFileSync(process.env.PYTHON || 'python3', [path.join(__dirname,'check-noindex.py')], {stdio:'inherit'});
 const esbuild=process.env.ZERO_BUILD_TOOLS ? require(path.join(process.env.ZERO_BUILD_TOOLS,'esbuild')) : require('esbuild');
 const root=path.resolve(__dirname,'../service/lp');
 const config=JSON.parse(fs.readFileSync(path.join(root,'asset-bundle.config.json'),'utf8'));
