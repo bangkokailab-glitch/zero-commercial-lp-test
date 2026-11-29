@@ -1,0 +1,43 @@
+/* LP-specific contact label; loaded only by the confirmed LP. */
+#top-header .confirmed-lp-contact > span {
+  gap: 8px;
+  padding: 4px 8px;
+}
+#top-header .confirmed-lp-contact .header-mail-icon {
+  flex-shrink: 0;
+  margin-right: 0;
+}
+#top-header .confirmed-lp-contact__label {
+  font-family: inherit;
+  font-size: clamp(13px, 1.6vw, 17px);
+  font-weight: inherit;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  #top-header .sp-contact-button.confirmed-lp-contact {
+    flex-basis: 118px;
+    width: 118px;
+    height: 40px;
+  }
+  #top-header .confirmed-lp-contact > span {
+    gap: 5px;
+    padding: 3px 6px;
+  }
+  #top-header .confirmed-lp-contact .header-mail-icon {
+    width: 18px;
+    height: 14px;
+  }
+  #top-header .confirmed-lp-contact__label {
+    font-size: 12px;
+  }
+  #top-header .logo,
+  #top-header.scroll .logo {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    max-width: 190px;
+  }
+}
