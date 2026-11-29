@@ -21,9 +21,7 @@
     const shell = node('div', 'story-reader-shell');
     const toolbar = node('div', 'story-reader-toolbar');
     const hint = node('p', 'story-reader-hint', 'LPの中を上下にスクロール');
-    const expand = node('button', 'story-reader-expand', '大きく見る');
-    expand.type = 'button';
-    toolbar.append(hint, expand);
+    toolbar.append(hint);
     const stage = node('div', 'story-reader-stage');
     const phone = node('div', 'story-reader-phone');
     const screen = node('div', 'story-reader-screen');
@@ -49,16 +47,10 @@
     phone.append(screen);
     stage.append(phone, sidebar);
     shell.append(toolbar, stage);
-    const dialog = node('dialog', 'story-reader-dialog');
-    dialog.setAttribute('aria-label', 'LPの制作事例と解説を拡大表示');
-    const close = node('button', 'story-reader-close', '閉じる');
-    close.type = 'button';
-    dialog.append(close);
     let active = -1;
     let offsets = [];
     let raf = 0;
     let savedPosition = {index:0, fraction:0};
-    let previousOverflow = '';
     const isMobile = () => story.classList.contains('story-mobile-reader');
     function select(index) {
       if (index === active) return;
@@ -70,10 +62,6 @@
         if (i === index) button.setAttribute('aria-current', 'step');
         else button.removeAttribute('aria-current');
       });
-      const button = controls[index];
-      const b = button.getBoundingClientRect(), n = nav.getBoundingClientRect();
-      if (b.top < n.top) nav.scrollTop += b.top - n.top;
-      else if (b.bottom > n.bottom) nav.scrollTop += b.bottom - n.bottom;
     }
     function measure() {
       if (!isMobile() || !screen.clientWidth) return;
@@ -87,7 +75,7 @@
       const readingLine = screen.scrollTop + Math.min(60, screen.clientHeight * .15);
       offsets.forEach((top, i) => {if (top <= readingLine) index = i;});
       if (screen.scrollTop < 2) index = 0;
-      else if (screen.scrollTop + screen.clientHeight >= screen.scrollHeight - 2) index = figures.length - 1;
+      else if (screen.scrollTop + screen.clientHeight >= screen.scrollHeight - .5) index = figures.length - 1;
       select(index);
     }
     function schedule() {if (!raf) raf = requestAnimationFrame(sync);}
@@ -108,29 +96,6 @@
         sync();
       });
     }
-    function restoreDialog() {
-      if (!isMobile()) return;
-      const position = remember();
-      story.insertBefore(shell, dialog);
-      document.body.style.overflow = previousOverflow;
-      restore(position);
-    }
-    expand.addEventListener('click', () => {
-      if (!isMobile() || typeof dialog.showModal !== 'function') return;
-      const position = remember();
-      previousOverflow = document.body.style.overflow;
-      dialog.append(shell);
-      dialog.showModal();
-      document.body.style.overflow = 'hidden';
-      restore(position);
-      close.focus();
-    });
-    close.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => {
-      restoreDialog();
-      if (isMobile()) expand.focus({preventScroll:true});
-    });
-    if (typeof dialog.showModal !== 'function') expand.hidden = true;
     screen.addEventListener('scroll', schedule, {passive:true});
     // Keep the image markers connected to the currently visible explanation.
     story.addEventListener('click', event => {
@@ -146,8 +111,7 @@
         if (detail) {
           detail.tabIndex = -1;
           detail.focus({preventScroll:true});
-          if (dialog.open) notes.scrollTop = detail.getBoundingClientRect().top - notes.getBoundingClientRect().top + notes.scrollTop - 12;
-          else window.scrollTo({top:detail.getBoundingClientRect().top + scrollY - 80, behavior:reducedMotion.matches ? 'auto' : 'smooth'});
+          window.scrollTo({top:detail.getBoundingClientRect().top + scrollY - 80, behavior:reducedMotion.matches ? 'auto' : 'smooth'});
         }
       } else {
         goTo(rows.indexOf(link.closest('.story-each')));
@@ -158,23 +122,18 @@
       if (mobile.matches && !isMobile()) {
         screen.append(strip);
         shell.append(notes);
-        story.append(shell, dialog);
+        story.append(shell);
         story.classList.add('story-mobile-reader');
         active = -1;
         select(savedPosition.index);
         restore(savedPosition);
       } else if (!mobile.matches && isMobile()) {
         savedPosition = remember();
-        if (dialog.open) {
-          dialog.close();
-          document.body.style.overflow = previousOverflow;
-        }
         story.classList.remove('story-mobile-reader');
         delete story.dataset.activeStoryStep;
         rows.forEach(row => {row.hidden = false;});
         story.append(strip, notes);
         shell.remove();
-        dialog.remove();
       }
     }
     mobile.addEventListener('change', switchMode);
