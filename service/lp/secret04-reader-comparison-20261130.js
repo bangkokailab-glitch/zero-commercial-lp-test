@@ -10,7 +10,7 @@
     const title = document.createElement('p');
     title.textContent = 'スマホ表示を見比べる';
     choice.append(title);
-    [['a','A 保存した表示','story-reader-a-saved-20261130.html'],['b','B 上ナビ・左右並び','story-reader-b-20261130.html']].forEach(([id,label,url]) => {
+    [['a','A 保存した表示','story-reader-a-saved-20261130.html'],['b','B LPと解説を左右に','story-reader-b-20261130.html']].forEach(([id,label,url]) => {
       const link = document.createElement('a');
       link.href = url;
       link.textContent = label;

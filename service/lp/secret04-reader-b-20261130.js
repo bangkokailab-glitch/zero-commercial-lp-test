@@ -30,25 +30,9 @@
     screen.tabIndex = 0;
     screen.setAttribute('role', 'region');
     screen.setAttribute('aria-label', 'ホワイトニングLPの制作事例。上下にスクロールできます');
-    const sidebar = node('nav', 'story-reader-sidebar');
-    sidebar.setAttribute('aria-label', 'LPの構成と説明');
-    const navTitle = node('p', 'story-reader-nav-title', '見せる順番');
-    const nav = node('div', 'story-reader-nav');
-    const controls = rows.map((row, index) => {
-      const button = node('button', 'story-reader-step');
-      button.type = 'button';
-      button.dataset.storyIndex = index;
-      button.setAttribute('aria-controls', row.id);
-      button.append(node('span', 'story-reader-step-number', String(index + 1).padStart(2, '0')),
-        node('span', 'story-reader-step-label', row.querySelector('.story-part-label').textContent));
-      button.addEventListener('click', () => goTo(index));
-      nav.append(button);
-      return button;
-    });
-    sidebar.append(navTitle, nav);
     phone.append(screen);
     stage.append(phone);
-    shell.append(sidebar, toolbar, stage);
+    shell.append(toolbar, stage);
     let active = -1;
     let requestedStep = null;
     let pendingPosition = null;
@@ -62,10 +46,6 @@
       story.dataset.activeStoryStep = String(index + 1);
       rows.forEach((row, i) => {row.hidden = i !== index;});
       notes.scrollTop = 0;
-      controls.forEach((button, i) => {
-        if (i === index) button.setAttribute('aria-current', 'step');
-        else button.removeAttribute('aria-current');
-      });
     }
     function measure() {
       if (!isMobile() || !screen.clientWidth) return;
