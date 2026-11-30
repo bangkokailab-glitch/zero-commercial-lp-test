@@ -10,6 +10,11 @@
     const figures = [...strip.children];
     const rows = [...notes.children];
     if (figures.length !== 12 || rows.length !== figures.length) return;
+    const points = rows.map((row, index) => [...row.querySelectorAll('.story-note-detail')].map((detail, point) => ({
+      detail,
+      heading: detail.querySelector('dt'),
+      marker: figures[index].querySelectorAll('.story-point-marker')[point]
+    })));
     const mobile = matchMedia('(max-width:768px)');
     const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
     const node = (tag, className, text) => {
@@ -23,7 +28,10 @@
     const hint = node('p', 'story-reader-hint', 'LPの中を上下にスクロール');
     hint.textContent = '';
     hint.append(node('span', 'story-reader-hint-line', 'LPの中を'), node('span', 'story-reader-hint-line', '上下にスクロール'));
-    toolbar.append(hint, node('p', 'story-reader-notes-hint', '解説を上下にスクロール'));
+    const notesHint = node('p', 'story-reader-notes-hint');
+    notesHint.append(node('span', 'story-reader-hint-line', '解説を上下にスクロール'),
+      node('span', 'story-reader-hint-line', '見出しを押すとLPに連動'));
+    toolbar.append(hint, notesHint);
     const stage = node('div', 'story-reader-stage');
     const phone = node('div', 'story-reader-phone');
     const screen = node('div', 'story-reader-screen');
@@ -34,18 +42,48 @@
     stage.append(phone);
     shell.append(toolbar, stage);
     let active = -1;
+    let activePoint = -1;
+    let requestedPoint = null;
     let requestedStep = null;
     let pendingPosition = null;
     let offsets = [];
     let raf = 0;
     let savedPosition = {index:0, fraction:0};
     const isMobile = () => story.classList.contains('story-mobile-reader');
+    function setPoint(point, revealImage = false, forceReveal = false) {
+      if (active < 0 || !points[active][point]) return;
+      const changed = activePoint !== point;
+      activePoint = point;
+      story.dataset.activeStoryPoint = `${active + 1}-${point + 1}`;
+      points.forEach((group, step) => group.forEach((item, number) => {
+        const current = step === active && number === point;
+        item.detail.classList.toggle('is-reader-point-current', current);
+        item.marker.classList.toggle('is-reader-point-current', current);
+        item.button?.setAttribute('aria-pressed', String(current));
+        if (current) item.marker.setAttribute('aria-current', 'true');
+        else item.marker.removeAttribute('aria-current');
+      }));
+      if ((changed || forceReveal) && revealImage) {
+        // Keep a right-hand reading choice pinned while only the phone scrolls.
+        requestedStep = active;
+        const marker = points[active][point].marker.getBoundingClientRect();
+        const viewport = screen.getBoundingClientRect();
+        if (marker.top < viewport.top + 28 || marker.bottom > viewport.bottom - 28) {
+          screen.scrollTo({top:screen.scrollTop + marker.top - viewport.top - screen.clientHeight * .35,
+            behavior:reducedMotion.matches ? 'auto' : 'smooth'});
+        }
+      }
+    }
     function select(index) {
       if (index === active) return;
       active = index;
+      activePoint = -1;
+      requestedPoint = null;
       story.dataset.activeStoryStep = String(index + 1);
       rows.forEach((row, i) => {row.hidden = i !== index;});
+      figures.forEach((figure, i) => figure.classList.toggle('is-reader-part-current', i === index));
       notes.scrollTop = 0;
+      setPoint(0);
     }
     function measure() {
       if (!isMobile() || !screen.clientWidth) return;
@@ -91,6 +129,37 @@
       schedule();
     }
     screen.addEventListener('scroll', schedule, {passive:true});
+    // Follow the explanation being read; do not move the document itself.
+    notes.addEventListener('scroll', () => {
+      if (!isMobile() || active < 0 || requestedPoint !== null) return;
+      const readingLine = notes.getBoundingClientRect().top + Math.min(72, notes.clientHeight * .15);
+      let point = 0;
+      points[active].forEach((item, index) => {
+        if (item.detail.getBoundingClientRect().top <= readingLine) point = index;
+      });
+      if (notes.scrollHeight > notes.clientHeight + 2 &&
+          notes.scrollTop + notes.clientHeight >= notes.scrollHeight - .5) {
+        point = points[active].length - 1;
+      }
+      setPoint(point, true);
+    }, {passive:true});
+    const resumeNotesSync = () => {requestedPoint = null;};
+    ['pointerdown','touchstart','wheel'].forEach(type => notes.addEventListener(type, resumeNotesSync, {passive:true}));
+    notes.addEventListener('keydown', event => {
+      if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key)) resumeNotesSync();
+    });
+    points.forEach((group, step) => group.forEach((item, point) => {
+      item.button = node('button', 'story-reader-note-select');
+      item.button.type = 'button';
+      item.button.setAttribute('aria-controls', figures[step].id);
+      item.button.setAttribute('aria-pressed', 'false');
+      item.button.addEventListener('click', () => {
+        requestedStep = step;
+        select(step);
+        requestedPoint = point;
+        setPoint(point, true, true);
+      });
+    }));
     // Keep an explicitly chosen part active even when its image is shorter than the viewport.
     const resumeScrollSync = () => {requestedStep = null;};
     ['pointerdown', 'touchstart', 'wheel'].forEach(type => screen.addEventListener(type, resumeScrollSync, {passive:true}));
@@ -110,6 +179,8 @@
         select(requestedStep);
         const detail = document.getElementById(link.hash.slice(1));
         if (detail) {
+          requestedPoint = points[requestedStep].findIndex(item => item.detail === detail);
+          setPoint(requestedPoint);
           detail.tabIndex = -1;
           detail.focus({preventScroll:true});
           notes.scrollTo({top:detail.getBoundingClientRect().top - notes.getBoundingClientRect().top + notes.scrollTop - 12, behavior:reducedMotion.matches ? 'auto' : 'smooth'});
@@ -121,6 +192,10 @@
     }, true);
     function switchMode() {
       if (mobile.matches && !isMobile()) {
+        points.flat().forEach(item => {
+          while (item.heading.firstChild) item.button.append(item.heading.firstChild);
+          item.heading.append(item.button);
+        });
         screen.append(strip);
         stage.append(notes);
         notes.tabIndex = 0;
@@ -140,6 +215,15 @@
         notes.removeAttribute('role');
         notes.removeAttribute('aria-label');
         delete story.dataset.activeStoryStep;
+        delete story.dataset.activeStoryPoint;
+        figures.forEach(figure => figure.classList.remove('is-reader-part-current'));
+        points.flat().forEach(item => {
+          while (item.button.firstChild) item.heading.append(item.button.firstChild);
+          item.button.remove();
+          item.detail.classList.remove('is-reader-point-current');
+          item.marker.classList.remove('is-reader-point-current');
+          item.marker.removeAttribute('aria-current');
+        });
         rows.forEach(row => {row.hidden = false;});
         story.append(strip, notes);
         shell.remove();
