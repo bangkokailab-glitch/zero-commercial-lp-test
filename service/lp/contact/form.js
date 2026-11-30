@@ -1,5 +1,13 @@
 (() => {
   'use strict';
+  // Submit on ZERO's own domain so the hosting anti-bot check can run normally.
+  if (location.hostname === 'bangkokailab-glitch.github.io') {
+    const destination = new URL('https://zero-s.jp/service/lp/contact/');
+    destination.search = location.search;
+    destination.hash = location.hash;
+    location.replace(destination.href);
+    return;
+  }
   const form = document.getElementById('lp-contact-form');
   if (!form) return;
   // Recompute matching addresses before running native constraints, including autofill.
@@ -15,12 +23,14 @@
   const sendButton = document.getElementById('send-button');
   const editButton = document.getElementById('edit-button');
   const sendStatus = document.getElementById('send-status');
-  // GitHub is a review copy. Only the approved production domain has the PHP endpoint.
+  // Sending is available on the official form only.
   const canSend = location.protocol === 'https:' && ['zero-s.jp', 'www.zero-s.jp'].includes(location.hostname);
+  const endpoint = './send.php';
   sendButton.hidden = !canSend;
   document.getElementById('preview-note').hidden = canSend;
   let sending = false;
   let submissionId = null;
+  let submittedPayload = null;
   let showEmailConfirmationError = false;
   function validateEmailConfirmation() {
     const mismatch = emailConfirmation.value !== '' && emailInput.value.trim() !== emailConfirmation.value.trim();
@@ -113,7 +123,6 @@
     event.preventDefault();
     validateEmailConfirmation();
     if (!form.reportValidity()) return;
-    submissionId = null;
     sendStatus.hidden = true;
     const data = new FormData(form);
     confirmationList.replaceChildren();
@@ -147,7 +156,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch('./send.php', {method:body ? 'POST' : 'GET', credentials:'same-origin', cache:'no-store', signal:controller.signal, headers:body ? {'Content-Type':'application/json',Accept:'application/json'} : {Accept:'application/json'}, ...(body ? {body:JSON.stringify(body)} : {})});
+      const response = await fetch(endpoint, {method:body ? 'POST' : 'GET', mode:'same-origin', credentials:'same-origin', cache:'no-store', signal:controller.signal, headers:body ? {'Content-Type':'application/json',Accept:'application/json'} : {Accept:'application/json'}, ...(body ? {body:JSON.stringify(body)} : {})});
       return {response, result:await response.json()};
     } finally { clearTimeout(timeout); }
   }
@@ -164,13 +173,17 @@
     editButton.disabled = true;
     sendButton.textContent = '送信しています';
     sendStatus.hidden = true;
-    submissionId ||= crypto.randomUUID();
     try {
       const {response:tokenResponse, result:tokenResult} = await request();
       if (!tokenResponse.ok || tokenResult.ok !== true || typeof tokenResult.token !== 'string') throw new Error('送信の準備ができませんでした。時間をおいて、もう一度お試しください。');
       const data = new FormData(form);
       const payload = Object.fromEntries([...data.entries()].filter(([key]) => key !== 'options').map(([key,value]) => [key, String(value).trim()]));
       payload.options = data.getAll('options');
+      const fingerprint = JSON.stringify(payload);
+      if (fingerprint !== submittedPayload) {
+        submissionId = crypto.randomUUID();
+        submittedPayload = fingerprint;
+      }
       payload.token = tokenResult.token;
       payload.submission_id = submissionId;
       const {response, result} = await request(payload);
