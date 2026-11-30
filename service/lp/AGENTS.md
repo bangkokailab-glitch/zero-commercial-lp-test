@@ -56,3 +56,14 @@
 - A保存ページ・A専用CSS／JS・旧mobile-reader JS・A/B比較UIとmanifestは削除済み。A版や比較ボタンを再追加しない。
 - 比較用の初期自動スクロールを廃止し、通常のLPと同様に新規閲覧はファーストビューから始める。
 - index.html、rewrite-20261026.html、本番zero-s.jpの扱いは従来どおり。B採用を他の比較案や本番反映の許可と混同しない。
+
+
+## 公開URLを4つに整理（2026-11-30 最新指示）
+
+ユーザーは確定版・テスト保存版・本番保存版・最新版フォームを残し、それ以外のこのGitHubテストサイトのページを公開から外すよう指示した。この指示が上の旧比較ページ保全・B共有URL維持規則に優先する。
+
+- GitHubで公開するHTMLは scripts/published-pages.json の3ファイルだけ。確定版のB表示はそのまま維持する。
+- フォームは https://zero-s.jp/service/lp/contact/ 。確定版の11個のフォームリンクはこのURLへ直接接続し、プランとハッシュを維持する。
+- それ以外の227 HTMLは公開から撤去。復元用HTML一式は作業資料 output/zero-test-publication-cleanup-20261130/all-html-before-cleanup-60797ba.zip とGit履歴60797baに保持する。
+- 画像・CSS・JavaScriptなど表示に必要なアセットは保持。旧ページを再公開するにはユーザーの指示と公開リストの更新が必要。
+- noindexと公開ページ許可リストを scripts/check-noindex.py で確認してから通常pushする。

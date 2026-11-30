@@ -23,4 +23,8 @@ fs.writeFileSync(path.join(root,'page-bundle.css'),esbuild.transformSync(css,{lo
 fs.writeFileSync(path.join(root,'page-bundle.js'),esbuild.transformSync(js,{loader:'js',minify:true,legalComments:'inline',target:['chrome100','safari15']}).code);
 console.log(JSON.stringify({stylesheets:config.css.length,scripts:config.js.length,cssBytes:fs.statSync(path.join(root,'page-bundle.css')).size,jsBytes:fs.statSync(path.join(root,'page-bundle.js')).size}));
 // The manga page keeps its own source order, font boundary and inline styles.
-console.log(JSON.stringify({manga:require('./build-manga-assets.cjs').buildMangaAssets()}));
+if (fs.existsSync(path.join(root, 'manga/index.html'))) {
+  console.log(JSON.stringify({manga:require('./build-manga-assets.cjs').buildMangaAssets()}));
+} else {
+  console.log('Manga preview is archived and excluded from this publication.');
+}

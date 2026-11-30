@@ -5,6 +5,7 @@ This validates HTML directives, not actual search-engine index state or access
 control. Images requested directly and github.com repository views are separate.
 """
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 import subprocess
@@ -79,6 +80,13 @@ def main():
     ).decode("utf-8").split("\0")
     paths = sorted({name for name in names if Path(name).suffix.lower() in {".html", ".htm", ".xhtml"}})
     failures = []
+    allowlist_file = ROOT / "scripts/published-pages.json"
+    if allowlist_file.exists():
+        allowed = set(json.loads(allowlist_file.read_text(encoding="utf-8"))["html_pages"])
+        for name in sorted(set(paths) - allowed):
+            failures.append((name, ["not in the approved published-page list"]))
+        for name in sorted(allowed - set(paths)):
+            failures.append((name, ["approved published page is missing"]))
     for name in paths:
         target = ROOT / name
         if target.exists():
