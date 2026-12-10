@@ -309,3 +309,160 @@
   .design-demo06 .fv01-priority-list .case-point {padding:9px 0 9px 32px}
   .design-demo06 .fv01-priority-list .case-point::before {font-size:30px}
 }
+
+.lesson06 .lesson06-visual-grid .demo-img-link {
+  aspect-ratio:1.45;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+#secret .lesson06 .lesson06-visual-grid img {width:100%;height:100%;object-fit:cover}
+#secret .lesson06 .lesson06-visual-grid .demo-cell:nth-child(2) .demo-img-link {background:#ffe300}
+#secret .lesson06 .lesson06-visual-grid .demo-cell:nth-child(2) img {object-fit:contain}
+.lesson06 .lesson06-palette {
+  display:grid;
+  grid-template-columns:70fr 25fr 5fr;
+  min-height:56px;
+  margin:4px 0 14px;
+  border:1px solid #becbc7;
+  border-radius:4px;
+  overflow:hidden;
+}
+.lesson06 .lesson06-palette span {
+  display:grid;
+  place-items:center;
+  background:var(--fill);
+  color:#1b433b;
+  font-size:clamp(14px,3vw,24px);
+  font-weight:800;
+}
+.lesson06 .lesson06-color-key {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lesson06 .lesson06-color-key div {
+  position:relative;
+  padding:10px 8px 10px 30px;
+  background:#fff;
+  border:1px solid #d3dedb;
+}
+.lesson06 .lesson06-color-key i {
+  position:absolute;left:8px;top:12px;
+  width:14px;height:14px;
+  border:1px solid #829d96;
+  background:var(--fill);
+}
+.lesson06 .lesson06-color-key b,
+.lesson06 .lesson06-color-key span {display:block}
+.lesson06 .lesson06-color-key span {font-size:13px;color:#34534e}
+.lesson06 .lesson06-palette-preview {
+  display:grid;justify-items:start;gap:8px;
+  margin:16px auto 0;padding:0 0 10px;
+  width:min(100%,380px);
+  background:#fbfaf6;
+  border:1px solid #cedbd9;
+}
+.lesson06 .lesson06-palette-preview div {width:100%;background:#b4d8c5;padding:9px 12px;color:#174d42;font-weight:700}
+.lesson06 .lesson06-palette-preview span {margin:0 12px;font-size:14px}
+.lesson06 .lesson06-palette-preview strong {margin:0 12px;padding:4px 15px;border-radius:3px;background:#ad305a;color:#fff;font-size:14px}
+.lesson06 .lesson06-piece + .lesson06-piece {margin-top:20px}
+#secret .lesson06 .lesson06-steps {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin:9px 0 0;
+  padding:0;
+  list-style:none;
+}
+#secret .lesson06 .lesson06-steps li {
+  position:relative;
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  min-width:0;
+  padding:9px 4px;
+  background:white;
+  border:1px solid #bbd2d1;
+  text-align:center;
+  font-size:14px;
+}
+.lesson06 .lesson06-steps li:not(:last-child)::after {
+  content:"›";position:absolute;right:-13px;top:50%;
+  transform:translateY(-50%);color:#1b6971;font-size:22px;font-weight:800;
+}
+.lesson06 .lesson06-steps span {
+  display:grid;place-items:center;width:21px;height:21px;
+  border-radius:50%;background:#136972;color:white;font-size:13px;font-weight:800;
+}
+#secret .lesson06 table.lesson06-table {
+  width:100%;
+  max-width:none;
+  margin:9px 0 0;
+  table-layout:fixed;
+  border-collapse:collapse;
+  font-size:14px;
+  line-height:1.4;
+}
+#secret .lesson06 .lesson06-table :is(th,td) {
+  width:auto;
+  font-size:inherit;
+  padding:9px 6px;
+  text-align:center;
+  background:#fff;
+  color:#29414d;
+  border:1px solid #c8d9d7;
+}
+#secret .lesson06 .lesson06-table thead th {font-weight:800;background:#f0f5f5}
+#secret .lesson06 .lesson06-table :is(th,td):nth-child(2) {background:#dcf0ed;color:#124c53;font-weight:700}
+.lesson06 .lesson06-comic {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:700px;margin:9px auto 0;gap:3px}
+.lesson06 .lesson06-comic a {min-width:0}
+.lesson06 .lesson06-micro-sample {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:136px;
+  padding:8px;
+  background:#fff;
+  border:1px solid #d7e3e1;
+  text-align:center;
+}
+.lesson06 .lesson06-register {
+  display:block;
+  width:min(100%,210px);
+  padding:7px 4px;
+  border-radius:6px;
+  background:#c7356c;
+  color:#fff;
+  font-size:16px;
+}
+.lesson06 .lesson06-micro-far span {
+  display:block;
+  margin-top:30px;
+  color:#536771;
+  font-size:13px;
+}
+.lesson06 .lesson06-micro-close span {
+  position:relative;
+  display:block;
+  margin-bottom:8px;
+  padding:4px 8px;
+  border-radius:5px;
+  background:#f7e0ea;
+  color:#823052;
+  font-size:clamp(12px,1.5vw,16px);
+  font-weight:800;
+}
+.lesson06 .lesson06-micro-close span::after {
+  content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  border:5px solid transparent;border-top-color:#f7e0ea;
+}
+@media(max-width:600px) {
+ .lesson06 .lesson06-color-key {grid-template-columns:1fr;gap:5px}
+ .lesson06 .lesson06-color-key div {padding-top:6px;padding-bottom:6px}
+ .lesson06 .lesson06-color-key i {top:8px}
+ #secret .lesson06 .lesson06-steps li {font-size:12px}
+ #secret .lesson06 table.lesson06-table {font-size:12px}
+ #secret .lesson06 .lesson06-table :is(th,td) {padding:7px 4px}
+ .lesson06 .lesson06-comic {grid-template-columns:1fr;max-width:285px}
+ .lesson06 .lesson06-micro-sample {height:113px}
+ .lesson06 .lesson06-micro-far span {font-size:11px}
+ .lesson06 .lesson06-register {font-size:14px}
+}
