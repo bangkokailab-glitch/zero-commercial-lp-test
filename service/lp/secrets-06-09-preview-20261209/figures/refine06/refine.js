@@ -24,3 +24,17 @@ for (const group of document.querySelectorAll('.ref-options')) {
     });
   }
 }
+
+// Keep the sample at a readable phone layout even when the preview frame is narrow.
+for (const screen of document.querySelectorAll('.ref-scroll-window')) {
+  const frame = screen.querySelector('iframe');
+  new ResizeObserver(([entry]) => {
+    const {width, height} = entry.contentRect;
+    if (!width) return;
+    const viewportWidth = Math.max(360, width);
+    const scale = width / viewportWidth;
+    frame.style.width = viewportWidth + 'px';
+    frame.style.height = height / scale + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+  }).observe(screen);
+}

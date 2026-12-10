@@ -116,7 +116,8 @@
 #secret .ref-cta-tender img { width:auto; max-width:min(100%,345px); }
 #secret .ref-scroll-pair { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
 #secret .ref-scroll-phone { position:relative; box-sizing:border-box; padding:8px; border:1px solid #3b4f53; border-radius:29px; background:#182529; box-shadow:0 8px 18px #15272f25; margin:auto; width:100%; max-width:405px; }
-#secret .ref-scroll-phone iframe { display:block; width:100%; border:0; border-radius:20px; height:clamp(405px,60vw,585px); background:#fff; }
+#secret .ref-scroll-window { position:relative; overflow:hidden; border-radius:20px; height:clamp(405px,60vw,585px); background:#fff; }
+#secret .ref-scroll-window iframe { position:absolute; inset:0 auto auto 0; display:block; width:100%; height:100%; border:0; transform-origin:top left; }
 #secret .ref-demo-link { display:inline-flex; min-height:42px; align-items:center; font-size:.84rem; color:#066572; text-decoration:underline; text-underline-offset:3px; }
 #secret .ref-read-narrow strong,#secret .ref-read-clear strong { display:block; margin:0 0 6px; }
 #secret .ref-read-narrow { font-size:.83rem; line-height:1.15; background:#f7f7f7; }
@@ -143,4 +144,12 @@
   #secret .ref-type-card>div,#secret .ref-rhythm>div,#secret .ref-read-narrow,#secret .ref-read-clear { padding:8px; }
   #secret .ref-tabs button { padding-inline:6px; }
   #secret .ref-step-path li small { font-size:.68rem; }
+}
+
+@media(max-width:720px) {
+  #secret #case06-tender-01 .ref-tender-art { padding-inline:24px; }
+  #secret .ref-pin { width:21px; height:21px; font-size:13px; }
+  #secret .ref-pin-1, #secret .ref-pin-3 { left:-27px; }
+  #secret .ref-pin-2 { right:-27px; }
+  #secret .ref-pin::after { width:6px; }
 }
