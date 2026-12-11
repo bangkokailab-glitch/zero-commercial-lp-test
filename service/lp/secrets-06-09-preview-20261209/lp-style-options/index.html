@@ -114,59 +114,122 @@ section>h2::after{content:"";height:1px;background:#b6c6d7;flex:1}
  .compare-table col:first-child{width:25%}
 }
 
-</style></head>
+</style><link rel="stylesheet" href="https://morisawafonts.net/c/01M4BM2NTN3DGZBTPFB0NSJDMZ/mf.css">
+<style id="step-label-designs">
+.steps-label-preview{
+ --original-heading:"mfw-pshingopr6n-regular","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+}
+.steps-label-preview .flow-c{
+ --surface:#f9f6f6;
+ --flow-ink:#172d34;
+ border:0;
+ background:var(--surface);
+}
+.steps-label-preview .flow-c .flow-head{
+ color:var(--flow-ink);
+ font-family:var(--original-heading);
+ font-weight:800;
+ font-size:clamp(18px,2.5vw,25px);
+ line-height:1.45;
+}
+.steps-label-preview .step-title{
+ display:grid;
+ grid-template-columns:max-content minmax(0,1fr);
+ align-items:center;
+ gap:8px;
+}
+.steps-label-preview .step-tag{
+ inline-size:78px;
+ block-size:29px;
+ display:inline-grid;
+ grid-template-columns:auto 2ch;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ color:#f4d794;
+ font:700 10px/1 Arial,sans-serif;
+ letter-spacing:.025em;
+ white-space:nowrap;
+}
+.steps-label-preview .step-digits{
+ display:block;
+ text-align:center;
+ font:700 15px/1 Arial,sans-serif;
+ font-variant-numeric:lining-nums tabular-nums;
+ font-feature-settings:"lnum","tnum";
+ letter-spacing:0;
+}
+.step-label-a .step-tag{border-inline-end:1px solid #bc9a62}
+.step-label-b .step-tag{border:1px solid #bc9a62;border-radius:5px}
+.step-label-c .step-tag{
+ color:#102944;
+ border-radius:4px;
+ background:linear-gradient(110deg,#ead096,#f5e3b8,#e2bf77);
+}
+.steps-label-preview .flow-c .flow-hint{color:#175165}
+@media(max-width:650px){
+ .steps-label-preview .step-tag{inline-size:69px;block-size:26px;gap:3px}
+ .steps-label-preview .step-digits{font-size:14px}
+}
+
+
+</style>
+</head>
 <body><main>
 <h1>クリーニングの手順・比較表<br>LPデザイン案</h1>
-<nav aria-label="確認箇所"><a href="#headings">見出し3案</a><a href="#tables">比較表3案</a></nav>
-<section id="headings"><h2>手順の見出し3案</h2><article class="proposal"><h3 class="option-name">A｜濃紺の帯と金の番号</h3>
-<div class="flow flow-a"><p class="flow-head">宅配クリーニングのご利用の流れ</p>
-<p class="flow-hint">画像は横にスワイプできます <span aria-hidden="true">→</span></p>
-<ol class="flow-steps" aria-label="クリーニングの3ステップ" tabindex="0"><li class="flow-step">
-<span class="step-title"><span class="step-no">01</span><span>スマホで申し込む</span></span>
-<div class="step-photo first" style="--scene:0"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
-<p class="step-copy">希望の集荷日を選ぶ。</p>
-</li><li class="flow-step">
-<span class="step-title"><span class="step-no">02</span><span>玄関先で預ける</span></span>
-<div class="step-photo" style="--scene:1"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
-<p class="step-copy">衣類を配送スタッフに渡す。</p>
-</li><li class="flow-step">
-<span class="step-title"><span class="step-no">03</span><span>自宅で受け取る</span></span>
-<div class="step-photo" style="--scene:2"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
-<p class="step-copy">仕上がった衣類が家に届く。</p>
-</li></ol>
-</div></article><article class="proposal"><h3 class="option-name">B｜清潔感のある水色</h3>
-<div class="flow flow-b"><p class="flow-head">スマホで申し込み、受け取りまで自宅で。</p>
-<p class="flow-hint">画像は横にスワイプできます <span aria-hidden="true">→</span></p>
-<ol class="flow-steps" aria-label="クリーニングの3ステップ" tabindex="0"><li class="flow-step">
-<span class="step-title"><span class="step-no">01</span><span>スマホで申し込む</span></span>
-<div class="step-photo first" style="--scene:0"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
-<p class="step-copy">希望の集荷日を選ぶ。</p>
-</li><li class="flow-step">
-<span class="step-title"><span class="step-no">02</span><span>玄関先で預ける</span></span>
-<div class="step-photo" style="--scene:1"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
-<p class="step-copy">衣類を配送スタッフに渡す。</p>
-</li><li class="flow-step">
-<span class="step-title"><span class="step-no">03</span><span>自宅で受け取る</span></span>
-<div class="step-photo" style="--scene:2"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
-<p class="step-copy">仕上がった衣類が家に届く。</p>
-</li></ol>
-</div></article><article class="proposal"><h3 class="option-name">C｜濃紺と金のライン</h3>
+<nav aria-label="確認箇所"><a href="#headings">ステップ札3案</a><a href="#tables">比較表3案</a></nav>
+<section id="headings" class="steps-label-preview"><h2>ステップ札のデザイン3案</h2><article class="proposal step-label-a"><h3 class="option-name">A｜金の縦線で区切る</h3>
 <div class="flow flow-c"><p class="flow-head">お店に行かずに、家で完結。</p>
 <p class="flow-hint">画像は横にスワイプできます <span aria-hidden="true">→</span></p>
 <ol class="flow-steps" aria-label="クリーニングの3ステップ" tabindex="0"><li class="flow-step">
-<span class="step-title"><span class="step-no">01</span><span>スマホで申し込む</span></span>
+<span class="step-title"><span class="step-tag"><span>STEP</span><b class="step-digits">01</b></span><span>スマホで申し込む</span></span>
 <div class="step-photo first" style="--scene:0"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
 <p class="step-copy">希望の集荷日を選ぶ。</p>
 </li><li class="flow-step">
-<span class="step-title"><span class="step-no">02</span><span>玄関先で預ける</span></span>
+<span class="step-title"><span class="step-tag"><span>STEP</span><b class="step-digits">02</b></span><span>玄関先で預ける</span></span>
 <div class="step-photo" style="--scene:1"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
 <p class="step-copy">衣類を配送スタッフに渡す。</p>
 </li><li class="flow-step">
-<span class="step-title"><span class="step-no">03</span><span>自宅で受け取る</span></span>
+<span class="step-title"><span class="step-tag"><span>STEP</span><b class="step-digits">03</b></span><span>自宅で受け取る</span></span>
 <div class="step-photo" style="--scene:2"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
 <p class="step-copy">仕上がった衣類が家に届く。</p>
 </li></ol>
-</div></article></section>
+</div>
+</article><article class="proposal step-label-b"><h3 class="option-name">B｜金の細枠で囲む</h3>
+<div class="flow flow-c"><p class="flow-head">お店に行かずに、家で完結。</p>
+<p class="flow-hint">画像は横にスワイプできます <span aria-hidden="true">→</span></p>
+<ol class="flow-steps" aria-label="クリーニングの3ステップ" tabindex="0"><li class="flow-step">
+<span class="step-title"><span class="step-tag"><span>STEP</span><b class="step-digits">01</b></span><span>スマホで申し込む</span></span>
+<div class="step-photo first" style="--scene:0"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">希望の集荷日を選ぶ。</p>
+</li><li class="flow-step">
+<span class="step-title"><span class="step-tag"><span>STEP</span><b class="step-digits">02</b></span><span>玄関先で預ける</span></span>
+<div class="step-photo" style="--scene:1"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">衣類を配送スタッフに渡す。</p>
+</li><li class="flow-step">
+<span class="step-title"><span class="step-tag"><span>STEP</span><b class="step-digits">03</b></span><span>自宅で受け取る</span></span>
+<div class="step-photo" style="--scene:2"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">仕上がった衣類が家に届く。</p>
+</li></ol>
+</div>
+</article><article class="proposal step-label-c"><h3 class="option-name">C｜金地の札で見せる</h3>
+<div class="flow flow-c"><p class="flow-head">お店に行かずに、家で完結。</p>
+<p class="flow-hint">画像は横にスワイプできます <span aria-hidden="true">→</span></p>
+<ol class="flow-steps" aria-label="クリーニングの3ステップ" tabindex="0"><li class="flow-step">
+<span class="step-title"><span class="step-tag"><span>STEP</span><b class="step-digits">01</b></span><span>スマホで申し込む</span></span>
+<div class="step-photo first" style="--scene:0"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">希望の集荷日を選ぶ。</p>
+</li><li class="flow-step">
+<span class="step-title"><span class="step-tag"><span>STEP</span><b class="step-digits">02</b></span><span>玄関先で預ける</span></span>
+<div class="step-photo" style="--scene:1"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">衣類を配送スタッフに渡す。</p>
+</li><li class="flow-step">
+<span class="step-title"><span class="step-tag"><span>STEP</span><b class="step-digits">03</b></span><span>自宅で受け取る</span></span>
+<div class="step-photo" style="--scene:2"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">仕上がった衣類が家に届く。</p>
+</li></ol>
+</div>
+</article></section>
 <section id="tables"><h2>比較表3案</h2><article class="proposal"><h3 class="option-name">A｜濃紺と金枠の対比</h3>
 <div class="compare compare-a"><p class="compare-head" id="compare-title-a">宅配と店舗持ち込みは、何が違う？</p>
 <table class="compare-table" aria-labelledby="compare-title-a">
