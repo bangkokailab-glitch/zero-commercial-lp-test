@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<title>ZERO｜ポイントの見せ方 3案</title>
+<style>
+* { box-sizing:border-box }
+:root {
+ color-scheme:light; --navy:#092550; --ink:#142943; --gold:#b58b31; --gold-pale:#f4dda3;
+ --rule:#d7e1ed; --blue-pale:#edf2f9; --paper:#f3f5f8;
+ font-family:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;
+}
+body { margin:0; background:var(--paper); color:var(--ink); line-height:1.65 }
+main { width:min(100% - clamp(24px,6vw,64px),1080px); margin-inline:auto; padding:clamp(24px,5vw,64px) 0 48px }
+h1,h2,p,dl,dt,dd { margin:0 }
+h1 { font-size:clamp(23px,4.1vw,38px); font-weight:800; line-height:1.3; color:var(--navy) }
+.switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:clamp(16px,3vw,28px) 0 10px }
+.switch button {
+ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:3px 8px; padding:8px 4px;
+ min-height:48px; border:1px solid #a7b9ce; border-radius:6px; background:#fff; color:var(--navy);
+ font:inherit; font-size:clamp(12px,2vw,16px); font-weight:750; text-align:center; cursor:pointer;
+}
+.switch button[aria-pressed="true"] { background:var(--navy); border-color:var(--gold); color:#fff; box-shadow:inset 0 -2px 0 #e9c370 }
+.switch button b { color:#7c5819 }
+.switch button[aria-pressed="true"] b { color:var(--gold-pale) }
+.switch button:focus-visible { outline:3px solid #456eac; outline-offset:3px }
+.style-caption { min-height:2em; margin-bottom:clamp(16px,3vw,25px); color:#364e68; font-size:clamp(14px,1.7vw,16px) }
+.examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:clamp(16px,3vw,32px) }
+.example { min-width:0 }
+.example h2 {
+ margin-bottom:10px; padding-bottom:7px; border-bottom:1px solid #c5d0e0;
+ font-size:clamp(16px,2.1vw,20px); font-weight:800; color:var(--navy); line-height:1.35;
+}
+.points { font-size:clamp(16px,1.7vw,17px); line-height:1.75; background:#fff; min-width:0 }
+.ribbon {
+ display:inline-block; background:var(--navy); padding:3px 11px; border-radius:3px; color:#fff;
+ font-size:.87em; font-weight:750; line-height:1.6;
+}
+.points dt { font-weight:800; line-height:1.45; color:var(--navy) }
+.points dd { overflow-wrap:anywhere; }
+.points mark { background:#fff18b; color:#142943 }
+
+/* A: a continuous rule and a shaded column establish the reading order. */
+[data-style="a"] .points { border:1px solid var(--rule); border-radius:8px; overflow:hidden }
+[data-style="a"] .ribbon { display:block; padding:8px 12px; border-bottom:2px solid var(--gold); border-radius:0 }
+[data-style="a"] .point { display:grid; grid-template-columns:minmax(6.6em,30%) 1fr }
+[data-style="a"] .point + .point { border-top:1px solid var(--rule) }
+[data-style="a"] .point :is(dt,dd) { padding:10px 11px }
+[data-style="a"] .point dt { display:grid; align-content:center; background:var(--blue-pale); border-right:1px solid var(--rule) }
+
+/* B: a navy title band and a separate white card per point. */
+[data-style="b"] .points { background:none }
+[data-style="b"] .ribbon { margin-bottom:8px; border:1px solid var(--gold) }
+[data-style="b"] .list { display:grid; gap:10px }
+[data-style="b"] .point { background:#fff; border:1px solid var(--rule); border-radius:7px; overflow:hidden }
+[data-style="b"] .point dt { padding:8px 12px; background:var(--navy); color:#fff; border-bottom:1px solid var(--gold) }
+[data-style="b"] .point dd { padding:8px 12px 11px }
+
+/* C: a single gold rule, fine separators, and a restrained light field. */
+[data-style="c"] .points { padding:12px 15px 6px; border-left:3px solid var(--gold) }
+[data-style="c"] .ribbon { margin-bottom:2px; background:#f5ead2; color:var(--navy) }
+[data-style="c"] .point { padding:8px 0 10px }
+[data-style="c"] .point + .point { border-top:1px solid var(--rule) }
+[data-style="c"] .point dt { margin-bottom:4px }
+
+@media(max-width:760px) {
+ .examples { grid-template-columns:1fr }
+ .switch { gap:5px }
+ [data-style="a"] .point { display:block }
+ [data-style="a"] .point dt { display:block; border-right:0; border-bottom:1px solid var(--rule); padding:7px 11px }
+}
+</style>
+</head>
+<body>
+<main>
+ <h1>ポイントの見せ方 3案</h1>
+ <nav class="switch" aria-label="ポイントのデザインを切り替える">
+  <button data-option="a" aria-pressed="true" aria-controls="examples" type="button"><b>A</b>項目表</button>
+  <button data-option="b" aria-pressed="false" aria-controls="examples" type="button"><b>B</b>見出しカード</button>
+  <button data-option="c" aria-pressed="false" aria-controls="examples" type="button"><b>C</b>金の罫線リスト</button>
+ </nav>
+ <p class="style-caption" aria-live="polite">項目と説明を並べて探しやすく。スマホでは各項目を上下に並べます。</p>
+ <div class="examples" id="examples" data-style="a">
+<section class="example">
+ <h2>レディホワイトのオファー設計</h2>
+ <div class="points"><p class="ribbon">ポイント</p>
+  <dl class="list">
+   <div class="point"><dt>おすすめ表示</dt><dd>カードの枠線をメインカラーで囲み、上部に<span class="zero-fullwidth-bracket">「</span>初めての方におすすめ<span class="zero-fullwidth-bracket">」</span><span class="zero-fullwidth-bracket">「</span>一番人気<span class="zero-fullwidth-bracket">」</span>などのラベルを添える</dd></div>
+   <div class="point"><dt>価格の強調</dt><dd>通常価格と特別価格の差がひと目で分かるように、割引後価格の文字サイズを大きく強調する</dd></div>
+   <div class="point"><dt>条件の整理</dt><dd>送料、支払い方法、受け取り回数や解約条件などの判断材料は、価格とボタンのすぐ近くに枠で整理し、探さなくても確認できるレイアウトにする</dd></div>
+  </dl>
+ </div>
+</section>
+<section class="example">
+ <h2>スマホ表示の実装</h2>
+ <div class="points"><p class="ribbon">ポイント</p>
+  <dl class="list">
+   <div class="point"><dt>文字サイズと余白</dt><dd>小さな画面で文字が詰まって見えないよう、<mark><strong>本文の文字サイズと行間・余白に十分なゆとりを持たせる</strong></mark>。</dd></div>
+   <div class="point"><dt>図解・比較表の扱い</dt><dd>図解や比較表は、スマホ画面で拡大せずに読める文字サイズとレイアウトを基準に作成・実装する。列が多い比較表は文字を無理に小さくせず、横スクロールできる仕様にして読みやすさを保つ。</dd></div>
+   <div class="point"><dt>横ズレの防止</dt><dd>画面幅からはみ出す要素があると、スクロールするたびにページ全体が左右に揺れて強いストレスになるため、すべての要素を画面幅にきっちり収める。</dd></div>
+  </dl>
+ </div>
+</section>
+ </div>
+</main>
+<script>
+ const buttons = [...document.querySelectorAll('[data-option]')];
+ const examples = document.querySelector('#examples');
+ const caption = document.querySelector('.style-caption');
+ const descriptions = {
+  a: '項目と説明を並べて探しやすく。スマホでは各項目を上下に並べます。',
+  b: '濃紺の見出し帯で区切り、説明が長い項目も一つずつ読み進められます。',
+  c: '左端の金線と細い区切り線で、本文の流れに馴染ませます。'
+ };
+ for(const button of buttons) button.addEventListener('click',()=>{
+  examples.dataset.style=button.dataset.option;
+  buttons.forEach(option=>option.setAttribute('aria-pressed',option===button));
+  caption.textContent=descriptions[button.dataset.option];
+ });
+</script>
+</body>
+</html>
