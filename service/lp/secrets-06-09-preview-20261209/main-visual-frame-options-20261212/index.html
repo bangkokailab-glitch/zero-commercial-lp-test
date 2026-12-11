@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<title>秘訣06｜メインビジュアル事例の枠3案</title>
+<style>
+* { box-sizing:border-box }
+:root {
+  color-scheme:light; --paper:#f4f5f8; --ink:#102744; --navy:#06183a; --gold:#b58b31;
+  --gold-light:#f6da91; --royal:#113c80;
+  font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",system-ui,sans-serif;
+}
+body { margin:0; background:var(--paper); color:var(--ink); line-height:1.6 }
+main { width:min(100% - clamp(24px,6vw,76px), 1000px); margin:auto; padding:clamp(28px,6vw,66px) 0 44px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(23px,4vw,38px); letter-spacing:.01em; line-height:1.28; font-weight:850 }
+.intro { margin-top:10px; color:#405268; font-size:clamp(14px,1.7vw,16px) }
+.options {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(5px,1.2vw,12px);
+  margin:clamp(18px,3vw,28px) 0 12px;
+}
+.options button {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:3px 8px; padding:8px 4px; min-height:48px; border:1px solid #b6c2d4;
+  color:var(--navy); background:#fff; border-radius:5px;
+  font:inherit; font-size:clamp(12px,1.75vw,16px); font-weight:750; cursor:pointer;
+}
+.options button[aria-pressed="true"] {
+  background:var(--navy); color:#fff; border-color:var(--gold); box-shadow:inset 0 -2px 0 #e7c574;
+}
+.option-letter { color:#765619; font-size:1.05em; font-weight:900 }
+[aria-pressed="true"] .option-letter { color:var(--gold-light) }
+button:focus-visible,.r2-visual-track:focus-visible { outline:3px solid #2f69bd; outline-offset:3px }
+.selection-detail { min-height:2.4em; margin:0 0 10px; color:#405268; font-size:clamp(13px,1.6vw,15px) }
+.samples { margin:0; padding:clamp(10px,2.5vw,24px); background:#f8f7f5; border:1px solid #e0e1e6; border-radius:8px }
+.r2-visual-track { display:grid; gap:24px; padding:2px }
+.r2-case { display:flex; flex-direction:column; container-type:inline-size; min-width:0; margin:0; border-radius:var(--round); overflow:hidden; background:var(--card-paper); color:var(--ink) }
+.r2-case header { display:flex; align-items:center; gap:clamp(7px,1.5vw,14px); min-width:0; padding:clamp(10px,1.6vw,17px) clamp(11px,2.1vw,21px) }
+.r2-case header span {
+  flex:0 0 auto; display:inline-block; padding:.18em .55em; border-radius:3px; font-weight:800;
+  font-size:clamp(12px,1.55vw,17px); line-height:1.4; letter-spacing:.04em;
+}
+.r2-case header h5 { margin:0; font-weight:800; font-size:clamp(16px,5.3cqi,28px); line-height:1.25; overflow-wrap:anywhere }
+.r2-case-image { width:100%; aspect-ratio:1440/880; overflow:hidden; background:white }
+.r2-case-image span,.r2-case-image img { display:block; width:100%; height:100%; pointer-events:none }
+.r2-case-image img { object-fit:contain; object-position:center top }
+.r2-visual-point { margin:clamp(10px,1.5vw,15px) var(--copy-inset) 8px; font-size:clamp(15px,2vw,19px); text-wrap:pretty; word-break:auto-phrase }
+.r2-visual-point mark { color:#171713; background:#fff100 }
+.r2-visual-table {
+  width:calc(100% - var(--copy-inset) * 2); margin:0 var(--copy-inset) var(--copy-inset);
+  border-collapse:collapse; table-layout:fixed; font-size:clamp(14px,1.7vw,16px);
+}
+.r2-visual-table :is(th,td) { padding:clamp(6px,1.3vw,12px); border:1px solid #cbd4e0; text-align:left; overflow-wrap:anywhere; vertical-align:middle }
+.r2-visual-table th { width:31%; color:#153961; background:var(--table-paper); font-weight:800 }
+.r2-visual-table td { background:#fff }
+.swipe-controls { display:none }
+
+.samples[data-frame="a"] { --round:8px; --card-paper:#fff; --copy-inset:clamp(10px,2vw,18px); --table-paper:#edf2f9 }
+[data-frame="a"] .r2-case { border:1px solid #b58b31 }
+[data-frame="a"] .r2-case header { background:#092550; color:#fff; border-bottom:1px solid #d5ad57 }
+[data-frame="a"] .r2-case header span { background:#f4dda3; color:#372b17 }
+
+.samples[data-frame="b"] { --round:7px; --card-paper:#fffaf0; --copy-inset:clamp(10px,2vw,18px); --table-paper:#f6edda; background:#e9eef7 }
+[data-frame="b"] .r2-case {
+  border:1px solid #a87823; padding:4px;
+  background:linear-gradient(135deg,#06183a 8%,#17458b 40%,#092554 74%,#06183a);
+  box-shadow:0 4px 14px #12284927;
+}
+[data-frame="b"] .r2-case header {
+  position:relative; color:#ffecc2;
+  background:linear-gradient(105deg,#081c3d,#163c76 63%,#0b2753); border:1px solid #e4c275;
+}
+[data-frame="b"] .r2-case header span { border:1px solid #d8b461; color:#fff1c9; background:#071e45 }
+[data-frame="b"] .r2-case .r2-case-image { border:1px solid #dabc78; border-top:0 }
+[data-frame="b"] .sample-explanation { background:var(--card-paper); border:1px solid #dabc78; border-top:0 }
+
+.samples[data-frame="c"] { --round:5px; --card-paper:#fff; --copy-inset:clamp(10px,2vw,18px); --table-paper:#eff4fd }
+[data-frame="c"] .r2-case { border:1px solid #b58b31; border-left:clamp(5px,1.2vw,11px) solid #16417d; box-shadow:0 3px 12px #18376913 }
+[data-frame="c"] .r2-case header { background:#fff8e9; color:#10376d; border-bottom:1px solid #caa357 }
+[data-frame="c"] .r2-case header span { background:#113c80; color:#fff }
+.sample-explanation { display:flow-root; flex:1 }
+
+@media(max-width:767px) {
+  main { width:calc(100% - 22px); }
+  .samples { padding-inline:8px; }
+  .r2-visual-track {
+    display:flex; gap:10px; overflow-x:auto; overscroll-behavior-inline:contain;
+    scroll-snap-type:x mandatory; scrollbar-width:thin;
+    scrollbar-color:#b78d32 transparent; padding-block-end:8px;
+  }
+  .r2-case { flex:0 0 calc(100% - 25px); scroll-snap-align:start; scroll-snap-stop:always }
+  .swipe-controls { display:flex; gap:8px; align-items:center; justify-content:space-between; margin:0 2px 8px; color:#23446f; font-size:12px }
+  .swipe-actions { display:flex; flex-shrink:0; gap:6px; align-items:center; font-variant-numeric:tabular-nums }
+  .swipe-actions button {
+    width:34px; height:34px; padding:0; border:1px solid #96a8bf; border-radius:50%;
+    color:var(--navy); background:#fff; font-size:15px; line-height:1; cursor:pointer;
+  }
+  .swipe-actions button:disabled { opacity:.34; cursor:default }
+}
+@media(prefers-reduced-motion:no-preference) { .r2-visual-track { scroll-behavior:smooth } }
+</style>
+</head>
+<body>
+<main>
+  <h1>メインビジュアル事例の枠 3案</h1>
+  <p class="intro">サロンデシックスのブルーとゴールドを取り入れた事例カードです。</p>
+  <nav class="options" aria-label="枠デザインを切り替える">
+    <button type="button" data-option="a" aria-controls="case06-tender-03" aria-pressed="true"><span class="option-letter">A</span>濃紺と金の細枠</button>
+    <button type="button" data-option="b" aria-controls="case06-tender-03" aria-pressed="false"><span class="option-letter">B</span>青と金の二重枠</button>
+    <button type="button" data-option="c" aria-controls="case06-tender-03" aria-pressed="false"><span class="option-letter">C</span>白地にブルーの帯</button>
+  </nav>
+  <p class="selection-detail" aria-live="polite">濃紺の見出し帯と金の細い輪郭で、LP画像を引き立てる。</p>
+  <figure class="samples" data-frame="a" id="case06-tender-03" aria-label="メインビジュアルの2事例">
+    <div class="swipe-controls">
+      <span id="swipe-hint">左右にスワイプして事例を見る</span>
+      <div class="swipe-actions">
+        <button type="button" aria-controls="visual-track" aria-label="前の事例" id="previous" disabled>←</button>
+        <span id="position" aria-live="polite">1 / 2</span>
+        <button type="button" aria-controls="visual-track" aria-label="次の事例" id="next">→</button>
+      </div>
+    </div>
+    <div class="r2-visual-track" id="visual-track" tabindex="0" aria-describedby="swipe-hint">
+<section class="r2-case r2-case-plate" aria-labelledby="mamanic-title"><header><span>BtoC</span><h5 id="mamanic-title">mamanic（葉酸サプリ）</h5></header><div class="r2-case-image"><span class="ref-zoom"><img src="https://bangkokailab-glitch.github.io/zero-commercial-lp-test/service/lp/secrets-06-09-preview-20261209/figures/secret06-v2/mamanic-pc.webp" alt="mamanicのPC版ファーストビュー。赤ちゃんの写真と、妊活・妊娠中に向けた見出し。" loading="lazy" decoding="async"></span></div><div class="sample-explanation"><p class="r2-visual-point"><mark><strong>写真と見出しで、誰に向けた商品かを伝える</strong></mark></p><table class="r2-visual-table"><tbody>
+<tr><th scope="row">ありがちなNGビジュアル</th><td>商品ボトルだけを置く写真や、誰に向けた商品かが分からない素材。</td></tr>
+<tr><th scope="row">成果につながるビジュアル設計</th><td>赤ちゃんの写真と妊活・妊娠中に向けた見出しを組み合わせ、誰に向けた葉酸サプリなのかをひと目で伝える。</td></tr>
+</tbody></table></div></section>
+<section class="r2-case r2-case-plate" aria-labelledby="hirameku-title"><header><span>BtoB</span><h5 id="hirameku-title">Hirame-ku</h5></header><div class="r2-case-image"><span class="ref-zoom"><img src="https://bangkokailab-glitch.github.io/zero-commercial-lp-test/service/lp/secrets-06-09-preview-20261209/figures/secret06-v2/hirameku-pc-next.webp" alt="Hirame-kuのPC版。ヘッダーとパソコン・スマホの操作画面、次のセクションの冒頭。" loading="lazy" decoding="async"></span></div><div class="sample-explanation"><p class="r2-visual-point"><mark><strong>操作画面を主役にし、導入後の使い方を伝える</strong></mark></p><table class="r2-visual-table"><tbody>
+<tr><th scope="row">ありがちなNGビジュアル</th><td>握手するビジネスマンや高層ビルなど、サービスの使い方が伝わらない写真。</td></tr>
+<tr><th scope="row">成果につながるビジュアル設計</th><td>PCとスマホの画面を中央に置く。社員がアイデアを投稿し、チームで共有するサービスだと、導入後の使い方をイメージできる。</td></tr>
+</tbody></table></div></section>
+    </div>
+  </figure>
+</main>
+<script>
+  const sample = document.querySelector('.samples');
+  const options = [...document.querySelectorAll('[data-option]')];
+  const descriptions = {
+    a:'濃紺の見出し帯と金の細い輪郭で、LP画像を引き立てる。',
+    b:'青のグラデーションを金の二重枠で囲み、サロンデシックスに近い華やかさに。',
+    c:'白地に青の縦帯と金のラインを添え、紙面全体を明るく見せる。'
+  };
+  const track = document.querySelector('.r2-visual-track');
+  const cases = [...track.children];
+  const previous = document.querySelector('#previous');
+  const next = document.querySelector('#next');
+  const position = document.querySelector('#position');
+
+  function updateScrollState() {
+    const end = track.scrollWidth - track.clientWidth;
+    const index = track.scrollLeft >= Math.max(1, end / 2) ? 1 : 0;
+    previous.disabled = index === 0;
+    next.disabled = index === 1;
+    position.textContent = (index + 1) + ' / ' + cases.length;
+  }
+  function scrollToCase(index) {
+    const offset = cases[index].getBoundingClientRect().left - cases[0].getBoundingClientRect().left;
+    track.scrollTo({left:offset});
+  }
+  for (const button of options) {
+    button.addEventListener('click', () => {
+      sample.dataset.frame = button.dataset.option;
+      for (const option of options) option.setAttribute('aria-pressed', option === button);
+      document.querySelector('.selection-detail').textContent = descriptions[button.dataset.option];
+      updateScrollState();
+    });
+  }
+  previous.addEventListener('click', () => scrollToCase(0));
+  next.addEventListener('click', () => scrollToCase(1));
+  track.addEventListener('scroll', updateScrollState, {passive:true});
+  updateScrollState();
+</script>
+</body>
+</html>
