@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<title>秘訣06｜比較表のデザイン3案</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f6;color:#172f35;font:16px/1.6 system-ui,"Hiragino Kaku Gothic ProN",sans-serif}
+main{max-width:940px;margin:auto;padding:clamp(20px,4vw,52px)}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.35;margin:0 0 24px}
+h2{font-size:clamp(19px,2.6vw,25px);line-height:1.4;margin:0 0 6px}
+p{margin:0 0 22px}
+.secret06-recommendation-example{margin:0 0 26px;padding:clamp(16px,4vw,30px);border:1px solid #d2e1e1;background:#fff}
+@media(max-width:560px){.secret06-recommendation-example{--demo-height:210px}}
+/* A common height keeps the three teaching examples visually aligned. */
+#secret-06 :is(#diagram-review-06,#table-review-06,#comic-review-06){
+ --demo-height:clamp(212px,24vw,268px);
+}
+#secret-06 .r2-format-title{
+ text-align:left;
+ color:#075c66;
+ padding:0 0 7px;
+ border-bottom:2px solid #157b83;
+}
+#secret-06 .r2-format-title + p{margin-block-start:10px}
+#secret-06 :is(#diagram-review-06,#table-review-06,#comic-review-06)>figcaption{
+ margin-bottom:14px;
+ text-align:left;
+}
+#secret-06 #diagram-review-06 .r2-steps{
+ --step-gap:clamp(16px,2.3vw,30px);
+ --arrow-size:clamp(13px,1.45vw,20px);
+ gap:var(--step-gap);
+ min-height:var(--demo-height);
+}
+#secret-06 #diagram-review-06 .r2-steps li{
+ display:grid;
+ grid-template-rows:auto minmax(0,1fr) auto;
+ min-width:0;
+}
+#secret-06 #diagram-review-06 .r2-steps li+li::before{
+ left:calc(var(--step-gap) / -2);
+ top:50%;
+ transform:translate(-50%,-50%);
+ width:var(--arrow-size);
+ height:var(--arrow-size);
+}
+#secret-06 #diagram-review-06 .r2-steps{height:var(--demo-height)}
+#secret-06 #diagram-review-06 .r2-step-photo{
+ container-type:size;
+ display:grid;
+ place-items:center;
+ min-width:0;
+ min-height:0;
+ background:#fff;
+}
+#secret-06 #diagram-review-06 .r2-step-scene{
+ position:relative;
+ width:min(100cqw,100cqh);
+ aspect-ratio:1;
+ overflow:hidden;
+}
+#secret-06 #diagram-review-06 .r2-step-scene img{
+ position:absolute;
+ inset:0 auto auto calc(-100% * var(--scene-index,0));
+ width:300%;
+ max-width:none;
+ height:100%;
+ aspect-ratio:auto;
+ object-fit:fill;
+}
+#secret-06 #comic-review-06 .ref-comic{
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:clamp(8px,1.35vw,16px);
+ overflow-x:visible;
+ align-items:center;
+ min-height:var(--demo-height);
+}
+#secret-06 #comic-review-06 .ref-comic>div{
+ display:grid;
+ place-items:center;
+ min-width:0;
+ aspect-ratio:1;
+ border:1px solid #bad3d3;
+ border-radius:8px;
+ background:#fff;
+ overflow:hidden;
+ scroll-snap-align:start;
+}
+#secret-06 #comic-review-06 .r2-comic-panel{position:relative}
+#secret-06 #comic-review-06 .r2-comic-panel img{
+ position:absolute;
+ inset:calc(-100% * var(--comic-y)) auto auto calc(-100% * var(--comic-x));
+ width:200%;
+ max-width:none;
+ height:200%;
+ object-fit:fill;
+ pointer-events:none;
+}
+#secret-06 .r2-step-label{padding:6px 5px;line-height:1.3}
+#secret-06 .r2-step-copy{gap:3px;padding:7px 6px;line-height:1.4}
+#secret-06 .r2-comic-reading-hint{display:none}
+.secret06-recommendation-example{--demo-height:268px}
+.secret06-recommendation-example .r2-recommend,
+#secret-06 #table-review-06 .r2-recommend{
+ --line:#b6cdce;
+ --ink:#213940;
+ --main:#075c66;
+ --shade:#e9f5f2;
+ --header:#e8efef;
+ --neutral:#f4f7f7;
+ width:100%;
+ table-layout:fixed;
+ border-collapse:separate;
+ border-spacing:0;
+ border:0;
+ height:var(--demo-height);
+ margin:0;
+ font-size:clamp(13px,1.45vw,17px);
+ line-height:1.55;
+}
+.secret06-recommendation-example .r2-recommend :is(th,td),
+#secret-06 #table-review-06 .r2-recommend :is(th,td){
+ padding:clamp(6px,1.3vw,14px);
+ border:0;
+ border-bottom:1px solid var(--line);
+ border-right:1px solid var(--line);
+ color:var(--ink);
+ background:#fff;
+ text-align:center;
+ overflow-wrap:anywhere;
+ vertical-align:middle;
+}
+:is(.secret06-recommendation-example,#secret-06 #table-review-06) .r2-recommend tr>*:first-child{border-left:1px solid var(--line)}
+:is(.secret06-recommendation-example,#secret-06 #table-review-06) .r2-recommend thead th{background:var(--header);border-top:1px solid var(--line);font-weight:800}
+:is(.secret06-recommendation-example,#secret-06 #table-review-06) .r2-recommend tbody th{background:var(--neutral);text-align:left}
+:is(.secret06-recommendation-example,#secret-06 #table-review-06) .r2-recommend :is(th,td):nth-child(2){background:var(--shade);color:var(--main);font-weight:800;border-inline:2px solid var(--main)}
+:is(.secret06-recommendation-example,#secret-06 #table-review-06) .r2-recommend tbody tr:last-child td:nth-child(2){border-bottom:2px solid var(--main)}
+:is(.secret06-recommendation-example,#secret-06 #table-review-06) .r2-recommend-label{
+ display:block;
+ margin:0 auto 6px;
+ width:max-content;
+ max-width:100%;
+ padding:3px 10px;
+ font-size:clamp(11px,1.15vw,14px);
+ line-height:1.35;
+ font-weight:800;
+}
+:is(.secret06-recommendation-example,#secret-06 #table-review-06) .recommend-raised{
+ height:calc(var(--demo-height) - 8px);
+ margin-top:22px;
+}
+:is(.secret06-recommendation-example,#secret-06 #table-review-06) .recommend-raised thead th:nth-child(2){
+ position:relative;
+ background:var(--main);
+ color:#fff;
+ border-top:0;
+}
+:is(.secret06-recommendation-example,#secret-06 #table-review-06) .recommend-raised .r2-recommend-label{
+ position:absolute;
+ inset:auto -2px 100%;
+ width:auto;
+ max-width:none;
+ margin:0;
+ height:22px;
+ padding:3px 4px;
+ border-radius:12px 12px 0 0;
+ background:var(--main);
+ color:#fff;
+}
+.secret06-recommendation-example .recommend-ribbon{
+ --main:#835018;
+ --shade:#fff8e7;
+ --line:#d9cbb3;
+ --header:#f1ece5;
+ --neutral:#f9f7f3;
+}
+.secret06-recommendation-example .recommend-ribbon .r2-recommend-label{
+ color:#59380f;
+ background:#f5d480;
+ padding-inline:15px;
+ clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);
+}
+.secret06-recommendation-example .recommend-editorial{--main:#203d59;--shade:#edf4fa;--line:#c2d2da}
+.secret06-recommendation-example .recommend-editorial thead th:nth-child(2){box-shadow:inset 0 4px #5dbac0}
+.secret06-recommendation-example .recommend-editorial .r2-recommend-label{
+ border-bottom:2px solid #4599a5;
+ padding-inline:2px;
+}
+:is(.secret06-recommendation-example,#secret-06 #table-review-06) .r2-no-trips{font-size:1.3em;font-variant-numeric:tabular-nums}
+@media(max-width:767px){
+ #secret-06 :is(#diagram-review-06,#table-review-06,#comic-review-06){
+  --demo-height:184px;
+ }
+ #secret-06 :is(#diagram-review-06,#table-review-06,#comic-review-06)>figcaption{
+  min-height:2.9em;
+  display:flex;
+  align-items:center;
+  margin-bottom:10px;
+ }
+ #secret-06 #diagram-review-06 .r2-step-label{white-space:nowrap;font-size:12px;padding:5px 2px}
+ #secret-06 #diagram-review-06 .r2-step-label b{font-size:1.07em}
+ #secret-06 #diagram-review-06 .r2-step-copy{padding:5px 3px;gap:2px}
+ #secret-06 #diagram-review-06 .r2-step-copy :is(strong,small){font-size:12px;line-height:1.4}
+ #secret-06 #comic-review-06 .ref-comic{
+  grid-template-columns:none;
+  grid-auto-flow:column;
+  grid-auto-columns:min(70%,var(--demo-height));
+  overflow-x:auto;
+ }
+ #secret-06 .r2-comic-reading-hint{display:block;margin:-18px 0 24px;text-align:right;font-size:13px;color:#176b73}
+}
+
+</style></head>
+<body><main><h1>宅配クリーニングの比較表 3案</h1>
+<section class="secret06-recommendation-example">
+<h2>A｜山型の見出し</h2><p>宅配クリーニングの列だけを一段高くし、視線を集めます。</p>
+<table class="r2-recommend recommend-raised"><thead><tr><th scope="col">比較項目</th><th scope="col"><span class="r2-recommend-label">おすすめ</span><strong>宅配クリーニング</strong></th><th scope="col">店舗持ち込み</th></tr></thead><tbody><tr><th scope="row">預ける場所</th><td>自宅で集荷</td><td>お店に持参</td></tr><tr><th scope="row">受け取る場所</th><td>自宅に配送</td><td>お店で受取</td></tr><tr><th scope="row">店に行く回数</th><td><strong class="r2-no-trips">0回</strong></td><td>預ける時と受取時</td></tr></tbody></table>
+</section><section class="secret06-recommendation-example">
+<h2>B｜リボンラベル</h2><p>淡い金色のリボンで、宅配クリーニングを穏やかに強調します。</p>
+<table class="r2-recommend recommend-ribbon"><thead><tr><th scope="col">比較項目</th><th scope="col"><span class="r2-recommend-label">おすすめ</span><strong>宅配クリーニング</strong></th><th scope="col">店舗持ち込み</th></tr></thead><tbody><tr><th scope="row">預ける場所</th><td>自宅で集荷</td><td>お店に持参</td></tr><tr><th scope="row">受け取る場所</th><td>自宅に配送</td><td>お店で受取</td></tr><tr><th scope="row">店に行く回数</th><td><strong class="r2-no-trips">0回</strong></td><td>預ける時と受取時</td></tr></tbody></table>
+</section><section class="secret06-recommendation-example">
+<h2>C｜上線と下線</h2><p>青緑のラインと文字の太さで、おすすめ列を示します。</p>
+<table class="r2-recommend recommend-editorial"><thead><tr><th scope="col">比較項目</th><th scope="col"><span class="r2-recommend-label">おすすめ</span><strong>宅配クリーニング</strong></th><th scope="col">店舗持ち込み</th></tr></thead><tbody><tr><th scope="row">預ける場所</th><td>自宅で集荷</td><td>お店に持参</td></tr><tr><th scope="row">受け取る場所</th><td>自宅に配送</td><td>お店で受取</td></tr><tr><th scope="row">店に行く回数</th><td><strong class="r2-no-trips">0回</strong></td><td>預ける時と受取時</td></tr></tbody></table>
+</section>
+</main></body></html>
