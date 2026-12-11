@@ -518,6 +518,134 @@
 #secret-06 #case06-tender-03 .r2-case-image,
 #secret-06 #case06-tender-03 .r2-case-image :is(.ref-zoom,img){height:auto;aspect-ratio:auto}
 </style>
+<style id="secret06-cta-motion-style">
+  #case06-tender-02 .ref-cta-motion {
+    margin-inline: auto;
+    max-width: 410px;
+    pointer-events: none;
+  }
+
+  /* The Salon LP moves its artwork and its masked lettering on separate tracks. */
+  #case06-tender-02 .ref-salon-motion {
+    position: relative;
+    isolation: isolate;
+    clip-path: inset(4.639175% 1.835985% 4.639175% 1.101591% round 4.895961% / 20.618557%);
+    animation: secret06-salon-bob 3.6s ease-in-out infinite paused;
+  }
+  #case06-tender-02 .ref-salon-motion img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+  }
+  #case06-tender-02 .ref-salon-motion__label {
+    position: absolute;
+    left: 23.745410%;
+    top: 16.494845%;
+    width: 61.444308%;
+    height: 61.855670%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1%, #000 99%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 1%, #000 99%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    animation: zero-consultation-label-pop 3.2s ease-in-out infinite paused;
+  }
+  #case06-tender-02 .ref-salon-motion__label img {
+    position: absolute;
+    left: -38.645418%;
+    top: -26.666667%;
+    width: 162.749004%;
+    height: 161.666667%;
+  }
+  @keyframes secret06-salon-bob {
+    0%, 100% { transform: translateY(6px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* Show ZERO's original mobile offer layout within the width of the article card. */
+  #case06-tender-02 .ref-zero-motion {
+    container-type: inline-size;
+    padding: 66px 8px 5px 16px;
+  }
+  #case06-tender-02 .ref-zero-motion .offer-gift {
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    height: 82.875px;
+    border: var(--zero-cta-border-width) solid #fff;
+    border-radius: 8px;
+    background: var(--zero-cta-red);
+    box-shadow: 4px 5px #ffffff30;
+    color: #fff;
+    font-family: var(--zero-shingo-bold);
+    --proposal-float-distance: 4.5px;
+    --proposal-arrow-distance: 1.5px;
+    --proposal-arrow-offset-y: -50%;
+    animation: proposal-float 1.65s ease-in-out infinite paused;
+  }
+  #case06-tender-02 .ref-zero-motion .offer-gift__copy {
+    font-size: min(17.5px, 5.1cqw);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: .015em;
+    gap: 6px;
+  }
+  #case06-tender-02 .ref-zero-motion .offer-gift__arrows {
+    top: 50%;
+    bottom: auto;
+    right: 3px;
+    width: 18px;
+  }
+  #case06-tender-02 .ref-zero-motion .offer-price-bubble {
+    top: -59px;
+    left: -16px;
+    width: 72px;
+    height: 72px;
+    transform-origin: 37.216978px 34.988813px;
+    filter: drop-shadow(1px 2px 0 #0005);
+  }
+  #case06-tender-02 .ref-zero-motion .offer-price-bubble__shape {
+    stroke-width: 3;
+  }
+  #case06-tender-02 .ref-zero-motion .offer-price-bubble__text {
+    inset: 34.988813px auto auto 37.216978px;
+    width: max-content;
+    gap: 1.5px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+  }
+  #case06-tender-02 .ref-zero-motion .offer-price-bubble__lead {
+    width: auto;
+    margin: 0;
+    font-size: 8.5px;
+    line-height: 1.2;
+  }
+  #case06-tender-02 .ref-zero-motion .offer-price-bubble__number {
+    margin: 0;
+    font-size: 24.5px;
+    line-height: .95;
+    -webkit-text-stroke: .4px currentColor;
+    transform: translateX(-.616355254px);
+  }
+  #case06-tender-02 .ref-zero-motion .offer-price-bubble__unit {
+    margin-top: 1px;
+    font-size: 9px;
+    line-height: 1.25;
+  }
+  #case06-tender-02 .ref-cta-motion.is-in-view,
+  #case06-tender-02 .ref-cta-motion.is-in-view :is(.ref-salon-motion__label, .offer-gift, .offer-gift__copy, .offer-gift__arrows, .offer-price-bubble) {
+    animation-play-state: running;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #case06-tender-02 .ref-cta-motion,
+    #case06-tender-02 .ref-cta-motion :is(.ref-salon-motion__label, .offer-gift, .offer-gift__copy, .offer-gift__arrows, .offer-price-bubble) {
+      animation: none;
+    }
+  }
+</style>
 </head>
 <body data-editorial-version="20261026"><div id="container">
 <header class="zero-confirmed-scope" id="top-header">
@@ -748,8 +876,25 @@
 
 
 <div class="ref-pair ref-micro-pair"><div class="ref-visual"><figure class="ref06 case06-tender" id="case06-tender-02"><figcaption>ボタンと補足をひと目で読む</figcaption><ul class="ref-cta-stack">
-    <li class="ref-cta-salon"><strong>バンコク男磨きセット</strong><small>初めての方へ</small><img src="figures/refine06/salon-cta.webp" alt="LINEで初回クーポンを受け取る" loading="lazy" decoding="async"></li>
-    <li class="ref-cta-zero"><strong>ZEROのLP</strong><img src="figures/secret06-v2/zero-real-cta.webp" alt="今ならPC・SPで30万円。LP構成案＋ラフデザイン案を今すぐ無料で提案してもらう。" loading="lazy" decoding="async"></li>
+    <li class="ref-cta-salon"><strong>バンコク男磨きセット</strong><small>初めての方へ</small><div class="ref-cta-motion ref-salon-motion">
+      <img src="figures/refine06/salon-cta.webp" width="817" height="194" alt="LINEで初回クーポンを受け取る" loading="lazy" decoding="async" draggable="false">
+      <span class="ref-salon-motion__label" aria-hidden="true">
+        <img src="figures/refine06/salon-cta.webp" width="817" height="194" alt="" loading="lazy" decoding="async" draggable="false">
+      </span>
+    </div></li>
+    <li class="ref-cta-zero"><strong>ZEROのLP</strong><div class="ref-cta-motion ref-zero-motion" role="img" aria-label="今ならPC・SPで30万円。LP構成案＋ラフデザイン案を今すぐ無料で提案してもらう。">
+      <div class="offer-gift offer-gift--with-price" aria-hidden="true">
+<span class="offer-price-bubble">
+<svg aria-hidden="true" class="offer-price-bubble__shape" focusable="false" viewbox="0 0 184 184"><path d="M 165.72 146.82 A 91 91 0 1 0 151.7 160.68 L 173 175 Z" transform="rotate(-15 95.11005509 89.41585659)"></path></svg>
+<span class="offer-price-bubble__text"><span class="offer-price-bubble__lead"><span class="offer-price-bubble__lead-row">今なら</span><wbr/><span class="offer-price-bubble__lead-row">PC・SPで</span></span><span class="offer-price-bubble__number">30</span><span class="offer-price-bubble__unit">万円</span></span>
+</span>
+<span class="offer-gift__copy">
+<span class="offer-gift__line">LP構成案<span class="offer-gift__plus">＋</span>ラフデザイン案を</span>
+<span class="offer-gift__line">今すぐ無料で提案してもらう</span>
+</span>
+<svg aria-hidden="true" class="offer-gift__arrows" focusable="false" viewbox="0 0 36 24"><path d="m6 3 9 9-9 9m14-18 9 9-9 9"></path></svg>
+      </div>
+    </div></li>
     <li class="ref-cta-tender"><strong>テンダーラビングケアサービス</strong><img src="figures/cases06/primary.webp" alt="まずはカンタン60秒無料登録" loading="lazy" decoding="async"></li>
     </ul></figure></div><div class="ref-prose"><p>秘訣01・05で設計したマイクロコピー<span class="zero-fullwidth-bracket">（</span><span class="zero-fullwidth-bracket">「</span>回数縛りなし・全額返金保証つき<span class="zero-fullwidth-bracket">」</span><span class="zero-fullwidth-bracket">「</span>入力1分・相談後のしつこい営業なし<span class="zero-fullwidth-bracket">」</span>など<span class="zero-fullwidth-bracket">）</span>は、小さな注釈のように離して置くのではなく、<mark><strong>ボタンのすぐ上に吹き出しやリボン風にあしらい、ボタンと一体に見えるように配置します。</strong></mark></p>
 <p>安心材料が目に入った直後にボタンへ視線が落ちる並びをつくることで、押す前のためらいを減らせます。</p>
@@ -1091,4 +1236,19 @@
   desktop.addEventListener('change', schedule);
 })();
 
-</script></body></html>
+</script><script>
+  (() => {
+    const samples = document.querySelectorAll('#case06-tender-02 .ref-cta-motion');
+    if (!('IntersectionObserver' in window)) {
+      samples.forEach(sample => sample.classList.add('is-in-view'));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        target.classList.toggle('is-in-view', isIntersecting);
+      });
+    });
+    samples.forEach(sample => observer.observe(sample));
+  })();
+</script>
+</body></html>
