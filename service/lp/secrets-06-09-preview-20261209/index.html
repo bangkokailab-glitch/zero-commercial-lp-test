@@ -747,6 +747,119 @@
  color:#102744;
 }
 </style>
+<style id="secret-06-offer-points">
+#secret-06 :is(.ref-offer-pair,.ref-micro-pair) {
+ align-items:start;
+}
+#secret-06 .ref-offer-pair {
+ margin-block-start:8px;
+}
+#secret-06 #case06-tender-07 {
+ padding-block-start:clamp(8px,1.2vw,16px);
+}
+#secret-06 #case06-tender-07 .ref-zoom {
+ display:block;
+}
+#secret-06 :is(.ref-offer-pair,.ref-micro-pair) .ref-prose .demo-title {
+ margin:2px 0 12px;
+ color:#111;
+ font-family:var(--zero-shingo-bold);
+ font-size:clamp(18px,2.4vw,26px);
+ font-weight:700;
+ line-height:1.33;
+ text-align:left;
+ text-wrap:balance;
+}
+#secret-06 :is(.ref-offer-pair,.ref-micro-pair) .ref-prose .demo-title + p {
+ margin-block-start:0;
+}
+#secret-06 .ref-offer-pair .r2-offer-points {
+ width:100%;
+ margin:0;
+ border-collapse:collapse;
+ table-layout:fixed;
+ font:inherit;
+ line-height:1.6;
+}
+#secret-06 .r2-offer-points caption {
+ margin-block-end:7px;
+ text-align:left;
+}
+#secret-06 .r2-offer-points caption span {
+ display:inline-block;
+ padding:4px 13px;
+ border:1px solid #b58b31;
+ border-radius:4px;
+ background:#092550;
+ color:#fff;
+ font-family:var(--zero-shingo-bold);
+ font-weight:700;
+}
+#secret-06 .r2-offer-points :is(tbody,tr,th,td) {
+ font-size:inherit;
+}
+#secret-06 .r2-offer-points :is(th,td) {
+ padding:clamp(8px,1.3vw,14px);
+ border:1px solid #cbd4e0;
+ text-align:left;
+ vertical-align:middle;
+ overflow-wrap:anywhere;
+}
+#secret-06 .r2-offer-points th {
+ width:29%;
+ color:#153961;
+ background:#edf2f9;
+ font-family:var(--zero-shingo-bold);
+ font-weight:700;
+}
+#secret-06 .r2-offer-points td {
+ color:#102744;
+ background:#fff;
+}
+#secret-06 #case06-tender-02 {
+ padding:0;
+ background:transparent;
+}
+#secret-06 #case06-tender-02 .ref-cta-stack {
+ gap:clamp(11px,1.9vw,23px);
+}
+#secret-06 #case06-tender-02 .ref-cta-stack > li {
+ padding:0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+}
+#secret-06 #case06-tender-02 .ref-tender-motion {
+ position:relative;
+ clip-path:inset(4.1% .75% 7.6% round 4.25% / 22%);
+}
+#secret-06 #case06-tender-02 .ref-tender-motion img {
+ width:100%;
+ max-width:none;
+}
+#secret-06 #case06-tender-02 .ref-tender-motion::after {
+ content:"";
+ position:absolute;
+ inset:0 auto 0 0;
+ width:28%;
+ background:linear-gradient(90deg,transparent 0%,#fff8 50%,transparent 100%);
+ pointer-events:none;
+ opacity:0;
+}
+@media(prefers-reduced-motion:no-preference) {
+ #secret-06 #case06-tender-02 .ref-tender-motion.is-in-view::after {
+  animation:secret06-tender-shine 3.8s ease-in-out infinite;
+ }
+}
+@keyframes secret06-tender-shine {
+ 0%,14% { opacity:0; transform:translateX(-165%) skewX(-19deg); }
+ 24% { opacity:1; }
+ 38%,100% { opacity:0; transform:translateX(430%) skewX(-19deg); }
+}
+@media(max-width:768px) {
+ #secret-06 :is(.ref-offer-pair,.ref-micro-pair) .ref-prose .demo-title { text-align:center; }
+}
+</style>
 </head>
 <body data-editorial-version="20261026"><div id="container">
 <header class="zero-confirmed-scope" id="top-header">
@@ -968,10 +1081,15 @@
 <p>また、単なる四角い色枠ではなく、わずかな影や枠線、矢印アイコン<span class="zero-fullwidth-bracket">（</span>→<span class="zero-fullwidth-bracket">）</span>、十分な内側の余白を設けることで、<span class="zero-fullwidth-bracket">「</span>ここを押せる<span class="zero-fullwidth-bracket">」</span>とひと目で分かるボタンに仕上がります。</p>
 <h4>②<span class="zero-fullwidth-bracket">「</span>一番選んでほしい選択肢<span class="zero-fullwidth-bracket">」</span>へ視線を集めるオファー設計</h4>
 
-<div class="ref-pair ref-offer-pair"><div class="ref-visual"><figure class="ref06 case06-tender" id="case06-tender-07"><figcaption>レディホワイト｜選んでほしいコースを最初に</figcaption><span class="ref-zoom"><img src="figures/cases06/lesson-lady-offer.webp" alt="レディホワイトのLP。定期コースを大きく見せ、その下に単品購入。" loading="lazy" decoding="async"></span></figure></div><div class="ref-prose"><p>ホワイトニング商品の<span class="zero-fullwidth-bracket">「</span>定期コース・3本セット・単品<span class="zero-fullwidth-bracket">」</span>や、BtoBの<span class="zero-fullwidth-bracket">「</span>複数プラン・無料相談と資料請求<span class="zero-fullwidth-bracket">」</span>のように選択肢が複数並ぶ場面では、<mark><strong>すべてを同じ大きさ・同じ色で並べてはいけません。</strong></mark></p>
+<div class="ref-pair ref-offer-pair"><div class="ref-visual"><figure class="ref06 case06-tender" id="case06-tender-07"><span class="ref-zoom"><img src="figures/cases06/lesson-lady-offer.webp" alt="レディホワイトのLP。定期コースを大きく見せ、その下に単品購入。" loading="lazy" decoding="async"></span></figure></div><div class="ref-prose"><h5 class="demo-title">選んでほしいコースを最初に</h5>
+<p>ホワイトニング商品の<span class="zero-fullwidth-bracket">「</span>定期コース・3本セット・単品<span class="zero-fullwidth-bracket">」</span>や、BtoBの<span class="zero-fullwidth-bracket">「</span>複数プラン・無料相談と資料請求<span class="zero-fullwidth-bracket">」</span>のように選択肢が複数並ぶ場面では、<mark><strong>すべてを同じ大きさ・同じ色で並べてはいけません。</strong></mark></p>
 <p>選択肢が対等すぎると、読み手はどれを選べばいいか迷って離脱しやすくなります。</p>
 <p>最もおすすめしたい選択肢<span class="zero-fullwidth-bracket">（</span>初回限定の定期コースや、標準プランなど<span class="zero-fullwidth-bracket">）</span>は、次のように視覚的なメリハリをつけて迷いを減らします。</p>
-<ul class="s69-list"><li>カードの枠線をメインカラーで囲み、上部に<span class="zero-fullwidth-bracket">「</span>初めての方におすすめ<span class="zero-fullwidth-bracket">」</span><span class="zero-fullwidth-bracket">「</span>一番人気<span class="zero-fullwidth-bracket">」</span>などのラベルを添える</li><li>通常価格と特別価格の差がひと目で分かるように、割引後価格の文字サイズを大きく強調する</li><li>送料、支払い方法、受け取り回数や解約条件などの判断材料は、価格とボタンのすぐ近くに枠で整理し、探さなくても確認できるレイアウトにする</li></ul></div></div>
+<table class="r2-offer-points"><caption><span>ポイント</span></caption><tbody>
+<tr><th scope="row">おすすめ表示</th><td>カードの枠線をメインカラーで囲み、上部に<span class="zero-fullwidth-bracket">「</span>初めての方におすすめ<span class="zero-fullwidth-bracket">」</span><span class="zero-fullwidth-bracket">「</span>一番人気<span class="zero-fullwidth-bracket">」</span>などのラベルを添える</td></tr>
+<tr><th scope="row">価格の強調</th><td>通常価格と特別価格の差がひと目で分かるように、割引後価格の文字サイズを大きく強調する</td></tr>
+<tr><th scope="row">条件の整理</th><td>送料、支払い方法、受け取り回数や解約条件などの判断材料は、価格とボタンのすぐ近くに枠で整理し、探さなくても確認できるレイアウトにする</td></tr>
+</tbody></table></div></div>
 
 
 
@@ -985,14 +1103,14 @@
 
 
 
-<div class="ref-pair ref-micro-pair"><div class="ref-visual"><figure class="ref06 case06-tender" id="case06-tender-02"><figcaption>ボタンと補足をひと目で読む</figcaption><ul class="ref-cta-stack">
-    <li class="ref-cta-salon"><strong>バンコク男磨きセット</strong><small>初めての方へ</small><div class="ref-cta-motion ref-salon-motion">
+<div class="ref-pair ref-micro-pair"><div class="ref-visual"><figure class="ref06 case06-tender" id="case06-tender-02" aria-labelledby="secret-06-micro-title"><ul class="ref-cta-stack">
+    <li class="ref-cta-salon"><div class="ref-cta-motion ref-salon-motion">
       <img src="figures/refine06/salon-cta.webp" width="817" height="194" alt="LINEで初回クーポンを受け取る" loading="lazy" decoding="async" draggable="false">
       <span class="ref-salon-motion__label" aria-hidden="true">
         <img src="figures/refine06/salon-cta.webp" width="817" height="194" alt="" loading="lazy" decoding="async" draggable="false">
       </span>
     </div></li>
-    <li class="ref-cta-zero"><strong>ZEROのLP</strong><div class="ref-cta-motion ref-zero-motion" role="img" aria-label="今ならPC・SPで30万円。LP構成案＋ラフデザイン案を今すぐ無料で提案してもらう。">
+    <li class="ref-cta-zero"><div class="ref-cta-motion ref-zero-motion" role="img" aria-label="今ならPC・SPで30万円。LP構成案＋ラフデザイン案を今すぐ無料で提案してもらう。">
       <div class="offer-gift offer-gift--with-price" aria-hidden="true">
 <span class="offer-price-bubble">
 <svg aria-hidden="true" class="offer-price-bubble__shape" focusable="false" viewbox="0 0 184 184"><path d="M 165.72 146.82 A 91 91 0 1 0 151.7 160.68 L 173 175 Z" transform="rotate(-15 95.11005509 89.41585659)"></path></svg>
@@ -1005,8 +1123,9 @@
 <svg aria-hidden="true" class="offer-gift__arrows" focusable="false" viewbox="0 0 36 24"><path d="m6 3 9 9-9 9m14-18 9 9-9 9"></path></svg>
       </div>
     </div></li>
-    <li class="ref-cta-tender"><strong>テンダーラビングケアサービス</strong><img src="figures/cases06/primary.webp" alt="まずはカンタン60秒無料登録" loading="lazy" decoding="async"></li>
-    </ul></figure></div><div class="ref-prose"><p>秘訣01・05で設計したマイクロコピー<span class="zero-fullwidth-bracket">（</span><span class="zero-fullwidth-bracket">「</span>回数縛りなし・全額返金保証つき<span class="zero-fullwidth-bracket">」</span><span class="zero-fullwidth-bracket">「</span>入力1分・相談後のしつこい営業なし<span class="zero-fullwidth-bracket">」</span>など<span class="zero-fullwidth-bracket">）</span>は、小さな注釈のように離して置くのではなく、<mark><strong>ボタンのすぐ上に吹き出しやリボン風にあしらい、ボタンと一体に見えるように配置します。</strong></mark></p>
+    <li class="ref-cta-tender"><div class="ref-cta-motion ref-tender-motion"><img src="figures/cases06/primary.webp" width="800" height="146" alt="まずはカンタン60秒無料登録" loading="lazy" decoding="async" draggable="false"></div></li>
+    </ul></figure></div><div class="ref-prose"><h5 class="demo-title" id="secret-06-micro-title">ボタンと補足をひと目で読む</h5>
+<p>秘訣01・05で設計したマイクロコピー<span class="zero-fullwidth-bracket">（</span><span class="zero-fullwidth-bracket">「</span>回数縛りなし・全額返金保証つき<span class="zero-fullwidth-bracket">」</span><span class="zero-fullwidth-bracket">「</span>入力1分・相談後のしつこい営業なし<span class="zero-fullwidth-bracket">」</span>など<span class="zero-fullwidth-bracket">）</span>は、小さな注釈のように離して置くのではなく、<mark><strong>ボタンのすぐ上に吹き出しやリボン風にあしらい、ボタンと一体に見えるように配置します。</strong></mark></p>
 <p>安心材料が目に入った直後にボタンへ視線が落ちる並びをつくることで、押す前のためらいを減らせます。</p>
 <p>さらにボタン周辺に十分な余白を確保し、他の要素と干渉しない独立したエリアにすることで、スムーズに次の行動へ導きます。</p></div></div>
 
