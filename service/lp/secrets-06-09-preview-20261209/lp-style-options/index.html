@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<title>秘訣06｜手順の見出しと比較表のLPデザイン3案</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--navy:#0d2644;--gold:#a77a33;--paper:#fffdfa;--body:#1d3048;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+body{margin:0;background:#f1f5fa;color:var(--body);font:16px/1.6 system-ui,"Hiragino Kaku Gothic ProN",sans-serif}
+main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,44px)}
+h1,h2,h3,p{margin:0}
+h1{max-width:28ch;font-size:clamp(24px,4.3vw,42px);line-height:1.34;color:var(--navy);letter-spacing:-.03em}
+nav{display:flex;gap:12px;margin:18px 0 38px;flex-wrap:wrap}
+nav a{color:var(--navy);border:1px solid #c7d8e8;background:#fff;padding:7px 13px;border-radius:5px;text-underline-offset:3px;font-weight:650;font-size:14px}
+section{scroll-margin-top:16px}
+section>h2{display:flex;align-items:center;gap:16px;font-size:clamp(20px,3.4vw,31px);margin:0 0 16px;color:var(--navy)}
+section>h2::after{content:"";height:1px;background:#b6c6d7;flex:1}
+.proposal{margin:0 0 22px;padding:clamp(11px,2.2vw,23px);border:1px solid #cbd9e8;background:#fff;border-radius:8px;min-width:0}
+.option-name{font-size:clamp(16px,2.4vw,21px);color:var(--navy);margin-bottom:10px}
+.flow{
+ --surface:#f8f6ee;--line:#b68d46;--flow-ink:#0b2644;--flow-copy:#183248;--flow-bar:#102d4e;
+ padding:clamp(10px,2vw,22px);color:var(--flow-copy);
+ background:var(--surface);
+}
+.flow-head{
+ margin:0 0 clamp(13px,2vw,24px);
+ color:var(--flow-ink);font-weight:800;font-size:clamp(20px,3.42vw,34px);line-height:1.35;
+ text-wrap:balance;overflow-wrap:anywhere;
+}
+.flow-a{
+ border:3px double #b89453;box-shadow:inset 0 0 0 3px #fffefa;
+ background:radial-gradient(ellipse at 50% 0,#fffefb 38%,#edf4fa 100%);
+}
+.flow-a .flow-head{
+ margin-inline:auto;width:fit-content;max-width:100%;padding:10px clamp(12px,3vw,36px);
+ text-align:center;font-family:var(--serif);color:#faf1d9;background:linear-gradient(#1b3c64,#091d37);
+ border:3px double #c49d56;border-radius:8px;
+}
+.flow-b{
+ --surface:#e8f5f9;--line:#87acbf;--flow-ink:#103d58;--flow-bar:#17627a;
+ border:1px solid #a2bfcc;background:linear-gradient(110deg,#fcfefe,#e5f4fc);
+}
+.flow-b .flow-head{padding:5px 0 6px 12px;border-left:5px solid #2595aa;border-bottom:1px solid #a9cbd5;text-align:left}
+.flow-c{
+ --surface:#132f4d;--line:#ccaf72;--flow-ink:#f7e1ad;--flow-bar:#102944;
+ border:1px solid #a78142;background:radial-gradient(ellipse at 65% 0,#234b71 0%,#10253f 70%);
+}
+.flow-c .flow-head{padding:0 0 8px;border-bottom:2px solid #b99657;text-align:center;font-family:var(--serif)}
+.flow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.5vw,16px);list-style:none;margin:0;padding:0;align-items:stretch}
+.flow-step{min-width:0;display:grid;grid-template-rows:auto auto 1fr;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.step-title{display:flex;align-items:center;gap:7px;min-height:52px;padding:7px 8px;background:var(--flow-bar);color:#fff;font-size:clamp(13px,1.6vw,17px);line-height:1.4;font-weight:750;overflow-wrap:anywhere}
+.step-no{flex:0 0 auto;display:grid;place-items:center;width:31px;aspect-ratio:1;color:#fff;font:700 16px/1 Georgia,serif}
+.flow-a .step-no{border:2px double #cda65c;border-radius:50%;background:#0a203d;color:#f4d794}
+.flow-b .step-no{border-radius:4px;background:#eaf8fc;color:#175165;font:750 14px/1 system-ui,sans-serif}
+.flow-c .step-title{border-bottom:2px solid #c39d55}
+.flow-c .step-no{width:auto;color:#f4d28a;border-right:1px solid #bc9a62;padding-right:7px;font-size:21px}
+.step-photo{position:relative;container-type:inline-size;aspect-ratio:1.67;overflow:hidden}
+.step-photo img{position:absolute;display:block;width:300%;height:auto;max-width:none;left:calc(-100% * var(--scene));top:calc((100% - 100cqw) * var(--crop,.12))}
+.step-photo.first img{--crop:.44}
+.step-copy{padding:8px 9px 10px;font-size:clamp(12px,1.38vw,15px);line-height:1.55;color:#284657}
+.flow-hint{display:none}
+.compare{
+ --steel:#abc3db;--quiet:#f2f7fc;--focus:#122f50;--focus-paper:#fff5db;--focus-line:#be9852;--focus-text:#102f50;
+ background:linear-gradient(115deg,#f8fbfe,#eaf3fb);
+ border:1px solid #abc3db;border-radius:8px;
+ padding:clamp(10px,2.05vw,21px);color:var(--navy);
+}
+.compare-head{
+ margin:0 0 clamp(12px,2vw,19px);
+ color:var(--navy);font-size:clamp(20px,3.42vw,32px);font-weight:800;line-height:1.35;
+ text-wrap:balance;
+}
+.compare-a{border:3px double #ad8a49;background:linear-gradient(135deg,#fffefa,#edf4fb)}
+.compare-a .compare-head{font-family:var(--serif);text-align:center}
+.compare-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:clamp(13px,1.7vw,17px);line-height:1.5}
+.compare-table col:first-child{width:26%}
+.compare-table :is(th,td){padding:clamp(6px,1.35vw,12px);overflow-wrap:anywhere;border-right:1px solid var(--steel);border-bottom:1px solid var(--steel);text-align:center;background:#fff}
+.compare-table tr>:first-child{border-left:1px solid var(--steel)}
+.compare-table thead th{background:#edf3f9;font-weight:850;border-top:1px solid var(--steel)}
+.compare-table tbody th{background:var(--quiet);font-weight:700;text-align:left}
+.compare-recommended{position:relative}
+.compare-table .compare-recommended{border-inline:2px solid var(--focus-line)}
+.compare-table thead .compare-recommended{background:var(--focus);color:#fff;border-top:2px solid var(--focus-line)}
+.compare-label{
+ display:block;width:max-content;max-width:100%;margin:0 auto 4px;padding:2px 9px;
+ color:#493512;background:linear-gradient(100deg,#e7c780,#fae9bc,#dcb063);
+ font-size:clamp(10px,1.3vw,13px);line-height:1.45;font-weight:800;
+}
+.compare-table tbody .compare-recommended{background:var(--focus-paper);color:var(--focus-text);font-weight:850}
+.compare-table tbody tr:last-child .compare-recommended{border-bottom:2px solid var(--focus-line)}
+.kpi{font-variant-numeric:tabular-nums;font-weight:900;font-size:1.48em}
+.compare-b{--focus:#216581;--focus-paper:#e5f3fa;--focus-line:#6aa2bd;--focus-text:#0b4b67}
+.compare-b .compare-head{padding:3px 0 6px 11px;border-left:5px solid #25829e}
+.compare-b .compare-table{border-spacing:4px 0}
+.compare-b .compare-table thead th{border-radius:8px 8px 0 0}
+.compare-b .compare-table tbody td{border-left:1px solid var(--steel)}
+.compare-b .compare-table tbody .compare-recommended{border-left:2px solid var(--focus-line)}
+.compare-b .compare-label{background:#fff;color:#165673;border-radius:999px}
+.compare-c{
+ --focus:#102944;--focus-paper:#eff5fb;--focus-line:#af8d51;--focus-text:#0f2b4b;
+ padding-top:0;border-color:#a99060;background:#faf9f2;overflow:hidden;
+}
+.compare-c .compare-head{
+ margin:0 calc(-1 * clamp(10px,2.05vw,21px)) 14px;padding:11px 14px;color:#fff3ce;
+ background:linear-gradient(#204366,#0d2540);border-bottom:3px double #c9a451;
+ font-family:var(--serif);text-align:center;
+}
+.compare-c .compare-table tbody tr:last-child .compare-recommended{background:#112e4c;color:#ffe4a3}
+.compare-c .compare-table tbody tr:last-child>:not(.compare-recommended){background:#e0eaf4}
+.compare-c .kpi{font-family:Georgia,var(--serif);font-size:clamp(22px,4vw,40px);line-height:1}
+@media(max-width:650px){
+ .flow-steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
+ .flow-step{scroll-snap-align:start}
+ .flow-hint{display:block;text-align:right;font-size:12px;margin:5px 0;color:#1b566e}
+ .flow-c .flow-hint{color:#f5e7c1}
+ .step-title{min-height:42px}
+ .compare-table col:first-child{width:25%}
+}
+
+</style></head>
+<body><main>
+<h1>クリーニングの手順・比較表<br>LPデザイン案</h1>
+<nav aria-label="確認箇所"><a href="#headings">見出し3案</a><a href="#tables">比較表3案</a></nav>
+<section id="headings"><h2>手順の見出し3案</h2><article class="proposal"><h3 class="option-name">A｜濃紺の帯と金の番号</h3>
+<div class="flow flow-a"><p class="flow-head">宅配クリーニングのご利用の流れ</p>
+<p class="flow-hint">画像は横にスワイプできます <span aria-hidden="true">→</span></p>
+<ol class="flow-steps" aria-label="クリーニングの3ステップ" tabindex="0"><li class="flow-step">
+<span class="step-title"><span class="step-no">01</span><span>スマホで申し込む</span></span>
+<div class="step-photo first" style="--scene:0"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">希望の集荷日を選ぶ。</p>
+</li><li class="flow-step">
+<span class="step-title"><span class="step-no">02</span><span>玄関先で預ける</span></span>
+<div class="step-photo" style="--scene:1"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">衣類を配送スタッフに渡す。</p>
+</li><li class="flow-step">
+<span class="step-title"><span class="step-no">03</span><span>自宅で受け取る</span></span>
+<div class="step-photo" style="--scene:2"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">仕上がった衣類が家に届く。</p>
+</li></ol>
+</div></article><article class="proposal"><h3 class="option-name">B｜清潔感のある水色</h3>
+<div class="flow flow-b"><p class="flow-head">スマホで申し込み、受け取りまで自宅で。</p>
+<p class="flow-hint">画像は横にスワイプできます <span aria-hidden="true">→</span></p>
+<ol class="flow-steps" aria-label="クリーニングの3ステップ" tabindex="0"><li class="flow-step">
+<span class="step-title"><span class="step-no">01</span><span>スマホで申し込む</span></span>
+<div class="step-photo first" style="--scene:0"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">希望の集荷日を選ぶ。</p>
+</li><li class="flow-step">
+<span class="step-title"><span class="step-no">02</span><span>玄関先で預ける</span></span>
+<div class="step-photo" style="--scene:1"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">衣類を配送スタッフに渡す。</p>
+</li><li class="flow-step">
+<span class="step-title"><span class="step-no">03</span><span>自宅で受け取る</span></span>
+<div class="step-photo" style="--scene:2"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">仕上がった衣類が家に届く。</p>
+</li></ol>
+</div></article><article class="proposal"><h3 class="option-name">C｜濃紺と金のライン</h3>
+<div class="flow flow-c"><p class="flow-head">お店に行かずに、家で完結。</p>
+<p class="flow-hint">画像は横にスワイプできます <span aria-hidden="true">→</span></p>
+<ol class="flow-steps" aria-label="クリーニングの3ステップ" tabindex="0"><li class="flow-step">
+<span class="step-title"><span class="step-no">01</span><span>スマホで申し込む</span></span>
+<div class="step-photo first" style="--scene:0"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">希望の集荷日を選ぶ。</p>
+</li><li class="flow-step">
+<span class="step-title"><span class="step-no">02</span><span>玄関先で預ける</span></span>
+<div class="step-photo" style="--scene:1"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">衣類を配送スタッフに渡す。</p>
+</li><li class="flow-step">
+<span class="step-title"><span class="step-no">03</span><span>自宅で受け取る</span></span>
+<div class="step-photo" style="--scene:2"><img src="../figures/refine06/pickup-scenes.webp" alt=""></div>
+<p class="step-copy">仕上がった衣類が家に届く。</p>
+</li></ol>
+</div></article></section>
+<section id="tables"><h2>比較表3案</h2><article class="proposal"><h3 class="option-name">A｜濃紺と金枠の対比</h3>
+<div class="compare compare-a"><p class="compare-head" id="compare-title-a">宅配と店舗持ち込みは、何が違う？</p>
+<table class="compare-table" aria-labelledby="compare-title-a">
+<colgroup><col><col><col></colgroup>
+<thead><tr><th scope="col">比較項目</th><th scope="col">店舗持ち込み</th><th scope="col" class="compare-recommended"><span class="compare-label">おすすめ</span>宅配クリーニング</th></tr></thead>
+<tbody><tr><th scope="row">預ける場所</th><td>お店に持参</td><td class="compare-recommended">自宅で集荷</td></tr><tr><th scope="row">受け取る場所</th><td>お店で受取</td><td class="compare-recommended">自宅に配送</td></tr><tr><th scope="row">店に行く回数</th><td>預ける時と受取時</td><td class="compare-recommended"><strong class="kpi">0回</strong></td></tr></tbody></table>
+</div></article><article class="proposal"><h3 class="option-name">B｜水色のカードで比較</h3>
+<div class="compare compare-b"><p class="compare-head" id="compare-title-b">預け方と受け取り方を比べる</p>
+<table class="compare-table" aria-labelledby="compare-title-b">
+<colgroup><col><col><col></colgroup>
+<thead><tr><th scope="col">比較項目</th><th scope="col" class="compare-recommended"><span class="compare-label">おすすめ</span>宅配クリーニング</th><th scope="col">店舗持ち込み</th></tr></thead>
+<tbody><tr><th scope="row">預ける場所</th><td class="compare-recommended">自宅で集荷</td><td>お店に持参</td></tr><tr><th scope="row">受け取る場所</th><td class="compare-recommended">自宅に配送</td><td>お店で受取</td></tr><tr><th scope="row">店に行く回数</th><td class="compare-recommended"><strong class="kpi">0回</strong></td><td>預ける時と受取時</td></tr></tbody></table>
+</div></article><article class="proposal"><h3 class="option-name">C｜最下段の「0回」を強調</h3>
+<div class="compare compare-c"><p class="compare-head" id="compare-title-c">お店に行く回数で比べる</p>
+<table class="compare-table" aria-labelledby="compare-title-c">
+<colgroup><col><col><col></colgroup>
+<thead><tr><th scope="col">比較項目</th><th scope="col">店舗持ち込み</th><th scope="col" class="compare-recommended"><span class="compare-label">おすすめ</span>宅配クリーニング</th></tr></thead>
+<tbody><tr><th scope="row">預ける場所</th><td>お店に持参</td><td class="compare-recommended">自宅で集荷</td></tr><tr><th scope="row">受け取る場所</th><td>お店で受取</td><td class="compare-recommended">自宅に配送</td></tr><tr><th scope="row">店に行く回数</th><td>預ける時と受取時</td><td class="compare-recommended"><strong class="kpi">0回</strong></td></tr></tbody></table>
+</div></article></section>
+</main></body></html>
