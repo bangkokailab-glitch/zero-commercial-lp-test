@@ -376,6 +376,28 @@
 
 
 </style>
+<style id="secret-06-step-swipe">
+#secret-06 .r2-step-reading-hint{display:none}
+#secret-06 #diagram-review-06 .r2-steps:focus-visible{outline:2px solid #176b73;outline-offset:2px}
+@media(max-width:767px){
+ #secret-06 #diagram-review-06 .r2-steps{
+  grid-template-columns:none;
+  grid-auto-flow:column;
+  grid-auto-columns:calc(var(--demo-height) * 1.03);
+  overflow-x:auto;
+  overscroll-behavior-inline:contain;
+  scroll-snap-type:x mandatory;
+ }
+ #secret-06 #diagram-review-06 .r2-steps li{scroll-snap-align:start}
+ #secret-06 .r2-step-reading-hint{
+  display:block;
+  margin:-18px 0 24px;
+  color:#176b73;
+  font-size:13px;
+  text-align:right;
+ }
+}
+</style>
 </head>
 <body data-editorial-version="20261026"><div id="container">
 <header class="zero-confirmed-scope" id="top-header">
@@ -566,13 +588,14 @@
 <h5 class="r2-format-title">図解<span class="zero-fullwidth-bracket">（</span>仕組み・ステップ図<span class="zero-fullwidth-bracket">）</span></h5>
 <p>1枚の図で伝える主張は1つに絞り、色数はメインカラー＋強調色の2色程度に抑える。</p>
 <p>文章をそのまま図の中に書き込まず、短いラベルと視覚イメージで理解できる状態にする。</p>
-<figure class="ref06 case06-tender r2-gallery" id="diagram-review-06"><figcaption>図解 ｜ 自宅で完結するクリーニングの流れ</figcaption><ol class="r2-steps"><li><div class="r2-step-label">STEP <b>01</b></div>
+<figure class="ref06 case06-tender r2-gallery" id="diagram-review-06"><figcaption>図解 ｜ 自宅で完結するクリーニングの流れ</figcaption><ol class="r2-steps" tabindex="0" aria-label="自宅で完結するクリーニングの3ステップ" aria-describedby="secret-06-step-hint"><li><div class="r2-step-label">STEP <b>01</b></div>
 <div class="r2-step-photo"><div class="r2-step-scene" style="--scene-index:0"><img src="figures/refine06/pickup-scenes.webp" alt="スマホで申し込む" loading="lazy" decoding="async"></div></div>
 <div class="r2-step-copy"><strong>スマホで申し込む</strong><small>希望の集荷日を選ぶ。</small></div></li><li><div class="r2-step-label">STEP <b>02</b></div>
 <div class="r2-step-photo"><div class="r2-step-scene" style="--scene-index:1"><img src="figures/refine06/pickup-scenes.webp" alt="玄関先で預ける" loading="lazy" decoding="async"></div></div>
 <div class="r2-step-copy"><strong>玄関先で預ける</strong><small>衣類を配送スタッフに渡す。</small></div></li><li><div class="r2-step-label">STEP <b>03</b></div>
 <div class="r2-step-photo"><div class="r2-step-scene" style="--scene-index:2"><img src="figures/refine06/pickup-scenes.webp" alt="自宅で受け取る" loading="lazy" decoding="async"></div></div>
 <div class="r2-step-copy"><strong>自宅で受け取る</strong><small>仕上がった衣類が家に届く。</small></div></li></ol></figure>
+<p id="secret-06-step-hint" class="r2-step-reading-hint">横にスワイプして3ステップを見る <span aria-hidden="true">→</span></p>
 <h5 class="r2-format-title">比較表</h5>
 <p>他社や他手段との違いをひと目で伝えるため、<mark><strong>自社サービスの列だけに淡い背景色や太枠、おすすめラベルを添えて際立たせる</strong></mark>。</p>
 <p>他社の列は無彩色<span class="zero-fullwidth-bracket">（</span>白やグレー<span class="zero-fullwidth-bracket">）</span>に抑えることで、比較の結論がすぐ目に入る。</p>
