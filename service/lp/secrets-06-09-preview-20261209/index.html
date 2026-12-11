@@ -161,6 +161,19 @@
  #secret-06 .typeface-table th,#secret-06 .typeface-table td{overflow-wrap:anywhere}
 }
 </style>
+<style id="typeface-table-scroll-style">
+#secret-06 .s69-typefaces .typeface-table-scroll{overflow-x:auto;margin-top:clamp(10px,1.6vw,20px)}
+#secret-06 .s69-typefaces .typeface-table-scroll .typeface-table{margin:0}
+#secret-06 .s69-typefaces .typeface-table-scroll:focus-visible{outline:2px solid #176b73;outline-offset:3px}
+#secret-06 .s69-typefaces .typeface-scroll-hint{display:none}
+#secret-06 .s69-typefaces .typeface-note{margin:10px 0 0;font-size:clamp(13px,1.35vw,16px);line-height:1.65;color:#213039;text-align:left}
+@media(max-width:560px){
+ #secret-06 .s69-typefaces .typeface-scroll-hint{display:block;margin:12px 0 3px;font-size:13px;font-weight:700;line-height:1.5;color:#176b73;text-align:right}
+ #secret-06 .s69-typefaces .typeface-table-scroll{margin-top:0}
+ #secret-06 .s69-typefaces .typeface-table-scroll .typeface-table{min-width:480px}
+ #secret-06 .s69-typefaces .typeface-table tbody th span{display:inline}
+}
+</style>
 </head>
 <body data-editorial-version="20261026"><div id="container">
 <header class="zero-confirmed-scope" id="top-header">
@@ -301,8 +314,6 @@
 <h4>② スマホでも読み飛ばされない<span class="zero-fullwidth-bracket">「</span>フォントと文字サイズ差<span class="zero-fullwidth-bracket">」</span></h4>
 
 <p>フォントの選び方も、商材の印象と読みやすさを左右します。</p>
-<dl class="s69-points"><dt>ゴシック体</dt><dd>視認性が高く、スマホ閲覧やBtoB・日用品・IT系商材に適している</dd><dt>明朝体</dt><dd>上品さや信頼感、高級感を伝えたい美容・医療・高単価商材の見出しに向いている</dd></dl>
-<p>※本文まで細い明朝体にするとスマホでは読みにくくなるため注意する</p>
 <section class="s69-typefaces" id="secret-06-typefaces" aria-labelledby="secret-06-typefaces-title">
 <h5 id="secret-06-typefaces-title">ゴシック体と明朝体の使い分け</h5>
 <div class="typeface-examples">
@@ -315,6 +326,8 @@
 <img src="figures/typefaces/advisory.webp" alt="ファミリーオフィスLPのファーストビュー。『経営者の、その先を設計する。』を明朝体で表示。" width="951" height="597" loading="lazy" decoding="async">
 </figure>
 </div>
+<p class="typeface-scroll-hint" id="typeface-scroll-hint">表は横にスクロールできます <span aria-hidden="true">↔</span></p>
+<div class="typeface-table-scroll" role="region" aria-label="書体の比較表" aria-describedby="typeface-scroll-hint" tabindex="0">
 <table class="typeface-table" aria-label="ゴシック体と明朝体の比較">
 <colgroup><col><col><col></colgroup>
 <thead>
@@ -332,11 +345,13 @@
 </tr>
 <tr>
 <th scope="row">向いて<span>いる用途</span></th>
-<td>採用支援やITサービスなど、法人担当者に要点を素早く伝えたいとき。</td>
-<td>ファミリーオフィスのように、信頼感や上質さを伝えたい高単価サービスの見出し。</td>
+<td>視認性が高く、スマホ閲覧やBtoB・日用品・IT系商材に適している</td>
+<td>上品さや信頼感、高級感を伝えたい美容・医療・高単価商材の見出しに向いている</td>
 </tr>
 </tbody>
 </table>
+</div>
+<p class="typeface-note">※本文まで細い明朝体にするとスマホでは読みにくくなるため注意する</p>
 </section>
 <p>また、秘訣04で解説したスキャンライン<span class="zero-fullwidth-bracket">（</span>見出しや図解などで全体像が伝わる設計<span class="zero-fullwidth-bracket">）</span>を機能させるには、大見出し・小見出し・本文の文字サイズ差をはっきりつけることが重要です。</p>
 <p><mark><strong>文字サイズにメリハリがあると、流し読みの視線が自然と重要な見出しに引っかかります。</strong></mark></p>
