@@ -748,35 +748,6 @@
 }
 </style>
 <style id="secret-06-offer-points">
-#secret #case06-tender-04 .case-first-copy > p {
- padding-inline:0;
- text-wrap:wrap;
-}
-#secret-06 :is(.ref-offer-pair,.ref-micro-pair) {
- align-items:start;
-}
-#secret-06 .ref-offer-pair {
- margin-block-start:8px;
-}
-#secret-06 #case06-tender-07 {
- padding-block-start:clamp(8px,1.2vw,16px);
-}
-#secret-06 #case06-tender-07 .ref-zoom {
- display:block;
-}
-#secret-06 :is(.ref-offer-pair,.ref-micro-pair) .ref-prose .demo-title {
- margin:2px 0 12px;
- color:#111;
- font-family:var(--zero-shingo-bold);
- font-size:clamp(18px,2.4vw,26px);
- font-weight:700;
- line-height:1.33;
- text-align:left;
- text-wrap:balance;
-}
-#secret-06 :is(.ref-offer-pair,.ref-micro-pair) .ref-prose .demo-title + p {
- margin-block-start:0;
-}
 #secret .zero-point-frame {
  min-width:0;
  margin:0 0 24px;
@@ -886,8 +857,128 @@
  24% { opacity:1; }
  38%,100% { opacity:0; transform:translateX(430%) skewX(-19deg); }
 }
-@media(max-width:768px) {
- #secret-06 :is(.ref-offer-pair,.ref-micro-pair) .ref-prose .demo-title { text-align:center; }
+</style>
+<style id="secret-case-example-layout">
+#secret #secret-06 .rewrite-copy .case-example,
+#secret #secret-07 .rewrite-copy .case-example {
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  margin:20px 0 26px;
+  padding:0;
+  background:none;
+}
+#secret .case-example {
+  --case-inset:28px;
+  --case-device-inset:36px;
+  --case-phone-width:clamp(198px,70.4vw,308px);
+  --case-figure-color:#f8f5f6;
+}
+#secret #secret-06 .case-example .case-example-grid,
+#secret .case-example.case-example-grid {
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:start;
+  gap:clamp(22px,2.4vw,34px);
+}
+#secret #secret-06 .case-example .case-example-media,
+#secret #secret-07 .case-example .case-example-media {
+  box-sizing:border-box;
+  min-width:0;
+  margin:0;
+  padding:var(--case-inset);
+  background:var(--case-figure-color);
+}
+#secret #secret-06 .case-example .case-example-phone,
+#secret #secret-07 .case-example .case-example-phone {
+  padding-inline:var(--case-device-inset);
+}
+#secret .case-example .r2-device-slot {
+  width:var(--case-phone-width);
+  margin:0 auto;
+}
+#secret .case-example .r2-screen {
+  width:91%;
+}
+#secret .case-example .ref-scroll-window {
+  position:absolute;
+  height:auto;
+}
+#secret .case-example .ref-note {
+  margin:8px 0 0;
+  color:#445d64;
+  text-align:center;
+}
+#secret #secret-06 .case-example .case-example-copy,
+#secret #secret-07 .case-example .case-example-copy {
+  display:block;
+  min-width:0;
+  margin:0;
+  padding:0;
+  text-align:left;
+}
+#secret .case-example .case-example-heading {
+  margin:0 0 14px;
+}
+#secret .case-example .case-example-heading .demo-source {
+  margin:0 0 4px;
+}
+#secret #secret-06 .case-example .case-example-heading .demo-title,
+#secret #secret-07 .case-example .case-example-heading .demo-title {
+  display:block;
+  min-block-size:0;
+  margin:0;
+  color:#111;
+  font-family:var(--zero-shingo-bold);
+  font-size:clamp(18px,2.4vw,26px);
+  font-weight:700;
+  line-height:1.33;
+  text-align:left;
+  text-wrap:wrap;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#secret :is(#secret-06,#secret-07) .case-example .case-example-copy > p {
+  margin:0 0 1em;
+  padding:0;
+  font-size:inherit;
+  line-height:1.75;
+  text-align:left;
+  text-wrap:wrap;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  white-space:normal;
+}
+#secret :is(#secret-06,#secret-07) .case-example .case-example-copy > :last-child {
+  margin-block-end:0;
+}
+#secret :is(#secret-06,#secret-07) .case-example .case-example-copy {
+  font-size:var(--secret06-text,18px);
+}
+#secret #case06-tender-04 .case-example-copy :is(.r2-next-phrase,.r2-next-quote) {
+  white-space:normal;
+  letter-spacing:inherit;
+}
+#secret #case06-tender-01 .case-example-copy .fv01-priority-list {
+  grid-template-rows:none;
+  padding:0;
+}
+#secret-06[data-case="megacure"] .case-example.ref-pair:has(.case06-tender) {
+  display:block;
+}
+@media(max-width:820px) {
+  #secret .case-example {
+    --case-inset:20px;
+    --case-device-inset:28px;
+  }
+  #secret #secret-06 .case-example .case-example-grid,
+  #secret .case-example.case-example-grid {
+    grid-template-columns:minmax(0,1fr);
+    gap:18px;
+  }
+  #secret :is(#secret-06,#secret-07) .case-example .case-example-copy {
+    font-size:17px;
+  }
 }
 </style>
 </head>
@@ -947,12 +1038,11 @@
 <p>LPを開いたユーザーは、わずか数秒で<span class="zero-fullwidth-bracket">「</span>自分に関係があるか<span class="zero-fullwidth-bracket">」</span><span class="zero-fullwidth-bracket">「</span>続きを読む価値があるか<span class="zero-fullwidth-bracket">」</span>を判断します。</p>
 <p>秘訣04で定めたビッグアイデアや秘訣05のコピーがどれだけ優れていても、<mark><strong>最初の画面が雑然としていたり、商材の印象と合っていなかったりすれば、文字を読む前に離脱されてしまいます。</strong></mark></p>
 <h4>①見る順番を決める<span class="zero-fullwidth-bracket">「</span>情報の優先順位<span class="zero-fullwidth-bracket">」</span></h4>
-<figure class="design-demo06 case06-tender fv01-lesson r2-case-layout" id="case06-tender-01" aria-label="テンダーラビングケアサービス。最優先・第2優先・第3優先">
-  <figcaption class="case-mobile-title"><span class="demo-source">LP制作実績（テンダーラビングケアサービス）</span><strong class="demo-title">最初の画面は、見せる順番から考える</strong></figcaption>
-  <div class="case-first-grid">
-    <div class="ref-tender-art r2-tender"><div class="r2-device-slot"><div class="r2-handset"><div class="r2-screen"><img src="figures/secret06-v2/tender-first-and-next.webp" alt="テンダーラビングケアサービスのスマホ版。60秒無料登録の下に「保育のお仕事探しに悩んでいませんか？」が続く。" loading="lazy" decoding="async"></div></div><span class="ref-pin ref-pin-1" aria-hidden="true">1</span><span class="ref-pin ref-pin-2" aria-hidden="true">2</span><span class="ref-pin ref-pin-3" aria-hidden="true">3</span></div></div>
-    <div class="case-first-copy">
-      <div class="case-title-label"><span class="demo-source">LP制作実績（テンダーラビングケアサービス）</span><strong class="demo-title">最初の画面は、見せる順番から考える</strong></div>
+<figure class="design-demo06 case06-tender fv01-lesson r2-case-layout case-example" id="case06-tender-01" aria-label="テンダーラビングケアサービス。最優先・第2優先・第3優先">
+  <div class="case-first-grid case-example-grid">
+    <div class="ref-tender-art r2-tender case-example-media case-example-phone"><div class="r2-device-slot"><div class="r2-handset"><div class="r2-screen"><img src="figures/secret06-v2/tender-first-and-next.webp" alt="テンダーラビングケアサービスのスマホ版。60秒無料登録の下に「保育のお仕事探しに悩んでいませんか？」が続く。" loading="lazy" decoding="async"></div></div><span class="ref-pin ref-pin-1" aria-hidden="true">1</span><span class="ref-pin ref-pin-2" aria-hidden="true">2</span><span class="ref-pin ref-pin-3" aria-hidden="true">3</span></div></div>
+    <div class="case-first-copy case-example-copy">
+      <div class="case-example-heading"><span class="demo-source">LP制作実績（テンダーラビングケアサービス）</span><h5 class="demo-title">最初の画面は、見せる順番から考える</h5></div>
       <dl class="fv01-priority-list"><div class="case-point"><dt>最優先<span class="zero-fullwidth-bracket">（</span>主役<span class="zero-fullwidth-bracket">）</span></dt><dd>メインコピーとメインビジュアル<span class="zero-fullwidth-bracket">（</span><span class="zero-fullwidth-bracket">「</span>何の商材で、どんな未来が得られるか<span class="zero-fullwidth-bracket">」</span>をひと目で分かるようにする<span class="zero-fullwidth-bracket">）</span><small class="fv01-reference">「保育士のお仕事探しなら」と、保育士が子どもと過ごす写真。</small></dd></div><div class="case-point"><dt>第2優先<span class="zero-fullwidth-bracket">（</span>裏付け<span class="zero-fullwidth-bracket">）</span></dt><dd>実績バッジ・満足度・保証などの信頼材料<span class="zero-fullwidth-bracket">（</span>続きを読む理由を補強する<span class="zero-fullwidth-bracket">）</span><small class="fv01-reference">金色の「21年の保育実績」バッジ。</small></dd></div><div class="case-point"><dt>第3優先<span class="zero-fullwidth-bracket">（</span>出口<span class="zero-fullwidth-bracket">）</span></dt><dd>CTAボタン<span class="zero-fullwidth-bracket">（</span>すぐ行動したい人の入口を分かりやすく示す<span class="zero-fullwidth-bracket">）</span><small class="fv01-reference">ピンクの「まずはカンタン60秒無料登録」ボタン。</small></dd></div></dl>
     </div>
   </div>
@@ -992,11 +1082,10 @@
 <h4>③最初の画面に詰め込みすぎず、続きへ視線を送る</h4>
 
 
-<figure class="design-demo06 case06-tender r2-case-layout r2-next" id="case06-tender-04">
-<figcaption class="case-mobile-title"><span class="demo-source">LP制作実績（モバイル保険）</span><strong class="demo-title">最初の画面から次のパートへつなぐ</strong></figcaption>
-<div class="case-first-grid">
-    <div class="ref-tender-art r2-tender"><div class="r2-device-slot"><div class="r2-handset"><div class="r2-screen"><span class="ref-zoom"><img src="figures/secret06-v2/mobilehoken-next.webp" alt="モバイル保険のスマホ版。申込みボタンの下に、スマホ保険の説明見出しが見える。" loading="lazy" decoding="async"></span></div></div></div></div>
-    <div class="case-first-copy ref-prose"><div class="case-title-label"><span class="demo-source">LP制作実績（モバイル保険）</span><strong class="demo-title">最初の画面から次のパートへつなぐ</strong></div><p>ファーストビューは<span class="zero-fullwidth-bracket">「</span>すべてを<span class="r2-next-phrase">説明し切る場所</span><span class="zero-fullwidth-bracket">」</span>ではありません。</p>
+<figure class="design-demo06 case06-tender r2-case-layout case-example r2-next" id="case06-tender-04">
+<div class="case-first-grid case-example-grid">
+    <div class="ref-tender-art r2-tender case-example-media case-example-phone"><div class="r2-device-slot"><div class="r2-handset"><div class="r2-screen"><span class="ref-zoom"><img src="figures/secret06-v2/mobilehoken-next.webp" alt="モバイル保険のスマホ版。申込みボタンの下に、スマホ保険の説明見出しが見える。" loading="lazy" decoding="async"></span></div></div></div></div>
+    <div class="case-first-copy ref-prose case-example-copy"><div class="case-example-heading"><span class="demo-source">LP制作実績（モバイル保険）</span><h5 class="demo-title">最初の画面から次のパートへつなぐ</h5></div><p>ファーストビューは<span class="zero-fullwidth-bracket">「</span>すべてを<span class="r2-next-phrase">説明し切る場所</span><span class="zero-fullwidth-bracket">」</span>ではありません。</p>
 <p>細かい成分解説や条件まで詰め込むと、特に<span class="r2-next-phrase">スマートフォン画面</span>では文字が小さくなり、圧迫感から離脱を招きます。</p>
 <p class="r2-next-three-lines">最初の画面では、<br><span class="r2-next-quote"><span class="zero-fullwidth-bracket">「</span>望む未来・方法・信頼のきっかけ<span class="zero-fullwidth-bracket">」</span></span><br>だけをすっきり収め、</p>
 <p><mark><strong>画面下端から次のパートの見出しや要素が少し覗くように配置する</strong></mark>など、<br><span class="r2-next-phrase">自然と下へスクロール</span>したくなる設計を意識します。</p></div>
@@ -1012,11 +1101,10 @@
 <p>ここでは、それらの要素を実際のデザインへ落とし込む際に、安っぽさを防ぎ<span class="zero-fullwidth-bracket">「</span>信頼できる商材だ<span class="zero-fullwidth-bracket">」</span>と感じてもらうための視覚ルールを整理します。</p>
 <h4>①配色は<span class="zero-fullwidth-bracket">「</span>3色の比率<span class="zero-fullwidth-bracket">」</span>で決め、商材の世界観を揃える</h4>
 
-<figure class="design-demo06 case06-tender r2-case-layout r2-palette" id="case06-tender-05">
-<figcaption class="case-mobile-title"><span class="demo-source">LP制作実績（つばさ高齢者施設紹介センター）</span><strong class="demo-title">LPの配色は、次の3つの役割と比率を基準に設計します。</strong></figcaption>
-<div class="case-first-grid">
-    <div class="ref-tender-art r2-tender"><div class="r2-device-slot"><div class="r2-handset"><div class="r2-screen"><span class="ref-zoom"><img src="figures/secret06-v2/tsubasa-full-view.webp" alt="つばさ高齢者施設紹介センターのスマホ版。青い帯、白い背景、オレンジの申込みボタン。" loading="lazy" decoding="async"></span></div></div></div></div>
-    <div class="case-first-copy ref-prose"><div class="case-title-label"><span class="demo-source">LP制作実績（つばさ高齢者施設紹介センター）</span><strong class="demo-title">LPの配色は、次の3つの役割と比率を基準に設計します。</strong></div><dl class="r2-color-list"><div><dt><span>ベースカラー<span class="zero-fullwidth-bracket">（</span>約70%<span class="zero-fullwidth-bracket">）</span></span></dt><dd>白や淡いグレーなど、本文を読みやすくする背景色</dd></div><div><dt><span>メインカラー<span class="zero-fullwidth-bracket">（</span>約25%<span class="zero-fullwidth-bracket">）</span></span></dt><dd>見出しや枠線に使い、商材のイメージをつくる中心色</dd></div><div><dt><span>アクセントカラー<span class="zero-fullwidth-bracket">（</span>約5%<span class="zero-fullwidth-bracket">）</span></span></dt><dd>CTAボタンや本当に強調したい箇所だけに使う色</dd></div></dl></div>
+<figure class="design-demo06 case06-tender r2-case-layout case-example r2-palette" id="case06-tender-05">
+<div class="case-first-grid case-example-grid">
+    <div class="ref-tender-art r2-tender case-example-media case-example-phone"><div class="r2-device-slot"><div class="r2-handset"><div class="r2-screen"><span class="ref-zoom"><img src="figures/secret06-v2/tsubasa-full-view.webp" alt="つばさ高齢者施設紹介センターのスマホ版。青い帯、白い背景、オレンジの申込みボタン。" loading="lazy" decoding="async"></span></div></div></div></div>
+    <div class="case-first-copy ref-prose case-example-copy"><div class="case-example-heading"><span class="demo-source">LP制作実績（つばさ高齢者施設紹介センター）</span><h5 class="demo-title">LPの配色は、次の3つの役割と比率を基準に設計します。</h5></div><dl class="r2-color-list"><div><dt><span>ベースカラー<span class="zero-fullwidth-bracket">（</span>約70%<span class="zero-fullwidth-bracket">）</span></span></dt><dd>白や淡いグレーなど、本文を読みやすくする背景色</dd></div><div><dt><span>メインカラー<span class="zero-fullwidth-bracket">（</span>約25%<span class="zero-fullwidth-bracket">）</span></span></dt><dd>見出しや枠線に使い、商材のイメージをつくる中心色</dd></div><div><dt><span>アクセントカラー<span class="zero-fullwidth-bracket">（</span>約5%<span class="zero-fullwidth-bracket">）</span></span></dt><dd>CTAボタンや本当に強調したい箇所だけに使う色</dd></div></dl></div>
 </div>
 </figure>
 
@@ -1111,7 +1199,7 @@
 <p>また、単なる四角い色枠ではなく、わずかな影や枠線、矢印アイコン<span class="zero-fullwidth-bracket">（</span>→<span class="zero-fullwidth-bracket">）</span>、十分な内側の余白を設けることで、<span class="zero-fullwidth-bracket">「</span>ここを押せる<span class="zero-fullwidth-bracket">」</span>とひと目で分かるボタンに仕上がります。</p>
 <h4>②<span class="zero-fullwidth-bracket">「</span>一番選んでほしい選択肢<span class="zero-fullwidth-bracket">」</span>へ視線を集めるオファー設計</h4>
 
-<div class="ref-pair ref-offer-pair"><div class="ref-visual"><figure class="ref06 case06-tender" id="case06-tender-07"><span class="ref-zoom"><img src="figures/cases06/lesson-lady-offer.webp" alt="レディホワイトのLP。定期コースを大きく見せ、その下に単品購入。" loading="lazy" decoding="async"></span></figure></div><div class="ref-prose"><h5 class="demo-title">選んでほしいコースを最初に</h5>
+<div class="ref-pair ref-offer-pair case-example case-example-grid"><div class="ref-visual"><figure class="ref06 case06-tender case-example-media" id="case06-tender-07"><span class="ref-zoom"><img src="figures/cases06/lesson-lady-offer.webp" alt="レディホワイトのLP。定期コースを大きく見せ、その下に単品購入。" loading="lazy" decoding="async"></span></figure></div><div class="ref-prose case-example-copy"><div class="case-example-heading"><h5 class="demo-title">選んでほしいコースを最初に</h5></div>
 <p>ホワイトニング商品の<span class="zero-fullwidth-bracket">「</span>定期コース・3本セット・単品<span class="zero-fullwidth-bracket">」</span>や、BtoBの<span class="zero-fullwidth-bracket">「</span>複数プラン・無料相談と資料請求<span class="zero-fullwidth-bracket">」</span>のように選択肢が複数並ぶ場面では、<mark><strong>すべてを同じ大きさ・同じ色で並べてはいけません。</strong></mark></p>
 <p>選択肢が対等すぎると、読み手はどれを選べばいいか迷って離脱しやすくなります。</p>
 <p>最もおすすめしたい選択肢<span class="zero-fullwidth-bracket">（</span>初回限定の定期コースや、標準プランなど<span class="zero-fullwidth-bracket">）</span>は、次のように視覚的なメリハリをつけて迷いを減らします。</p>
@@ -1133,7 +1221,7 @@
 
 
 
-<div class="ref-pair ref-micro-pair"><div class="ref-visual"><figure class="ref06 case06-tender" id="case06-tender-02" aria-labelledby="secret-06-micro-title"><ul class="ref-cta-stack">
+<div class="ref-pair ref-micro-pair case-example case-example-grid"><div class="ref-visual"><figure class="ref06 case06-tender case-example-media" id="case06-tender-02" aria-labelledby="secret-06-micro-title"><ul class="ref-cta-stack">
     <li class="ref-cta-salon"><div class="ref-cta-motion ref-salon-motion">
       <img src="figures/refine06/salon-cta.webp" width="817" height="194" alt="LINEで初回クーポンを受け取る" loading="lazy" decoding="async" draggable="false">
       <span class="ref-salon-motion__label" aria-hidden="true">
@@ -1154,7 +1242,7 @@
       </div>
     </div></li>
     <li class="ref-cta-tender"><div class="ref-cta-motion ref-tender-motion"><img src="figures/cases06/primary.webp" width="800" height="146" alt="まずはカンタン60秒無料登録" loading="lazy" decoding="async" draggable="false"></div></li>
-    </ul></figure></div><div class="ref-prose"><h5 class="demo-title" id="secret-06-micro-title">ボタンと補足をひと目で読む</h5>
+    </ul></figure></div><div class="ref-prose case-example-copy"><div class="case-example-heading"><h5 class="demo-title" id="secret-06-micro-title">ボタンと補足をひと目で読む</h5></div>
 <p>秘訣01・05で設計したマイクロコピー<span class="zero-fullwidth-bracket">（</span><span class="zero-fullwidth-bracket">「</span>回数縛りなし・全額返金保証つき<span class="zero-fullwidth-bracket">」</span><span class="zero-fullwidth-bracket">「</span>入力1分・相談後のしつこい営業なし<span class="zero-fullwidth-bracket">」</span>など<span class="zero-fullwidth-bracket">）</span>は、小さな注釈のように離して置くのではなく、<mark><strong>ボタンのすぐ上に吹き出しやリボン風にあしらい、ボタンと一体に見えるように配置します。</strong></mark></p>
 <p>安心材料が目に入った直後にボタンへ視線が落ちる並びをつくることで、押す前のためらいを減らせます。</p>
 <p>さらにボタン周辺に十分な余白を確保し、他の要素と干渉しない独立したエリアにすることで、スムーズに次の行動へ導きます。</p></div></div>
@@ -1216,10 +1304,10 @@
 <dl class="s69-points"><dt>画像の軽量化</dt><dd>高解像度の画像をそのまま載せず、表示サイズに合わせて書き出し、容量の軽い画像形式へ変換して圧縮する。</dd><dt>読み込み順の工夫</dt><dd>最初に見えるファーストビューの要素を優先的に表示させ、画面の下にある画像はスクロールに合わせて読み込む設定<span class="zero-fullwidth-bracket">（</span>遅延読み込み<span class="zero-fullwidth-bracket">）</span>を使う。</dd><dt>不要な装飾・スクリプトの削減</dt><dd>ページ全体が重くなる過度なアニメーションや、使っていない外部スクリプトを削る。</dd></dl>
 <h4>③親指で無理なく押せる<span class="zero-fullwidth-bracket">「</span>操作性と追従CTAの設計<span class="zero-fullwidth-bracket">」</span></h4>
 
-<div class="ref-pair ref-scroll-pair"><div class="ref-visual"><figure class="ref06 " id="scroll-lp-07"><figcaption>スマホの中を動かして、追従ボタンを試す</figcaption>
-<div class="ref-scroll-phone"><div class="ref-scroll-window"><iframe src="https://bangkokailab-glitch.github.io/salon-de-six-test/follow-cta-pc-fit/?v=7da878c" title="バンコク男磨きセット。枠の中を上下にスクロール" loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div>
-<small class="ref-note">枠内を上下にスクロールできます。</small>
-<a class="ref-demo-link" href="https://bangkokailab-glitch.github.io/salon-de-six-test/follow-cta-pc-fit/?v=7da878c" target="_blank" rel="noopener noreferrer">実演LPを別画面で開く ↗</a></figure></div><div class="ref-prose"><p>スマホでは指先で操作するため、ボタンが小さすぎたりリンク同士が近すぎたりすると、押し間違いが起きて離脱につながります。</p>
+<div class="ref-pair ref-scroll-pair case-example case-example-grid"><div class="ref-visual"><figure class="ref06 case-example-media case-example-phone" id="scroll-lp-07" aria-labelledby="scroll-lp-07-title">
+<div class="r2-device-slot"><div class="r2-handset"><div class="r2-screen ref-scroll-window"><iframe src="https://bangkokailab-glitch.github.io/salon-de-six-test/follow-cta-pc-fit/?v=7da878c" title="バンコク男磨きセット。枠の中を上下にスクロール" loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div></div>
+</figure><small class="ref-note">※枠内を上下にスクロールできます。</small>
+</div><div class="ref-prose case-example-copy"><div class="case-example-heading"><h5 class="demo-title" id="scroll-lp-07-title">スマホの中を動かして、追従ボタンを試す</h5></div><p>スマホでは指先で操作するため、ボタンが小さすぎたりリンク同士が近すぎたりすると、押し間違いが起きて離脱につながります。</p>
 <p><mark><strong>ボタンには十分な高さと周囲の余白を確保し、タップしやすいサイズに整えます。</strong></mark></p>
 <p>また、縦に長いLPでは、ユーザーが<span class="zero-fullwidth-bracket">「</span>申し込んでみよう<span class="zero-fullwidth-bracket">」</span>と思った瞬間にボタンが見当たらないと意欲が冷めてしまいます。</p>
 <p><mark><strong>画面の下部に固定表示する追従<span class="zero-fullwidth-bracket">（</span>フローティング<span class="zero-fullwidth-bracket">）</span>CTAを設置しておく</strong></mark>と、どの位置からでもすぐ申し込みエリアへ移動できます。</p>
