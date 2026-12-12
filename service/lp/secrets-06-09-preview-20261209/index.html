@@ -1114,7 +1114,7 @@
 #secret #scroll-lp-07 .cta-phone-demo { display:none; }
 @media(max-width:768px) {
  #secret #scroll-lp-07 .ref-scroll-window { display:none; }
- #secret #scroll-lp-07 .cta-phone-demo { display:block; }
+ #secret #scroll-lp-07 .cta-phone-demo { display:block; container-type:inline-size; }
  #scroll-lp-07 .cta-phone-scroll {
   position:absolute;
   inset:0;
@@ -1132,11 +1132,12 @@
  #scroll-lp-07 .cta-phone-offer { position:absolute; inset-block-start:76%; }
  #scroll-lp-07 .cta-phone-button {
   position:absolute;
-  inset:auto 12px 10px;
+  inset:auto 2.05% 2.05cqw;
   min-height:44px;
   padding:0;
   border:0;
   border-radius:10px;
+  clip-path:inset(4.639175% 1.835985% 4.639175% 1.101591% round 4.895961% / 20.618557%);
   background:transparent;
   cursor:pointer;
  }
@@ -1159,7 +1160,7 @@
     border-radius: 13px;
   }
   #scroll-lp-07 .cta-phone-scroll {
-    padding: 5px 4px 24%;
+    padding: 0;
   }
   #secret #scroll-lp-07 .cta-phone-scroll img {
     height: auto !important;
@@ -1333,6 +1334,20 @@
   #ad-cebu-08 .cebu-route-bridge { height:54px; }
   #ad-cebu-08 .cebu-route-bridge i { width:32px; transform:rotate(90deg); }
 }
+</style>
+<style id="salon-mobile-native">
+#scroll-lp-07 .cta-phone-live {
+ position:absolute;
+ top:0;
+ left:0;
+ width:390px;
+ max-width:none;
+ border:0;
+ transform-origin:top left;
+}
+#scroll-lp-07 .cta-phone-live[hidden] { display:block; visibility:hidden; pointer-events:none; }
+#scroll-lp-07 .cta-phone-demo.is-live :is(.cta-phone-button,.cta-phone-scroll) { display:none; }
+#scroll-lp-07 .cta-phone-scroll picture { display:block; }
 </style>
 </head>
 <body data-editorial-version="20261026"><div id="container">
@@ -1691,6 +1706,7 @@
  <button class="cta-phone-button" type="button" aria-label="実演：枠内のクーポン料金を見る">
   <img src="figures/refine06/salon-cta.webp" width="817" height="194" alt="" loading="lazy" decoding="async">
  </button>
+ <iframe class="cta-phone-live" data-src="figures/cases07/salon-mobile-preview-20261212/index.html" title="バンコク男磨きセットのスマホ版LP。枠内を上下にスクロール" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
 </div></div></div>
 </figure><small id="scroll-lp-07-note" class="ref-note">※枠内を上下にスクロールできます。</small>
 </div><div class="ref-prose case-example-copy"><div class="case-example-heading"><h5 class="demo-title" id="scroll-lp-07-title">押しやすく、申し込みたいときにすぐ見つかるボタン</h5></div><p>スマホでは指先で操作するため、ボタンが小さすぎたりリンク同士が近すぎたりすると、押し間違いが起きて離脱につながります。</p>
@@ -2072,4 +2088,5 @@
 })();
 </script>
 <script src="figures/demo78/cebu-final.js" defer></script>
+<script src="figures/cases07/salon-mobile-preview-20261212/host.js" defer></script>
 </body></html>
