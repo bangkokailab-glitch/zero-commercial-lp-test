@@ -1600,171 +1600,6 @@
   #secret #secret-09 .cebu09-grid .case-example-copy { font-size: 17px; }
 }
 
-#secret #figure-09-follow-through [hidden] { display: none !important; }
-#secret #figure-09-follow-through .n9-cycle-toggle {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 6px;
-  max-width: 750px;
-  margin: 0 auto 20px;
-}
-.n9-cycle-toggle button {
-  min-height: 44px;
-  padding: 4px;
-  border: 1px solid #acc2c9;
-  border-radius: 5px;
-  background: transparent;
-  color: #173547;
-  font: 700 clamp(11px,1.35vw,15px)/1.4 var(--zero-shingo-regular);
-  cursor: pointer;
-}
-.n9-cycle-toggle button b { padding-inline-end: .26em; }
-.n9-cycle-toggle button[aria-pressed=true] { background: #0e4656; color: #fff; border-color: #0e4656; }
-.n9-cycle-toggle button:focus-visible { outline: 2px solid #086975; outline-offset: 2px; }
-.n9-cycle-panel { max-width: 750px; margin: 0 auto; text-align: left; }
-.n9-cycle-a {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) clamp(32px,9vw,116px) minmax(0,1fr);
-  grid-template-areas: "make east reach" "north middle south" "decide west check";
-  align-items: stretch;
-  grid-template-rows: auto clamp(48px,7vw,84px) auto;
-}
-.n9-cycle-node {
-  display: grid;
-  align-content: start;
-  gap: 5px;
-  min-width: 0;
-  padding: clamp(9px,2vw,19px);
-  background: #e4eff1;
-  color: #173547;
-  text-align: left;
-}
-.n9-cycle-node b { color: #0b606c; font: 800 13px/1.32 system-ui,sans-serif; }
-.n9-cycle-node strong { font-size: clamp(16px,2.15vw,24px); line-height: 1.35; }
-.n9-cycle-node span { font-size: clamp(13px,1.6vw,16px); line-height: 1.55; }
-.n9-node-make { grid-area: make; }
-.n9-node-reach { grid-area: reach; }
-.n9-node-check { grid-area: check; }
-.n9-node-decide { grid-area: decide; background: #0e4656; color: #fff; }
-.n9-node-decide b { color: #bde2e7; }
-.n9-cycle-arrow { display: grid; place-items: center; color: #086975; font: 700 clamp(21px,3vw,32px)/1 system-ui,sans-serif; }
-.n9-arrow-east { grid-area: east; }
-.n9-arrow-north { grid-area: north; }
-.n9-arrow-south { grid-area: south; }
-.n9-arrow-west { grid-area: west; }
-.n9-cycle-center {
-  grid-area: middle;
-  align-self: center;
-  color: #32545f;
-  text-align: center;
-  font-size: clamp(10px,1.25vw,15px);
-  font-weight: 700;
-  line-height: 1.42;
-}
-.n9-review-inputs {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 8px;
-}
-.n9-review-inputs > div {
-  padding: clamp(8px,2vw,15px);
-  background: #e2eef0;
-  text-align: center;
-}
-.n9-review-inputs strong,.n9-review-inputs span,
-.n9-review-core strong,.n9-review-core span,.n9-review-output strong,.n9-review-output span {
-  display: block;
-}
-.n9-review-inputs strong { color: #0e4656; font-size: clamp(14px,1.8vw,20px); line-height: 1.45; }
-.n9-review-inputs span { margin: 4px 0 0; font-size: clamp(12px,1.45vw,16px); line-height: 1.42; }
-.n9-review-rail {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 8px;
-  height: 32px;
-  color: #61939d;
-}
-.n9-review-rail::before {
-  content: "";
-  position: absolute;
-  inset: 15px calc(16.666% - 3px) auto;
-  height: 1px;
-  background: currentColor;
-}
-.n9-review-rail i { justify-self: center; width: 1px; height: 16px; background: currentColor; }
-.n9-review-rail i:nth-child(2) { height: 32px; }
-.n9-review-core,.n9-review-output {
-  max-width: 570px;
-  margin: 0 auto;
-  padding: 11px 10px;
-  text-align: center;
-  line-height: 1.52;
-  font-size: clamp(13px,1.65vw,16px);
-}
-.n9-review-core { background: #0e4656; color: #fff; }
-.n9-review-output { background: #e2eef0; color: #173547; }
-.n9-review-core strong,.n9-review-output strong { font-size: clamp(17px,2.1vw,23px); }
-.n9-review-arrow { color: #086975; text-align: center; font-size: 22px; line-height: 1.35; }
-.n9-review-return {
-  padding-top: 11px;
-  color: #0e5e6c;
-  text-align: center;
-  font-weight: 800;
-  font-size: clamp(13px,1.55vw,17px);
-  line-height: 1.45;
-}
-.n9-review-return span { margin-right: 4px; }
-.n9-case-lead {
-  padding: 12px 14px;
-  background: #e2eef0;
-  color: #14394a;
-}
-.n9-case-lead strong,.n9-case-lead span { display: block; }
-.n9-case-lead strong { font-size: clamp(17px,2.1vw,23px); line-height: 1.42; }
-.n9-case-lead span { font-size: clamp(13px,1.55vw,16px); line-height: 1.48; }
-#secret #figure-09-follow-through .n9-case-log {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-#secret #figure-09-follow-through .n9-case-log li {
-  display: grid;
-  grid-template-columns: minmax(75px, .32fr) minmax(0,1fr);
-  gap: 8px 12px;
-  margin: 0;
-  padding: 12px 11px;
-  border-bottom: 1px solid #c8d8dc;
-  color: #173547;
-  list-style: none;
-}
-.n9-case-log li > span { color: #0a6572; font-size: clamp(12px,1.6vw,16px); font-weight: 800; line-height: 1.55; }
-.n9-case-log li strong { display: block; font-size: clamp(15px,1.75vw,19px); line-height: 1.4; }
-#secret #figure-09-follow-through .n9-case-log p { margin: 3px 0 0; font-size: clamp(13px,1.55vw,16px); line-height: 1.55; }
-.n9-case-close {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 11px 14px;
-  background: #0e4656;
-  color: #fff;
-}
-.n9-case-close > span { font: 700 27px/1 system-ui,sans-serif; }
-.n9-case-close div span,.n9-case-close strong { display: block; line-height: 1.45; }
-.n9-case-close strong { font-size: clamp(15px,1.85vw,20px); }
-.n9-case-close div span { font-size: clamp(12px,1.5vw,15px); }
-@media (max-width: 480px) {
-  .n9-cycle-center { visibility: hidden; }
-  .n9-review-inputs { gap: 4px; }
-  .n9-review-inputs > div { padding-inline: 4px; }
-}
-
-#secret #figure-09-one-change .n9-futon-view { grid-template-columns: minmax(0,1fr); }
-#secret #figure-09-one-change .n9-futon-price { gap: 2.4cqw; }
-#secret #figure-09-one-change .n9-futon-price > span { font-size: 4.8cqw; }
-#secret #figure-09-one-change .n9-futon-price > strong { font-size: 11.5cqw; }
-#secret #figure-09-one-change .n9-futon-price small { font-size: 4.1cqw; }
-.n9-cycle-node strong span { font: inherit; white-space: nowrap; }
 </style>
 </head>
 <body data-editorial-version="20261026"><div id="container">
@@ -2379,36 +2214,19 @@
 <p>月に1回など決まったタイミングで、集客データ<span class="zero-fullwidth-bracket">（</span>秘訣08<span class="zero-fullwidth-bracket">）</span>、前述のページ内の離脱データ、そして成約・継続データ<span class="zero-fullwidth-bracket">（</span>秘訣02<span class="zero-fullwidth-bracket">）</span>を並べて見直す運用体制をつくります。</p>
 <p><mark><strong>LP制作、集客、そして公開後の改善をバラバラにせず一体で回し続ける</strong></mark>ことで、他社が簡単には真似できない<span class="zero-fullwidth-bracket">「</span>売れる仕組み<span class="zero-fullwidth-bracket">」</span>が自社に蓄積されていきます。</p>
 
-<figure id="figure-09-follow-through" class="s9-figure n9-figure case-example" data-layout-demo="cycle" aria-labelledby="figure-09-follow-through-title"><figcaption><strong id="figure-09-follow-through-title">制作・集客・改善をつなぎ、次の変更を決める</strong></figcaption><div class="n9-cycle-toggle" role="group" aria-label="改善サイクルの見せ方を切り替える" data-layout-controls hidden><button type="button" data-layout-choice="a" aria-controls="figure-09-follow-through-a" aria-pressed="true"><b>A</b> 工程を一周</button><button type="button" data-layout-choice="b" aria-controls="figure-09-follow-through-b" aria-pressed="false"><b>B</b> 月次レビュー</button><button type="button" data-layout-choice="c" aria-controls="figure-09-follow-through-c" aria-pressed="false"><b>C</b> 留学LPの例</button></div><div id="figure-09-follow-through-a" class="n9-cycle-panel" data-layout-panel="a"><div class="n9-cycle-a" aria-label="制作から集客・検証・次の変更を経て、制作に戻る">
-<div class="n9-cycle-node n9-node-make"><b>01</b><strong>制作</strong><span>LPや広告に変更を反映</span></div>
-<span class="n9-cycle-arrow n9-arrow-east" aria-hidden="true">→</span>
-<div class="n9-cycle-node n9-node-reach"><b>02</b><strong>集客</strong><span>広告・検索から訪問者を集める</span></div>
-<span class="n9-cycle-arrow n9-arrow-north" aria-hidden="true">↑</span>
-<span class="n9-cycle-center" aria-hidden="true">次の公開に<br>結果を活かす</span>
-<span class="n9-cycle-arrow n9-arrow-south" aria-hidden="true">↓</span>
-<div class="n9-cycle-node n9-node-check"><b>03</b><strong>検証</strong><span>離脱・申込・成約・継続を確認</span></div>
-<span class="n9-cycle-arrow n9-arrow-west" aria-hidden="true">←</span>
-<div class="n9-cycle-node n9-node-decide"><b>04</b><strong><span>次の変更を</span><wbr><span>決める</span></strong><span>効果と手間から1つ選ぶ</span></div>
-</div></div><div id="figure-09-follow-through-b" class="n9-cycle-panel" data-layout-panel="b" hidden><div class="n9-cycle-b">
-<div class="n9-review-inputs">
-<div><strong>集客</strong><span>流入元・獲得単価</span></div>
-<div><strong>LPの中</strong><span>離脱箇所・申込率</span></div>
-<div><strong>申込みの先</strong><span>成約率・継続率</span></div>
+<figure id="figure-09-follow-through" class="s9-figure n9-figure case-example" aria-labelledby="figure-09-follow-through-title">
+<figcaption><strong id="figure-09-follow-through-title">制作・集客・改善をつなぎ、次の変更を決める</strong></figcaption>
+<div class="n9-cycle">
+<div class="n9-orbit" aria-hidden="true">
+<i class="n9-turn n9-turn-top"></i><i class="n9-turn n9-turn-right"></i><i class="n9-turn n9-turn-bottom"></i><i class="n9-turn n9-turn-left"></i>
+<span>改善を<br>繰り返す</span>
 </div>
-<div class="n9-review-rail" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="n9-review-core"><strong>月次レビュー</strong><span>3つの数字を並べ、成果が止まっている箇所を見つける。</span></div>
-<div class="n9-review-arrow" aria-hidden="true">↓</div>
-<div class="n9-review-output"><strong>次の変更を1つ公開する</strong><span>効果と手間で絞り、次のレビューで結果を見比べる。</span></div>
-<div class="n9-review-return"><span aria-hidden="true">↻</span> 公開後のデータを次の月次レビューへ</div>
-</div></div><div id="figure-09-follow-through-c" class="n9-cycle-panel" data-layout-panel="c" hidden><div class="n9-cycle-c">
-<div class="n9-case-lead"><strong>たとえば、留学LPの見出しを比べたあと</strong><span>A/Bテストを次の変更につなげる例</span></div>
-<ol class="n9-case-log">
-<li><span>01 制作・集客</span><div><strong>見出しを1つだけ変えて配信</strong><p>A「語学学校を徹底比較」／B「語学学校を目的で選ぶ」</p></div></li>
-<li><span>02 検証</span><div><strong>申し込んだ先まで見る</strong><p>資料請求率と、その先の留学相談につながった割合を比べる。</p></div></li>
-<li><span>03 次の変更</span><div><strong>変える箇所を1つ選ぶ</strong><p>たとえば資料で分かることを、資料請求ボタンの近くに示す。</p></div></li>
-</ol>
-<div class="n9-case-close"><span aria-hidden="true">↻</span><div><strong>変更を公開し、同じ数字で確かめる</strong><span>結果を次の制作に持ち帰る。</span></div></div>
-</div></div></figure>
+<ol class="n9-phases" aria-label="制作、集客、検証、次の変更決定の順に進み、制作へ戻る">
+<li><span aria-hidden="true">01</span><strong>制作</strong><p>LPや広告の変更を1つ反映する。</p></li>
+<li><span aria-hidden="true">02</span><strong>集客</strong><p>広告や検索から訪問者を集める。</p></li>
+<li><span aria-hidden="true">03</span><strong>検証</strong><p>毎月、離脱・申込・成約・継続を確認する。</p></li>
+<li><span aria-hidden="true">04</span><strong><span>次の変更を</span><wbr><span>決める</span></strong><p>効果と手軽さから改善を1つ選び、制作に戻す。</p></li>
+</ol></div></figure>
 <div class="secrets-closing secrets-closing--text"><span aria-hidden="true" class="secrets-closing-bg">ZERO METHOD</span><p class="secrets-closing-yellow">分析と改善のサイクルを止めれば、売れるLPも反応は落ちていく。</p><p class="secrets-closing-blue">CVの先にある利益まで見据えて磨き続け、売れ続ける資産に育てる。</p></div></div></section>
 </div></section>
 </section><!-- secret: latest cover + three original secrets -->
