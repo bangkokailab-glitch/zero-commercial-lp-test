@@ -169,6 +169,19 @@
 
 </style>
 <style id="secret-06-visual-layout">
+
+#secret #secret-06 .r2-example-title {
+ margin:0 0 9px;
+ color:#172d34;
+ font-family:var(--zero-shingo-bold);
+ font-size:clamp(17px,2vw,21px);
+ font-weight:700;
+ line-height:1.45;
+ text-align:left;
+}
+#secret #secret-06 .r2-example-title + .ref06 {
+ margin-block-start:0;
+}
 /* A common height keeps the three teaching examples visually aligned. */
 #secret-06 :is(#diagram-review-06,#table-review-06,#comic-review-06){
  --demo-height:clamp(212px,24vw,268px);
@@ -180,10 +193,6 @@
  border-bottom:2px solid #157b83;
 }
 #secret-06 .r2-format-title + p{margin-block-start:10px}
-#secret-06 :is(#diagram-review-06,#table-review-06,#comic-review-06)>figcaption{
- margin-bottom:14px;
- text-align:left;
-}
 #secret-06 #diagram-review-06 .r2-steps{
  --step-gap:clamp(16px,2.3vw,30px);
  --arrow-size:clamp(13px,1.45vw,20px);
@@ -380,12 +389,6 @@
 @media(max-width:767px){
  #secret-06 :is(#diagram-review-06,#table-review-06,#comic-review-06){
   --demo-height:184px;
- }
- #secret-06 :is(#diagram-review-06,#table-review-06,#comic-review-06)>figcaption{
-  min-height:2.9em;
-  display:flex;
-  align-items:center;
-  margin-bottom:10px;
  }
  #secret-06 #diagram-review-06 .r2-step-label{white-space:nowrap;font-size:12px;padding:5px 2px}
  #secret-06 #diagram-review-06 .r2-step-label b{font-size:1.07em}
@@ -1165,7 +1168,8 @@
 <h5 class="r2-format-title">図解<span class="zero-fullwidth-bracket">（</span>仕組み・ステップ図<span class="zero-fullwidth-bracket">）</span></h5>
 <p>1枚の図で伝える主張は1つに絞り、色数はメインカラー＋強調色の2色程度に抑える。</p>
 <p>文章をそのまま図の中に書き込まず、短いラベルと視覚イメージで理解できる状態にする。</p>
-<figure class="ref06 case06-tender r2-gallery" id="diagram-review-06"><figcaption>図解｜自宅で完結するクリーニングの流れ</figcaption><ol class="r2-steps" tabindex="0" aria-label="自宅で完結するクリーニングの3ステップ" aria-describedby="secret-06-step-hint"><li><div class="r2-step-label"><span class="r2-step-number">STEP <b>01</b></span><strong class="r2-step-title">スマホで申し込む</strong></div>
+<h6 class="r2-example-title case06-tender" id="diagram-review-06-title">図解｜自宅で完結するクリーニングの流れ</h6>
+<figure class="ref06 case06-tender r2-gallery" id="diagram-review-06" aria-labelledby="diagram-review-06-title"><ol class="r2-steps" tabindex="0" aria-label="自宅で完結するクリーニングの3ステップ" aria-describedby="secret-06-step-hint"><li><div class="r2-step-label"><span class="r2-step-number">STEP <b>01</b></span><strong class="r2-step-title">スマホで申し込む</strong></div>
 <div class="r2-step-photo"><div class="r2-step-scene" style="--scene-index:0"><img src="figures/refine06/pickup-scenes.webp" alt="スマホで申し込む" loading="lazy" decoding="async"></div></div>
 <div class="r2-step-copy"><small>希望の集荷日を選ぶ。</small></div></li><li><div class="r2-step-label"><span class="r2-step-number">STEP <b>02</b></span><strong class="r2-step-title">玄関先で預ける</strong></div>
 <div class="r2-step-photo"><div class="r2-step-scene" style="--scene-index:1"><img src="figures/refine06/pickup-scenes.webp" alt="玄関先で預ける" loading="lazy" decoding="async"></div></div>
@@ -1176,13 +1180,15 @@
 <h5 class="r2-format-title">比較表</h5>
 <p>他社や他手段との違いをひと目で伝えるため、<mark><strong>自社サービスの列だけに淡い背景色や太枠、おすすめラベルを添えて際立たせる</strong></mark>。</p>
 <p>他社の列は無彩色<span class="zero-fullwidth-bracket">（</span>白やグレー<span class="zero-fullwidth-bracket">）</span>に抑えることで、比較の結論がすぐ目に入る。</p>
-<figure class="ref06 case06-tender" id="table-review-06"><figcaption>比較表｜宅配と店舗持ち込みの違い</figcaption><table class="r2-adopted-comparison" aria-label="宅配クリーニングと店舗持ち込みの比較">
+<h6 class="r2-example-title case06-tender" id="table-review-06-title">比較表｜宅配と店舗持ち込みの違い</h6>
+<figure class="ref06 case06-tender" id="table-review-06" aria-labelledby="table-review-06-title"><table class="r2-adopted-comparison" aria-label="宅配クリーニングと店舗持ち込みの比較">
 <colgroup><col><col><col></colgroup>
 <thead><tr><th scope="col">比較項目</th><th scope="col">店舗持ち込み</th><th scope="col" class="compare-recommended"><span class="compare-crown" aria-hidden="true"></span><span class="compare-label">おすすめ</span>宅配<wbr>クリーニング</th></tr></thead>
 <tbody><tr><th scope="row">預ける場所</th><td>お店に持参</td><td class="compare-recommended">自宅で集荷</td></tr><tr><th scope="row">受け取る場所</th><td>お店で受取</td><td class="compare-recommended">自宅に配送</td></tr><tr><th scope="row">店に行く回数</th><td>預ける時と受取時</td><td class="compare-recommended"><strong class="kpi">0回</strong></td></tr></tbody></table></figure>
 <h5 class="r2-format-title">漫画・イラスト</h5>
 <p>ターゲットの年齢層や商材の価格帯に合ったテイストを選び、吹き出しのセリフはスマホ画面でも読める文字サイズと長さに整える。</p>
-<figure class="ref06 case06-tender" id="comic-review-06"><figcaption>漫画｜店まで行けない日に、自宅で預ける</figcaption><div class="ref-comic" tabindex="0" aria-label="4コマ漫画。スマホは横にスクロール"><div class="r2-comic-panel" style="--comic-x:0;--comic-y:0"><img src="figures/cases06/lesson-laundry-entrance.webp" alt="クリーニングに持っていく時間がない" loading="lazy" decoding="async"></div><div class="r2-comic-panel" style="--comic-x:1;--comic-y:0"><img src="figures/cases06/lesson-laundry-entrance.webp" alt="スマホで集荷を申し込む" loading="lazy" decoding="async"></div><div class="r2-comic-panel" style="--comic-x:0;--comic-y:1"><img src="figures/cases06/lesson-laundry-entrance.webp" alt="自宅の玄関で衣類を預ける" loading="lazy" decoding="async"></div><div class="r2-comic-panel" style="--comic-x:1;--comic-y:1"><img class="r2-comic-image-single" src="figures/cases06/lesson-laundry-finished-wooden-hangers.webp" alt="家で仕上がりを確認する" loading="lazy" decoding="async"></div></div></figure>
+<h6 class="r2-example-title case06-tender" id="comic-review-06-title">漫画｜店まで行けない日に、自宅で預ける</h6>
+<figure class="ref06 case06-tender" id="comic-review-06" aria-labelledby="comic-review-06-title"><div class="ref-comic" tabindex="0" aria-label="4コマ漫画。スマホは横にスクロール"><div class="r2-comic-panel" style="--comic-x:0;--comic-y:0"><img src="figures/cases06/lesson-laundry-entrance.webp" alt="クリーニングに持っていく時間がない" loading="lazy" decoding="async"></div><div class="r2-comic-panel" style="--comic-x:1;--comic-y:0"><img src="figures/cases06/lesson-laundry-entrance.webp" alt="スマホで集荷を申し込む" loading="lazy" decoding="async"></div><div class="r2-comic-panel" style="--comic-x:0;--comic-y:1"><img src="figures/cases06/lesson-laundry-entrance.webp" alt="自宅の玄関で衣類を預ける" loading="lazy" decoding="async"></div><div class="r2-comic-panel" style="--comic-x:1;--comic-y:1"><img class="r2-comic-image-single" src="figures/cases06/lesson-laundry-finished-wooden-hangers.webp" alt="家で仕上がりを確認する" loading="lazy" decoding="async"></div></div></figure>
 <p class="r2-comic-reading-hint">横に動かして4コマ読む →</p>
 <div class="secrets-closing secrets-closing--text"><span aria-hidden="true" class="secrets-closing-bg">ZERO METHOD</span><p class="secrets-closing-yellow">装飾が多いデザインが、売れるデザインではない。</p><p class="secrets-closing-blue">配色・フォント・図解のルールを守ることで、商材の信頼感と理解度は一段と高まる。</p></div></div></section>
 <section aria-labelledby="secrets-box-06-3" class="white-box secrets-white rewrite-white"><h3 class="font30" id="secrets-box-06-3"><button aria-controls="secrets-box-06-3-panel" aria-expanded="true" class="secrets-toggle" disabled="" id="secrets-box-06-3-toggle" type="button"><span class="secrets-toggle-copy">クリックへ導く<span class="zero-fullwidth-bracket">「</span>オファー・CTAボタンの視覚設計<span class="zero-fullwidth-bracket">」</span></span><span aria-hidden="true" class="secrets-toggle-indicator"></span></button></h3><div aria-labelledby="secrets-box-06-3" class="secrets-panel rewrite-copy" id="secrets-box-06-3-panel" role="group">
