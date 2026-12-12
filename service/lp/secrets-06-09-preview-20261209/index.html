@@ -773,48 +773,78 @@
 #secret-06 :is(.ref-offer-pair,.ref-micro-pair) .ref-prose .demo-title + p {
  margin-block-start:0;
 }
-#secret-06 .ref-offer-pair .r2-offer-points {
+#secret .zero-point-frame {
+ min-width:0;
+ margin:0 0 24px;
+ border:1px solid #cbd4e0;
+ border-radius:8px;
+ overflow:hidden;
+ background:#fff;
+}
+#secret .ref-offer-pair .zero-point-frame {
+ margin-block-end:0;
+}
+#secret #mobile-layout-points {
+ font:400 18px/1.75 var(--zero-shingo-regular);
+}
+#secret .zero-point-table {
  width:100%;
  margin:0;
  border-collapse:collapse;
  table-layout:fixed;
  font:inherit;
- line-height:1.6;
+ line-height:1.75;
 }
-#secret-06 .r2-offer-points caption {
- margin-block-end:7px;
- text-align:left;
+#secret .zero-point-table :is(caption,tbody,tr,th,td) {
+ font-size:inherit;
 }
-#secret-06 .r2-offer-points caption span {
- display:inline-block;
- padding:4px 13px;
- border:1px solid #b58b31;
- border-radius:4px;
+#secret .zero-point-table caption {
+ padding:8px 12px;
+ border-bottom:2px solid #b58b31;
  background:#092550;
  color:#fff;
  font-family:var(--zero-shingo-bold);
  font-weight:700;
+ line-height:1.6;
+ text-align:left;
 }
-#secret-06 .r2-offer-points :is(tbody,tr,th,td) {
- font-size:inherit;
-}
-#secret-06 .r2-offer-points :is(th,td) {
- padding:clamp(8px,1.3vw,14px);
- border:1px solid #cbd4e0;
+#secret .zero-point-table :is(th,td) {
+ padding:10px 12px;
+ border:0;
  text-align:left;
  vertical-align:middle;
  overflow-wrap:anywhere;
 }
-#secret-06 .r2-offer-points th {
- width:29%;
+#secret .zero-point-table tr+tr :is(th,td) {
+ border-top:1px solid #cbd4e0;
+}
+#secret .zero-point-table th {
+ width:30%;
+ border-right:1px solid #cbd4e0;
  color:#153961;
  background:#edf2f9;
  font-family:var(--zero-shingo-bold);
  font-weight:700;
 }
-#secret-06 .r2-offer-points td {
+#secret .zero-point-table td {
  color:#102744;
  background:#fff;
+}
+@media(max-width:768px) {
+ #secret #mobile-layout-points { font-size:17px; }
+ #secret .zero-point-table,
+ #secret .zero-point-table :is(caption,tbody,tr,th,td) {
+  display:block;
+  width:100%;
+ }
+ #secret .zero-point-table th {
+  padding-block:7px;
+  border-right:0;
+  border-bottom:1px solid #cbd4e0;
+ }
+ #secret .zero-point-table tr+tr td {
+  border-top:0;
+ }
 }
 #secret-06 #case06-tender-02 {
  padding:0;
@@ -1085,11 +1115,11 @@
 <p>ホワイトニング商品の<span class="zero-fullwidth-bracket">「</span>定期コース・3本セット・単品<span class="zero-fullwidth-bracket">」</span>や、BtoBの<span class="zero-fullwidth-bracket">「</span>複数プラン・無料相談と資料請求<span class="zero-fullwidth-bracket">」</span>のように選択肢が複数並ぶ場面では、<mark><strong>すべてを同じ大きさ・同じ色で並べてはいけません。</strong></mark></p>
 <p>選択肢が対等すぎると、読み手はどれを選べばいいか迷って離脱しやすくなります。</p>
 <p>最もおすすめしたい選択肢<span class="zero-fullwidth-bracket">（</span>初回限定の定期コースや、標準プランなど<span class="zero-fullwidth-bracket">）</span>は、次のように視覚的なメリハリをつけて迷いを減らします。</p>
-<table class="r2-offer-points"><caption><span>ポイント</span></caption><tbody>
-<tr><th scope="row">おすすめ表示</th><td>カードの枠線をメインカラーで囲み、上部に<span class="zero-fullwidth-bracket">「</span>初めての方におすすめ<span class="zero-fullwidth-bracket">」</span><span class="zero-fullwidth-bracket">「</span>一番人気<span class="zero-fullwidth-bracket">」</span>などのラベルを添える</td></tr>
-<tr><th scope="row">価格の強調</th><td>通常価格と特別価格の差がひと目で分かるように、割引後価格の文字サイズを大きく強調する</td></tr>
-<tr><th scope="row">条件の整理</th><td>送料、支払い方法、受け取り回数や解約条件などの判断材料は、価格とボタンのすぐ近くに枠で整理し、探さなくても確認できるレイアウトにする</td></tr>
-</tbody></table></div></div>
+<div class="zero-point-frame" id="offer-design-points"><table class="zero-point-table" role="table"><caption>ポイント</caption><tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">おすすめ表示</th><td role="cell">カードの枠線をメインカラーで囲み、上部に<span class="zero-fullwidth-bracket">「</span>初めての方におすすめ<span class="zero-fullwidth-bracket">」</span><span class="zero-fullwidth-bracket">「</span>一番人気<span class="zero-fullwidth-bracket">」</span>などのラベルを添える</td></tr>
+<tr role="row"><th scope="row" role="rowheader">価格の強調</th><td role="cell">通常価格と特別価格の差がひと目で分かるように、割引後価格の文字サイズを大きく強調する</td></tr>
+<tr role="row"><th scope="row" role="rowheader">条件の整理</th><td role="cell">送料、支払い方法、受け取り回数や解約条件などの判断材料は、価格とボタンのすぐ近くに枠で整理し、探さなくても確認できるレイアウトにする</td></tr>
+</tbody></table></div></div></div>
 
 
 
@@ -1172,7 +1202,11 @@
 <p>※BtoB商材でPCからのアクセスがメインになる場合は、PC版を制作してからスマホに最適化します。</p>
 <h4>①小さな画面でも崩れない<span class="zero-fullwidth-bracket">「</span>スマホ基準の実装<span class="zero-fullwidth-bracket">」</span></h4>
 <p>スマホ基準で設計したデザインも、組み方しだいで文字が詰まったり画面がズレたりして読みにくくなります。実機でのストレスをなくすため、実装では次の点を整えます。</p>
-<dl class="s69-points"><dt>文字サイズと余白</dt><dd>小さな画面で文字が詰まって見えないよう、<mark><strong>本文の文字サイズと行間・余白に十分なゆとりを持たせる</strong></mark>。</dd><dt>図解・比較表の扱い</dt><dd>図解や比較表は、スマホ画面で拡大せずに読める文字サイズとレイアウトを基準に作成・実装する。列が多い比較表は文字を無理に小さくせず、横スクロールできる仕様にして読みやすさを保つ。</dd><dt>横ズレの防止</dt><dd>画面幅からはみ出す要素があると、スクロールするたびにページ全体が左右に揺れて強いストレスになるため、すべての要素を画面幅にきっちり収める。</dd></dl>
+<div class="zero-point-frame" id="mobile-layout-points"><table class="zero-point-table" role="table"><caption>ポイント</caption><tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">文字サイズと余白</th><td role="cell">小さな画面で文字が詰まって見えないよう、<mark><strong>本文の文字サイズと行間・余白に十分なゆとりを持たせる</strong></mark>。</td></tr>
+<tr role="row"><th scope="row" role="rowheader">図解・比較表の扱い</th><td role="cell">図解や比較表は、スマホ画面で拡大せずに読める文字サイズとレイアウトを基準に作成・実装する。列が多い比較表は文字を無理に小さくせず、横スクロールできる仕様にして読みやすさを保つ。</td></tr>
+<tr role="row"><th scope="row" role="rowheader">横ズレの防止</th><td role="cell">画面幅からはみ出す要素があると、スクロールするたびにページ全体が左右に揺れて強いストレスになるため、すべての要素を画面幅にきっちり収める。</td></tr>
+</tbody></table></div>
 
 <link rel="stylesheet" href="figures/demo78/panels.css">
 <script src="figures/demo78/switch.js" defer></script>
