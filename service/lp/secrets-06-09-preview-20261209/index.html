@@ -1029,6 +1029,43 @@
  }
 }
 </style>
+<style id="secret-07-mobile-cta-demo">
+#scroll-lp-07 { scroll-margin-top:88px; }
+#secret #scroll-lp-07 .cta-phone-demo { display:none; }
+@media(max-width:768px) {
+ #secret #scroll-lp-07 .ref-scroll-window { display:none; }
+ #secret #scroll-lp-07 .cta-phone-demo { display:block; }
+ #scroll-lp-07 .cta-phone-scroll {
+  position:absolute;
+  inset:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-block-end:24%;
+  touch-action:pan-y;
+ }
+ #scroll-lp-07 .cta-phone-scroll:focus-visible {
+  outline:2px solid #076975;
+  outline-offset:-2px;
+ }
+ #scroll-lp-07 .cta-phone-first { position:relative; }
+ #scroll-lp-07 .cta-phone-first picture { display:block; }
+ #scroll-lp-07 .cta-phone-offer { position:absolute; inset-block-start:76%; }
+ #scroll-lp-07 .cta-phone-button {
+  position:absolute;
+  inset:auto 12px 10px;
+  min-height:44px;
+  padding:0;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  cursor:pointer;
+ }
+ #scroll-lp-07 .cta-phone-button:focus-visible {
+  outline:2px solid #076975;
+  outline-offset:2px;
+ }
+}
+</style>
 </head>
 <body data-editorial-version="20261026"><div id="container">
 <header class="zero-confirmed-scope" id="top-header">
@@ -1365,8 +1402,20 @@
 <h4>③親指で無理なく押せる<span class="zero-fullwidth-bracket">「</span>操作性と追従CTAの設計<span class="zero-fullwidth-bracket">」</span></h4>
 
 <div class="ref-pair ref-scroll-pair case-example case-example-grid"><div class="ref-visual"><figure class="ref06 case-example-media case-example-phone" id="scroll-lp-07" aria-labelledby="scroll-lp-07-title">
-<div class="r2-device-slot"><div class="r2-handset"><div class="r2-screen ref-scroll-window"><iframe src="https://bangkokailab-glitch.github.io/salon-de-six-test/follow-cta-pc-fit/?v=7da878c" title="バンコク男磨きセット。枠の中を上下にスクロール" loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div></div></div>
-</figure><small class="ref-note">※枠内を上下にスクロールできます。</small>
+<div class="r2-device-slot"><div class="r2-handset"><div class="r2-screen ref-scroll-window"><iframe data-src="https://bangkokailab-glitch.github.io/salon-de-six-test/follow-cta-pc-fit/?v=7da878c" title="バンコク男磨きセット。枠の中を上下にスクロール" loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div><div class="r2-screen cta-phone-demo">
+ <div class="cta-phone-scroll" role="region" aria-label="Salon de SixのLP見本" aria-describedby="scroll-lp-07-note" tabindex="0">
+  <div class="cta-phone-first">
+   <picture><source media="(max-width:768px)" srcset="figures/cases07/salon-cta-mobile-first-v1.webp">
+   <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="720" height="1450" alt="Salon de Sixのバンコク男磨きセットのファーストビュー。通常2,500THB、LINEクーポン利用時は実質1,500THB。" decoding="async"></picture>
+   <span class="cta-phone-offer" aria-hidden="true"></span>
+  </div>
+  <img src="figures/cases07/salon-cta-mobile-next-v1.webp" width="720" height="1610" alt="ケアする8部位の紹介。ヒゲ、歯、眉、鼻毛、耳、スキンケア、手の脱毛、爪。" loading="lazy" decoding="async">
+ </div>
+ <button class="cta-phone-button" type="button" aria-label="実演：枠内のクーポン料金を見る">
+  <img src="figures/refine06/salon-cta.webp" width="817" height="194" alt="" loading="lazy" decoding="async">
+ </button>
+</div></div></div>
+</figure><small id="scroll-lp-07-note" class="ref-note">※枠内を上下にスクロールできます。</small>
 </div><div class="ref-prose case-example-copy"><div class="case-example-heading"><h5 class="demo-title" id="scroll-lp-07-title">スマホの中を動かして、追従ボタンを試す</h5></div><p>スマホでは指先で操作するため、ボタンが小さすぎたりリンク同士が近すぎたりすると、押し間違いが起きて離脱につながります。</p>
 <p><mark><strong>ボタンには十分な高さと周囲の余白を確保し、タップしやすいサイズに整えます。</strong></mark></p>
 <p>また、縦に長いLPでは、ユーザーが<span class="zero-fullwidth-bracket">「</span>申し込んでみよう<span class="zero-fullwidth-bracket">」</span>と思った瞬間にボタンが見当たらないと意欲が冷めてしまいます。</p>
@@ -1706,5 +1755,24 @@
     });
     samples.forEach(sample => observer.observe(sample));
   })();
+</script>
+<script id="secret-07-cta-demo-controls">
+(() => {
+ const demo=document.getElementById('scroll-lp-07');
+ const iframe=demo.querySelector('iframe[data-src]');
+ const desktop=window.matchMedia('(min-width:769px)');
+ const loadDesktop=() => {
+  if (desktop.matches && !iframe.hasAttribute('src')) iframe.src=iframe.dataset.src;
+ };
+ loadDesktop();
+ desktop.addEventListener('change',loadDesktop);
+
+ const viewport=demo.querySelector('.cta-phone-scroll');
+ const target=demo.querySelector('.cta-phone-offer');
+ demo.querySelector('.cta-phone-button').addEventListener('click',() => {
+  const top=viewport.scrollTop+target.getBoundingClientRect().top-viewport.getBoundingClientRect().top;
+  viewport.scrollTo({top,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ });
+})();
 </script>
 </body></html>
