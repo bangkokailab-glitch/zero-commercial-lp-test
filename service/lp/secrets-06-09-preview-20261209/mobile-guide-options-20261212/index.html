@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<title>秘訣07｜スマホ実装の図解案</title>
+<style>
+* { box-sizing:border-box }
+:root {
+ color-scheme:light; --navy:#092550; --ink:#152b47; --gold:#b58b31; --gold-pale:#f4dda3;
+ --sky:#eaf1fa; --rule:#c8d5e5; --paper:#f5f6fa; --cream:#fbf3df;
+ --poor:#a14442; --poor-pale:#f9ebea; --muted:#425974;
+ font-family:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;
+}
+body { margin:0; background:var(--paper); color:var(--ink); line-height:1.6 }
+main { width:min(100% - clamp(24px,6vw,64px),1136px); margin:auto; padding:clamp(26px,5vw,58px) 0 52px }
+h1,h2,h3,h4,p,figure,dl,dt,dd { margin:0 }
+h1 { font-size:clamp(24px,4.1vw,38px); line-height:1.3; font-weight:800; color:var(--navy) }
+nav { display:flex; flex-wrap:wrap; gap:6px 15px; margin:14px 0 25px }
+nav a { color:#173e76; font-weight:700; font-size:14px; text-underline-offset:4px }
+a:focus-visible,[tabindex]:focus-visible { outline:3px solid #396bb2; outline-offset:3px }
+.topic { scroll-margin-top:12px; margin-bottom:34px; padding:clamp(12px,2.5vw,24px); border:1px solid var(--rule); border-radius:10px; background:#fff }
+.topic h2 {
+ padding-left:10px; border-left:3px solid var(--gold); line-height:1.3;
+ color:var(--navy); font-size:clamp(20px,2.5vw,26px); font-weight:800;
+}
+.topic > p { margin:9px 0 16px; max-width:68em; font-size:clamp(16px,1.7vw,17px); line-height:1.8 }
+mark { background:#fff08a; color:var(--ink) }
+.options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+.option { min-width:0; padding:12px; border:1px solid var(--rule); border-radius:8px; background:#fcfdff }
+.option h3 { display:flex; gap:7px; align-items:center; margin-bottom:8px; color:var(--navy); font-size:clamp(15px,1.55vw,17px); line-height:1.3 }
+.option h3 b { padding:2px 6px; background:var(--navy); color:#fff; border-bottom:1px solid var(--gold); border-radius:3px; font-size:12px; line-height:1.45 }
+.art {
+ display:grid; align-content:center; min-height:232px; min-width:0; padding:10px;
+ border-radius:6px; background:linear-gradient(145deg,#edf3fa,#e3ebf5); font-size:13px;
+}
+.option figcaption { margin-top:8px; color:var(--muted); font-size:13px; line-height:1.6 }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:7px }
+.study { min-width:0 }
+.study > b {
+ display:block; padding:3px; margin-bottom:4px; border-radius:3px; background:var(--cream);
+ color:var(--navy); text-align:center; font-size:12px; line-height:1.3;
+}
+.study:first-child > b { background:var(--poor-pale); color:var(--poor); }
+.phone {
+ position:relative; min-width:0; height:167px; border:2px solid var(--navy); border-radius:13px;
+ overflow:hidden; background:#fff;
+}
+.phone::before { content:""; display:block; width:25%; height:3px; margin:6px auto 5px; border-radius:3px; background:#8e9eb0 }
+.phone .paper { padding:8px; }
+.phone .paper h4 { margin-bottom:4px; line-height:1.25 }
+.phone .paper p { line-height:1.6 }
+.phone.cramped .paper { padding:2px; }
+.phone.cramped h4 { font-size:10px; margin-bottom:1px }
+.phone.cramped p { font-size:9px; line-height:1.15 }
+.phone.readable h4 { font-size:13px; margin-bottom:7px }
+.phone.readable p { font-size:12px; line-height:1.65 }
+.ruler-card { position:relative; margin-inline:auto; padding:18px 12px 13px; width:min(100%,235px); border:1px solid var(--rule); border-radius:6px; background:#fff }
+.ruler-card h4 { font-size:16px }
+.ruler-card p { margin-block:6px; line-height:1.7; font-size:14px }
+.measure-line { margin:0 0 8px; border-top:1px solid var(--gold); text-align:center; color:#624617; line-height:1 }
+.measure-line span { position:relative; top:-.57em; background:#fff; padding:0 4px; font-size:12px }
+.tokens { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px }
+.tokens span { padding:2px 5px; border-radius:3px; background:var(--cream); color:#654817; font-size:11px; font-weight:700 }
+.type-sheet { display:grid; gap:0; border:1px solid var(--rule); border-radius:6px; background:#fff }
+.type-sheet > div { padding:8px 9px }
+.type-sheet > div+div { border-top:1px solid #e2e9f2 }
+.type-sheet b { display:block; color:#76541d; font-size:11px; line-height:1.2; margin-bottom:2px }
+.type-sheet .title { font-weight:800; font-size:19px; line-height:1.4 }
+.type-sheet .body { font-size:14px; line-height:1.55 }
+.type-sheet .note { font-size:12px; line-height:1.45; color:#506781 }
+.table-scroll { overflow:auto; scrollbar-width:thin; scrollbar-color:#a68545 #f1f4f8; background:#fff; border:1px solid var(--rule) }
+.art-table { width:100%; min-width:340px; border-collapse:separate; border-spacing:0; font-size:12px; text-align:center }
+.art-table :is(th,td) { padding:6px 5px; white-space:nowrap; border-block-end:1px solid #e0e7f1 }
+.art-table thead th { background:var(--navy); color:#fff }
+.art-table tbody th { background:#eaf0f9; color:var(--navy) }
+.art-table th:first-child { position:sticky; left:0; box-shadow:1px 0 var(--rule) }
+.scroll-hint { margin-top:5px; color:#614b2e; text-align:right; font-size:12px; font-weight:800 }
+.compare-cards { display:grid; gap:5px }
+.compare-card { padding:6px 8px 8px; border:1px solid var(--rule); border-left:3px solid var(--gold); border-radius:4px; background:#fff }
+.compare-card h4 { font-size:15px }
+.compare-card dl { display:grid; grid-template-columns:auto 1fr; column-gap:8px; font-size:12px; line-height:1.45; }
+.compare-card dt { color:var(--muted) }
+.compare-card dd { font-weight:700 }
+.steps { display:grid; gap:7px; list-style:none; padding:0; margin:0 }
+.steps li { display:grid; grid-template-columns:auto 1fr; gap:7px; align-items:center; padding:7px 8px; border-radius:5px; background:#fff; border:1px solid var(--rule) }
+.steps b { background:var(--navy); color:var(--gold-pale); padding:3px 6px; border-radius:3px; font-variant-numeric:tabular-nums }
+.steps strong { font-size:13px }
+.steps small { display:block; color:var(--muted); font-size:11px }
+.width-preview .block { height:27px; margin:5px 0; background:var(--sky); border-radius:4px; }
+.width-preview .chip { display:block; text-align:center; background:var(--navy); color:#fff; font-size:10px; font-weight:700; padding:4px 0; white-space:nowrap; border-radius:4px }
+.width-preview .out .chip { width:160%; border-right:3px dashed var(--poor); background:#3b5680; }
+.width-preview .fit .chip { width:100%; }
+.width-preview .out .paper { border-right:2px dashed var(--poor); }
+.viewport { margin-inline:auto; width:min(100%,230px); background:#fff; border:1px solid var(--rule); border-radius:5px; padding:9px; }
+.viewport .bounds { display:grid; gap:5px; border-inline:2px solid var(--gold); padding:5px 8px; }
+.viewport .bounds span { display:block; width:100%; padding:5px; color:var(--navy); background:var(--sky); border-radius:3px; font-size:12px; text-align:center }
+.viewport .bounds span:first-child { min-height:42px; padding-top:11px; }
+.viewport .bounds span:last-child { background:var(--navy); color:#fff; font-weight:700 }
+.viewport > p { border-top:1px solid var(--gold); color:#6d5328; text-align:center; font-size:12px; margin-top:5px }
+.wrapping { padding:9px; min-width:0; background:#fff; border:1px solid var(--rule); border-radius:5px; }
+.wrapping+.wrapping { margin-top:6px }
+.wrapping b { display:block; margin-bottom:4px; font-size:12px; color:var(--poor); }
+.wrapping:last-child b { color:var(--navy) }
+.wrapping code { display:block; padding:4px; font-size:11px; color:#15426e; background:#eaf1fa }
+.wrapping .truncate { white-space:nowrap; overflow:hidden; text-overflow:clip; border-right:2px dashed var(--poor) }
+.wrapping .wrap { overflow-wrap:anywhere; }
+@media(max-width:760px) {
+ .options { grid-template-columns:1fr }
+ .option { padding:11px }
+ .art { min-height:0; padding:12px; }
+}
+@media (forced-colors:active) {
+ .option,.art,.topic,.phone,.viewport { border:1px solid CanvasText }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>スマホ実装の図解 3項目×3案</h1>
+<nav aria-label="項目に移動">
+ <a href="#type-spacing">文字サイズと余白</a>
+ <a href="#diagrams-tables">図解・比較表の扱い</a>
+ <a href="#horizontal-fit">横ズレの防止</a>
+</nav>
+<section class="topic" id="type-spacing" aria-labelledby="type-spacing-title">
+<h2 id="type-spacing-title">文字サイズと余白</h2>
+<p>小さな画面で文字が詰まって見えないよう、<mark><strong>本文の文字サイズと行間・余白に十分なゆとりを持たせる</strong></mark>。</p>
+<div class="options">
+ <figure class="option"><h3><b>A</b>詰まる画面と読みやすい画面</h3><div class="art"><div class="two">
+ <div class="study"><b>詰まる</b><div class="phone cramped"><div class="paper"><h4>見学のご案内</h4><p>受付は午前10時です。入口でご予約名をお知らせください。</p></div></div></div>
+ <div class="study"><b>読みやすい</b><div class="phone readable"><div class="paper"><h4>見学のご案内</h4><p>受付は午前10時です。入口でご予約名をお知らせください。</p></div></div></div>
+ </div></div><figcaption>同じ文章で、文字の大きさ・行間・左右の余白を比較します。</figcaption></figure>
+ <figure class="option"><h3><b>B</b>余白と行間を示す設計図</h3><div class="art">
+ <div class="ruler-card"><div class="measure-line"><span>左右の余白</span></div><h4>見学のご案内</h4><p>受付は午前10時です。<br>入口でご予約名を<br>お知らせください。</p><div class="tokens"><span>本文16px</span><span>行間1.7倍</span><span>余白16px</span></div></div>
+ </div><figcaption>本文・行間・余白の位置が伝わる表示例です。</figcaption></figure>
+ <figure class="option"><h3><b>C</b>見出し・本文・補足の文字見本</h3><div class="art"><div class="type-sheet">
+ <div><b>見出し</b><p class="title">見学のご案内</p></div><div><b>本文</b><p class="body">受付は午前10時です。入口でご予約名をお知らせください。</p></div><div><b>補足</b><p class="note">所要時間は約30分です。</p></div>
+ </div></div><figcaption>文字の役割ごとに大きさと太さを変え、読む順番を伝えます。</figcaption></figure>
+</div>
+</section>
+<section class="topic" id="diagrams-tables" aria-labelledby="diagrams-tables-title">
+<h2 id="diagrams-tables-title">図解・比較表の扱い</h2>
+<p>図解や比較表は、スマホ画面で拡大せずに読める文字サイズとレイアウトを基準に作成・実装する。列が多い比較表は文字を無理に小さくせず、横スクロールできる仕様にして読みやすさを保つ。</p>
+<div class="options">
+ <figure class="option"><h3><b>A</b>先頭列を固定した横スクロール表</h3><div class="art">
+ <div class="table-scroll" tabindex="0" aria-label="見学方法の比較表。横にスクロールできます"><table class="art-table"><thead><tr><th scope="col">項目</th><th scope="col">平日</th><th scope="col">土曜</th><th scope="col">オンライン</th></tr></thead><tbody><tr><th scope="row">場所</th><td>園内</td><td>園内</td><td>ご自宅</td></tr><tr><th scope="row">所要時間</th><td>約30分</td><td>約30分</td><td>約20分</td></tr><tr><th scope="row">内容</th><td>保育室</td><td>園庭</td><td>画面で案内</td></tr></tbody></table></div><p class="scroll-hint">表の中だけ横にスクロール →</p>
+ </div><figcaption>比較項目は左端に残し、列の多い表も文字の大きさを保ちます。</figcaption></figure>
+ <figure class="option"><h3><b>B</b>条件を絞った縦並びの比較</h3><div class="art"><div class="compare-cards">
+ <section class="compare-card"><h4>平日</h4><dl><dt>場所</dt><dd>園内</dd><dt>所要時間</dt><dd>約30分</dd><dt>内容</dt><dd>保育室を見学</dd></dl></section>
+ <section class="compare-card"><h4>オンライン</h4><dl><dt>場所</dt><dd>ご自宅</dd><dt>所要時間</dt><dd>約20分</dd><dt>内容</dt><dd>画面でご案内</dd></dl></section>
+ </div></div><figcaption>選択肢が少ないときは、同じ項目順で縦に並べて読ませます。</figcaption></figure>
+ <figure class="option"><h3><b>C</b>拡大せずに読めるステップ図</h3><div class="art">
+ <ol class="steps"><li><b>01</b><div><strong>見学を予約する</strong><small>希望日を選ぶ</small></div></li><li><b>02</b><div><strong>入口で受付する</strong><small>ご予約名を伝える</small></div></li><li><b>03</b><div><strong>園内を見学する</strong><small>スタッフがご案内</small></div></li></ol>
+ </div><figcaption>手順は縦に積み、説明や番号を小さくせずに表示します。</figcaption></figure>
+</div>
+</section>
+<section class="topic" id="horizontal-fit" aria-labelledby="horizontal-fit-title">
+<h2 id="horizontal-fit-title">横ズレの防止</h2>
+<p>画面幅からはみ出す要素があると、スクロールするたびにページ全体が左右に揺れて強いストレスになるため、すべての要素を画面幅にきっちり収める。</p>
+<div class="options">
+ <figure class="option"><h3><b>A</b>はみ出した画面と収まった画面</h3><div class="art width-preview"><div class="two">
+ <div class="study"><b>はみ出す</b><div class="phone out"><div class="paper"><h4>見学のご案内</h4><div class="block"></div><div class="chip">見学を申し込む　→</div></div></div></div>
+ <div class="study"><b>画面に収まる</b><div class="phone fit"><div class="paper"><h4>見学のご案内</h4><div class="block"></div><div class="chip">見学を申し込む →</div></div></div></div>
+ </div></div><figcaption>ボタンの右端が切れる例と、画面幅に収まる例を比較します。</figcaption></figure>
+ <figure class="option"><h3><b>B</b>画面幅を示すガイド線</h3><div class="art">
+ <div class="viewport"><div class="bounds"><span>画像</span><span>見出し・説明</span><span>申し込みボタン</span></div><p>画面の幅 ↔</p></div>
+ </div><figcaption>画像・文章・ボタンの左右端を、同じ画面幅の中に収めます。</figcaption></figure>
+ <figure class="option"><h3><b>C</b>長い英数字の折り返し</h3><div class="art">
+ <div class="wrapping"><b>途中で切れる</b><code class="truncate">example.com/mobile/guide/details/consultation-and-reservation/check-availability?step=preview</code></div>
+ <div class="wrapping"><b>枠内で折り返す</b><code class="wrap">example.com/mobile/guide/details/consultation-and-reservation/check-availability?step=preview</code></div>
+ </div><figcaption>長いURLのような文字列も、画面を広げずに読めます。</figcaption></figure>
+</div>
+</section>
+</main>
+</body>
+</html>
