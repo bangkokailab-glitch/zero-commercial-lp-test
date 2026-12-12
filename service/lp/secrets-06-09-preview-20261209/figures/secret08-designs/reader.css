@@ -1,0 +1,24 @@
+:root{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;color:#172f48;line-height:1.65;background:#e9f1f3}
+*{box-sizing:border-box}
+body{margin:0}a{color:#086775}a:focus-visible{outline:3px solid #087581;outline-offset:3px}
+.reader{max-width:740px;margin:auto;min-height:100vh;background:#fff}
+.reader-mast{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#15304c;color:#fff;padding:13px clamp(16px,4vw,34px);font-weight:800;font-size:15px}
+.reader-mast small{color:#f6dc90;font-size:11px;font-weight:700}
+.reader-main{padding:24px clamp(16px,4vw,34px) 32px}
+.reader-kicker{color:#086775;font-size:13px;font-weight:800;margin:0 0 5px}
+h1{font-size:clamp(27px,5.8vw,43px);line-height:1.31;margin:0 0 12px;letter-spacing:-.04em}
+h2{font-size:20px;margin:26px 0 8px;line-height:1.4}
+p{margin:0 0 12px}
+.hero{width:100%;height:clamp(145px,41vw,260px);object-fit:cover;border-radius:10px;display:block;margin:15px 0}
+.reader-action{display:block;width:100%;text-align:center;background:#096979;color:#fff;text-decoration:none;font-weight:800;padding:12px 9px;border-radius:7px;line-height:1.4;min-height:44px}
+.comparison{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:8px}
+.comparison li{border:1px solid #d1e2e5;border-radius:8px;padding:9px 10px 9px 45px;position:relative;background:#f7fbfc}
+.comparison .tag{position:absolute;left:10px;top:10px;font-family:system-ui;background:#14384b;color:#fff;border-radius:5px;font-size:13px;font-weight:800;padding:2px 5px}
+.comparison b{display:block;font-size:15px}
+.comparison span:last-child{font-size:13px;display:block}
+.article-summary{background:#f1f7f7;border-inline-start:4px solid #0d7381;padding:10px 12px;font-size:14px;margin:12px 0}
+.article-list{padding-left:1.3em;margin:8px 0 17px}
+.article-list li{margin:5px 0}
+.lp-image{display:block;width:100%;height:auto}
+.lp-label{margin:0;padding:10px clamp(16px,4vw,34px);font-size:13px;background:#f1f7f7}
+.reader-back{padding:16px;display:block}
