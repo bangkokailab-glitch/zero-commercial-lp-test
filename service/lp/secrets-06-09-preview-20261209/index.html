@@ -1175,46 +1175,28 @@
 #secret #ad-cebu-08 {
   --route-ink:#122945;
   --route-sea:#086975;
-  --route-gold:#f3bd50;
   margin:28px 0 42px;
-  padding:clamp(16px,3.1vw,40px);
+  padding:clamp(12px,2.8vw,36px);
   color:var(--route-ink);
   background:linear-gradient(145deg,#f7fbfc,#e9f3f5);
   border:1px solid #ccdfe4;
   border-radius:12px;
   scroll-margin-top:115px;
 }
-#ad-cebu-08 [hidden] { display:none!important; }
 #ad-cebu-08 figcaption { margin-bottom:18px; }
 #ad-cebu-08 figcaption span { display:block; font-size:14px; font-weight:700; color:var(--route-sea); }
 #ad-cebu-08 figcaption strong { display:block; font-size:clamp(22px,3.4vw,34px); line-height:1.45; margin-top:4px; }
-#ad-cebu-08 .cebu-route-tabs {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:6px;
-  margin-bottom:20px;
-}
-#ad-cebu-08 .cebu-route-tabs button {
-  min-height:44px;
-  padding:7px 4px;
-  font-size:clamp(12px,1.5vw,16px);
-  font-weight:700;
-  background:#fff;
-  color:var(--route-ink);
-  border:1px solid #a4c2c9;
-  border-radius:6px;
-  cursor:pointer;
-}
-#ad-cebu-08 .cebu-route-tabs button[aria-pressed="true"] { color:#fff; background:var(--route-ink); border-color:var(--route-ink); }
-#ad-cebu-08 .cebu-route-tabs button span { color:var(--route-sea); }
-#ad-cebu-08 .cebu-route-tabs button[aria-pressed="true"] span { color:#f7d98b; }
 #ad-cebu-08 .cebu-route-flow {
   display:grid;
-  grid-template-columns:minmax(0,1.12fr) minmax(44px,.30fr) minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) minmax(40px,70px) var(--case-phone-width);
   align-items:center;
-  gap:clamp(4px,2vw,22px);
+  gap:clamp(8px,2vw,22px);
   max-width:780px;
   margin:0 auto;
+  padding:clamp(7px,1.6vw,21px);
+  background:#fff;
+  border:1px solid #cadce0;
+  border-radius:14px;
 }
 #ad-cebu-08 .cebu-route-label {
   display:flex;
@@ -1223,42 +1205,36 @@
   gap:3px;
   padding:5px 0;
   margin-bottom:5px;
-  font-size:clamp(12px,2.1vw,19px);
+  font-size:clamp(14px,2.1vw,19px);
   line-height:1.4;
   font-weight:800;
   border-bottom:1px solid #a8c5cd;
 }
-#ad-cebu-08 .cebu-route-label span { color:#416071; font-size:clamp(10px,1.28vw,13px); white-space:nowrap; }
-#ad-cebu-08 .cebu-route-ad {
-  width:100%;
+#ad-cebu-08 .cebu-route-label span { color:#416071; font-size:clamp(11px,1.28vw,13px); white-space:nowrap; }
+#secret #ad-cebu-08 .cebu-route-ad {
   display:block;
-  padding:0;
+  color:inherit;
+  text-decoration:none;
+}
+#ad-cebu-08 .cebu-route-ad img {
   border:1px solid #b0c8d0;
   border-radius:9px;
-  overflow:hidden;
-  background:var(--route-ink);
-  color:#fff;
-  cursor:pointer;
   box-shadow:0 8px 16px #102e4512;
 }
 #ad-cebu-08 .cebu-route-ad > span {
-  min-height:44px;
-  padding:7px 5px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  font-size:clamp(11px,1.5vw,15px);
-  line-height:1.3;
-  font-weight:700;
+  display:block;
+  padding:9px 0 0;
+  text-align:center;
+  font-size:clamp(13px,1.55vw,16px);
+  line-height:1.45;
 }
-#ad-cebu-08 img { display:block; width:100%; height:auto; margin:0; }
+#ad-cebu-08 .cebu-route-ad:hover > span { text-decoration:underline; }
 #ad-cebu-08 .cebu-route-bridge {
   display:grid;
   gap:6px;
   justify-items:center;
   color:var(--route-sea);
-  font-size:clamp(10px,1.5vw,15px);
+  font-size:clamp(11px,1.5vw,15px);
   font-weight:800;
 }
 #ad-cebu-08 .cebu-route-bridge i {
@@ -1279,52 +1255,42 @@
   border-inline-end:4px solid currentColor;
   transform:translateY(-50%) rotate(45deg);
 }
-#ad-cebu-08 .cebu-route-phone {
-  padding:clamp(5px,.8vw,10px);
-  border-radius:clamp(12px,2.7vw,31px);
-  background:#183049;
-  box-shadow:0 9px 22px #122d4824;
+#ad-cebu-08 img { display:block; width:100%; height:auto; margin:0; }
+#secret #ad-cebu-08 .cebu-route-screen {
+  display:flex;
+  flex-direction:column;
+  padding:5px 4px 0;
+  border-radius:13px;
 }
-#ad-cebu-08 .cebu-route-screen {
-  overflow:hidden;
-  background:#fff;
-  border-radius:clamp(7px,1.9vw,20px);
-}
-#ad-cebu-08 .cebu-route-action { border-top:1px dashed #b4c3c8; }
-#ad-cebu-08 .cebu-route-action > span {
-  display:block;
-  padding:4px 1px 0;
+#ad-cebu-08 .cebu-route-artwork { flex:1 1 0; min-height:0; overflow:hidden; border-radius:5px 5px 0 0; }
+#secret #ad-cebu-08 .cebu-route-artwork img { height:auto!important; }
+#secret #ad-cebu-08 .cebu-route-action {
+  display:grid;
+  place-items:center;
+  flex:none;
+  min-height:44px;
+  margin:8px 4px 5px;
+  padding:5px;
+  color:#fff;
+  background:linear-gradient(#c13b76,#ae2863);
+  border:1px solid #ce4278;
+  border-radius:7px;
+  box-shadow:inset 0 1px 2px #ffffff72, 0 2px 3px #76214424;
   text-align:center;
-  color:#59420e;
-  background:#fff9e9;
-  font-size:clamp(9px,1.3vw,13px);
-  font-weight:700;
-  line-height:1.3;
+  text-decoration:none;
+  font-size:clamp(12px,1.55vw,15px);
+  line-height:1.35;
+  font-weight:800;
 }
 #secret #ad-cebu-08 .cebu-route-note {
   max-width:780px;
-  margin:19px auto 0;
+  margin:16px auto 0;
   font-size:clamp(14px,1.65vw,17px);
   line-height:1.7;
   color:var(--route-ink);
 }
-#ad-cebu-08 .cebu-route-b .cebu-route-flow {
-  grid-template-columns:minmax(0, .85fr) minmax(58px,.28fr) minmax(0,1.15fr);
-  max-width:705px;
-  column-gap:20px;
-  align-items:start;
-}
-#ad-cebu-08 .cebu-route-b .cebu-route-bridge { margin-top:58%; }
-#ad-cebu-08 .cebu-route-b .cebu-route-destination { margin-top:18px; }
-#ad-cebu-08 .cebu-route-c .cebu-route-flow {
-  padding:clamp(8px,2vw,23px);
-  background:#fff;
-  border:1px solid #cadce0;
-  border-radius:14px;
-  grid-template-columns:minmax(0,1fr) minmax(34px,.24fr) minmax(0,1fr);
-}
-#ad-cebu-08 .cebu-route-c .cebu-route-action { outline:3px solid var(--route-gold); outline-offset:-3px; }
-#ad-cebu-08 :is(button,[tabindex]):focus-visible { outline:3px solid #026a82; outline-offset:3px; }
+#ad-cebu-08 :is(a,button):focus-visible { outline:3px solid #026a82; outline-offset:2px; }
+#ad-cebu-08 .cebu-route-action:focus-visible { outline-offset:-4px; }
 #ad-cebu-08 .cebu-route-dialog {
   width:min(92vw,460px);
   max-height:84vh;
@@ -1362,18 +1328,12 @@
   padding:4px 9px;
   cursor:pointer;
 }
-@media(max-width:620px) {
-  #ad-cebu-08 .cebu-route-b .cebu-route-flow {
-    grid-template-columns:minmax(0,1fr);
-    justify-items:center;
-    gap:5px;
-  }
-  #ad-cebu-08 .cebu-route-b :is(.cebu-route-entry,.cebu-route-destination) { width:min(82%,265px); }
-  #ad-cebu-08 .cebu-route-b .cebu-route-bridge { margin-top:5px; height:55px; }
-  #ad-cebu-08 .cebu-route-b .cebu-route-bridge i { width:32px; transform:rotate(90deg); }
-  #ad-cebu-08 .cebu-route-b .cebu-route-destination { margin-top:0; }
-  #ad-cebu-08 .cebu-route-c .cebu-route-flow { gap:4px; }
-  #ad-cebu-08 .cebu-route-c .cebu-route-bridge span { display:none; }
+@media(max-width:780px) {
+  #ad-cebu-08 .cebu-route-flow { grid-template-columns:1fr; justify-items:center; gap:12px; }
+  #ad-cebu-08 :is(.cebu-route-entry,.cebu-route-destination) { width:var(--case-phone-width); max-width:100%; }
+  #ad-cebu-08 .r2-device-slot { max-width:100%; }
+  #ad-cebu-08 .cebu-route-bridge { height:54px; }
+  #ad-cebu-08 .cebu-route-bridge i { width:32px; transform:rotate(90deg); }
 }
 </style>
 </head>
@@ -1825,55 +1785,23 @@
 <p>広告側で約束したことをLPの最初の画面でそのまま受け止めるだけで、直帰率は大きく下がります。</p>
 <p>※直帰率とは、ページを開いたあと、一定時間の滞在や申し込みなどの行動を起こさず、そのまま離脱した割合。</p>
 
-<figure id="ad-cebu-08" class="cebu-route" data-layout-demo="ad" aria-labelledby="cebu-route-title">
+<figure id="ad-cebu-08" class="cebu-route case-example" aria-labelledby="cebu-route-title">
 <figcaption><span>留学比較.comの制作事例</span><strong id="cebu-route-title">広告で気になった情報が、LPを開いてすぐ見つかる</strong></figcaption>
-<div class="cebu-route-tabs" role="group" aria-label="広告の3案を切り替える" data-layout-controls hidden><button type="button" data-layout-choice="a" aria-controls="ad-cebu-08-a" aria-pressed="true"><span>A</span> 比較を前面に</button><button type="button" data-layout-choice="b" aria-controls="ad-cebu-08-b" aria-pressed="false"><span>B</span> 留学生活から</button><button type="button" data-layout-choice="c" aria-controls="ad-cebu-08-c" aria-pressed="false"><span>C</span> 選び方を提示</button></div>
-<div class="cebu-route-panel cebu-route-a" id="ad-cebu-08-a" data-layout-panel="a">
 <div class="cebu-route-flow">
 <div class="cebu-route-entry"><span class="cebu-route-label">広告バナー<span>作例</span></span>
-<button class="cebu-route-ad" type="button" data-cebu-open hidden aria-haspopup="dialog" aria-controls="cebu-lp-dialog" title="左右で見る">
-<img width="1080" height="1080" alt="留学目的別に、語学学校を徹底比較" src="figures/demo78/cebu-ad-flow-a.webp" decoding="async" loading="lazy"><span>バナーを押してLPを見る <span aria-hidden="true">↗</span></span>
-</button>
-<noscript><img width="1080" height="1080" alt="留学目的別に、語学学校を徹底比較" src="figures/demo78/cebu-ad-flow-a.webp" loading="lazy"></noscript></div>
+<a class="cebu-route-ad" data-cebu-open href="figures/demo78/cebu-opening-original-1080.webp">
+<img width="1080" height="1080" alt="フィリピン・セブ島。自分に合う語学学校を探そう。" src="figures/demo78/cebu-ad-flow-b.webp" decoding="async" loading="lazy"><span>バナーを押してLPを見る</span>
+</a></div>
 <div class="cebu-route-bridge" aria-hidden="true"><span>クリック</span><i></i></div>
 <div class="cebu-route-destination"><span class="cebu-route-label">LP<span>制作実績</span></span>
-<div class="cebu-route-phone"><div class="cebu-route-screen">
-<img width="1080" height="1695" alt="留学比較.comのファーストビュー。フィリピン・セブ島の語学学校を徹底比較。ヘッダーに電話と資料請求ボタン。" src="figures/demo78/cebu-fv-original-1080.webp" decoding="async" loading="lazy">
-<div class="cebu-route-action"><span>LP内の資料請求ボタン</span><img width="1080" height="226" alt="資料請求・お問い合わせはこちら" src="figures/demo78/cebu-cta-original-1080.webp" decoding="async" loading="lazy"></div>
-</div></div></div>
+<div class="r2-device-slot"><div class="r2-handset"><div class="r2-screen cebu-route-screen">
+<div class="cebu-route-artwork">
+<img width="1080" height="3362" alt="留学比較.comのファーストビュー。フィリピン・セブ島の語学学校を徹底比較。ヘッダーに電話と資料請求ボタン。" src="figures/demo78/cebu-opening-original-1080.webp" decoding="async" loading="lazy">
 </div>
-<p class="cebu-route-note">広告で「留学目的別」を伝え、LPでも語学学校の比較から始める。</p>
-</div><div class="cebu-route-panel cebu-route-b" id="ad-cebu-08-b" data-layout-panel="b" hidden>
-<div class="cebu-route-flow">
-<div class="cebu-route-entry"><span class="cebu-route-label">広告バナー<span>作例</span></span>
-<button class="cebu-route-ad" type="button" data-cebu-open hidden aria-haspopup="dialog" aria-controls="cebu-lp-dialog" title="上から順に見る">
-<img width="1080" height="1080" alt="自分に合う、語学学校を探そう" src="figures/demo78/cebu-ad-flow-b.webp" decoding="async" loading="lazy"><span>バナーを押してLPを見る <span aria-hidden="true">↗</span></span>
-</button>
-<noscript><img width="1080" height="1080" alt="自分に合う、語学学校を探そう" src="figures/demo78/cebu-ad-flow-b.webp" loading="lazy"></noscript></div>
-<div class="cebu-route-bridge" aria-hidden="true"><span>クリック</span><i></i></div>
-<div class="cebu-route-destination"><span class="cebu-route-label">LP<span>制作実績</span></span>
-<div class="cebu-route-phone"><div class="cebu-route-screen">
-<img width="1080" height="1695" alt="留学比較.comのファーストビュー。フィリピン・セブ島の語学学校を徹底比較。ヘッダーに電話と資料請求ボタン。" src="figures/demo78/cebu-fv-original-1080.webp" decoding="async" loading="lazy">
-<div class="cebu-route-action"><span>LP内の資料請求ボタン</span><img width="1080" height="226" alt="資料請求・お問い合わせはこちら" src="figures/demo78/cebu-cta-original-1080.webp" decoding="async" loading="lazy"></div>
-</div></div></div>
+<a class="cebu-route-action" data-cebu-open data-cebu-request href="figures/demo78/cebu-opening-original-1080.webp">資料請求・お問い合わせはこちら</a>
+</div></div></div></div>
 </div>
 <p class="cebu-route-note">学校生活のイメージから、自分に合う語学学校を探すページへつなぐ。</p>
-</div><div class="cebu-route-panel cebu-route-c" id="ad-cebu-08-c" data-layout-panel="c" hidden>
-<div class="cebu-route-flow">
-<div class="cebu-route-entry"><span class="cebu-route-label">広告バナー<span>作例</span></span>
-<button class="cebu-route-ad" type="button" data-cebu-open hidden aria-haspopup="dialog" aria-controls="cebu-lp-dialog" title="資料請求までを見る">
-<img width="1080" height="1080" alt="費用・授業・学校生活から、目的に合う学校を比較" src="figures/demo78/cebu-ad-flow-c.webp" decoding="async" loading="lazy"><span>バナーを押してLPを見る <span aria-hidden="true">↗</span></span>
-</button>
-<noscript><img width="1080" height="1080" alt="費用・授業・学校生活から、目的に合う学校を比較" src="figures/demo78/cebu-ad-flow-c.webp" loading="lazy"></noscript></div>
-<div class="cebu-route-bridge" aria-hidden="true"><span>クリック</span><i></i></div>
-<div class="cebu-route-destination"><span class="cebu-route-label">LP<span>制作実績</span></span>
-<div class="cebu-route-phone"><div class="cebu-route-screen">
-<img width="1080" height="1695" alt="留学比較.comのファーストビュー。フィリピン・セブ島の語学学校を徹底比較。ヘッダーに電話と資料請求ボタン。" src="figures/demo78/cebu-fv-original-1080.webp" decoding="async" loading="lazy">
-<div class="cebu-route-action"><span>LP内の資料請求ボタン</span><img width="1080" height="226" alt="資料請求・お問い合わせはこちら" src="figures/demo78/cebu-cta-original-1080.webp" decoding="async" loading="lazy"></div>
-</div></div></div>
-</div>
-<p class="cebu-route-note">費用や授業で学校を比べたい人が、資料請求まで迷わず進める。</p>
-</div>
 <dialog id="cebu-lp-dialog" class="cebu-route-dialog" aria-labelledby="cebu-dialog-title">
 <div class="cebu-route-dialog-bar"><strong id="cebu-dialog-title">留学比較.com｜LP冒頭</strong><form method="dialog"><button type="submit" autofocus aria-label="見本を閉じる">閉じる ×</button></form></div>
 <img width="1080" height="3362" data-cebu-src="figures/demo78/cebu-opening-original-1080.webp" alt="留学比較.comの掲載当時の画面。冒頭の語学学校比較から、資料請求・お問い合わせボタンまで。">
@@ -2145,5 +2073,5 @@
  });
 })();
 </script>
-<script src="figures/demo78/cebu-ad-flow.js" defer></script>
+<script src="figures/demo78/cebu-final.js" defer></script>
 </body></html>
