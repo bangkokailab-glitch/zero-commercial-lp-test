@@ -131,42 +131,173 @@
     </style><script defer src="layout/production-runtime.js"></script>
 <script defer src="layout/secrets-closing-25-20261129.js"></script>
 <script defer src="layout/confirmed-mobile-boards-20261130.js"></script><link rel="stylesheet" href="figures/refine06/refine.css"><script src="figures/refine06/refine.js" defer></script><link rel="stylesheet" href="figures/secret06-v2/secret06.css?r=15"><style id="secret-06-typefaces-style">
-#secret-06 .s69-typefaces{margin:12px 0 24px;padding:clamp(12px,2.4vw,28px);background:#faf4f6;color:#213039;text-align:left}
-#secret-06 .typeface-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.55vw,20px);align-items:end}
-#secret-06 .typeface-examples figure{margin:0;min-width:0}
-#secret-06 .typeface-examples figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .6em;margin:0 0 8px;color:#213039;text-align:left;font-size:clamp(12px,1.4vw,15px);line-height:1.5}
-#secret-06 .typeface-examples figcaption strong{color:#05666f;font-size:clamp(15px,2vw,21px);font-weight:800}
-#secret-06 .typeface-examples img{display:block;width:100%;height:auto;aspect-ratio:951/597;margin:0;pointer-events:none}
-#secret-06 .s69-typefaces .typeface-swipe-hint{display:none}
-#secret-06 .typeface-table{width:100%;margin:clamp(10px,1.6vw,20px) 0 0;border-collapse:collapse;table-layout:fixed;color:#213039}
-#secret-06 .typeface-table col:first-child{width:18%}
-#secret-06 .typeface-table thead th{padding:0;border:0}
-#secret-06 .typeface-table .visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#secret-06 .typeface-table tbody th,#secret-06 .typeface-table td{border:1px solid #41878a;padding:clamp(7px,1.4vw,18px);vertical-align:middle;font-size:var(--secret06-text,1rem);line-height:1.65;word-break:auto-phrase;overflow-wrap:anywhere;white-space:normal}
-#secret-06 .typeface-table tbody th{background:#267d7e;color:#fff;font-weight:800;text-align:center}
-#secret-06 .typeface-table tbody tr+tr th{border-top-color:#e7f4f3}
-#secret-06 .typeface-table td{background:#fff;text-align:left}
-#secret-06 .s69-typefaces .typeface-note{margin:10px 0 0;font-size:clamp(13px,1.35vw,16px);line-height:1.65;color:#213039;text-align:left}
-@media(max-width:767px){
- #secret-06 .s69-typefaces .typeface-swipe-hint{display:block;margin:0 0 6px;color:#176b73;text-align:right;font-weight:700;font-size:13px;line-height:1.5}
- #secret-06 .typeface-examples{
+#secret-06 .s69-typefaces {
+ margin:12px 0 24px;
+ padding:clamp(12px,2.4vw,28px);
+ background:#faf4f6;
+ color:#213039;
+ text-align:left;
+}
+#secret-06 .typeface-examples {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:0 clamp(8px,1.55vw,20px);
+}
+#secret-06 .typeface-card { min-width:0; }
+#secret-06 .typeface-card-title {
+ display:flex;
+ flex-wrap:wrap;
+ align-items:baseline;
+ align-content:start;
+ gap:0 .6em;
+ margin:0 0 8px;
+ font-size:clamp(12px,1.4vw,15px);
+ line-height:1.5;
+}
+#secret-06 .typeface-card-title strong {
+ color:#05666f;
+ font-size:clamp(15px,2vw,21px);
+ font-weight:800;
+}
+#secret-06 .typeface-card-art img {
+ display:block;
+ width:100%;
+ height:auto;
+ margin:0;
+ pointer-events:none;
+}
+#secret-06 .typeface-table {
+ color:#213039;
+ font-size:var(--secret06-text,1rem);
+ line-height:1.7;
+}
+#secret-06 .typeface-table th {
+ font-family:var(--zero-shingo-bold);
+ font-weight:700;
+ text-align:left;
+}
+#secret-06 .typeface-table td {
+ font-size:var(--secret06-text,1rem);
+ line-height:1.65;
+ text-align:left;
+ overflow-wrap:anywhere;
+}
+#secret-06 .s69-typefaces .typeface-note {
+ margin:10px 0 0;
+ font-size:clamp(13px,1.35vw,16px);
+ line-height:1.65;
+ color:#213039;
+ text-align:left;
+}
+#secret-06 .s69-typefaces .typeface-swipe-hint { display:none; }
+@media(min-width:768px) {
+ #secret-06 .typeface-card {
+  display:grid;
+  grid-row:span 4;
+  grid-template-rows:subgrid;
+ }
+ #secret-06 .typeface-table,
+ #secret-06 .typeface-table tbody { display:contents; }
+ #secret-06 .typeface-table colgroup { display:none; }
+ #secret-06 .typeface-table tr {
+  display:block;
+  padding:12px 0;
+  border-bottom:1px solid #c4d8d9;
+ }
+ #secret-06 .typeface-table tr:first-child { margin-top:5px; }
+ #secret-06 .typeface-table :is(th,td) {
+  display:block;
+  padding:0;
+  border:0;
+  background:transparent;
+ }
+ #secret-06 .typeface-table th {
+  margin-block-end:4px;
+  color:#076975;
+  font-size:14px;
+ }
+}
+@media(max-width:767px) {
+ #secret-06 .s69-typefaces .typeface-swipe-hint {
+  display:block;
+  margin:0 0 8px;
+  color:#176b73;
+  text-align:right;
+  font-weight:700;
+  font-size:13px;
+  line-height:1.5;
+ }
+ #secret-06 .typeface-examples {
   grid-template-columns:none;
   grid-auto-flow:column;
   grid-auto-columns:90%;
   gap:10px;
+  align-items:start;
+  padding-block-end:6px;
   overflow-x:auto;
   overscroll-behavior-inline:contain;
   scroll-snap-type:x mandatory;
-  align-items:end;
  }
- #secret-06 .typeface-examples figure{scroll-snap-align:start}
- #secret-06 .typeface-examples:focus-visible{outline:2px solid #176b73;outline-offset:2px}
- #secret-06 .typeface-table col:first-child{width:25%}
- #secret-06 .typeface-table tbody :is(th,td){padding-inline:5px}
- #secret-06 .typeface-table tbody th span{display:block}
- #secret-06 .typeface-table :is(th,td){overflow-wrap:anywhere}
+ #secret-06 .typeface-examples:focus-visible {
+  outline:2px solid #176b73;
+  outline-offset:2px;
+ }
+ #secret-06 .typeface-card {
+  display:flex;
+  flex-direction:column;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+  overflow:hidden;
+  border-radius:8px;
+  background:#fff;
+  outline:1px solid #b58b31;
+  outline-offset:-1px;
+ }
+ #secret-06 .typeface-card-title {
+  flex-wrap:nowrap;
+  gap:8px;
+  align-items:center;
+  padding:9px 10px;
+  margin:0;
+  border-bottom:1px solid #d5ad57;
+  background:#092550;
+  color:#fff;
+  font-size:14px;
+ }
+ #secret-06 .typeface-card-title strong {
+  flex-shrink:0;
+  border-radius:4px;
+  padding:3px 7px;
+  background:#f4dda3;
+  color:#372b17;
+  font-size:13px;
+  white-space:nowrap;
+ }
+ #secret-06 .typeface-table {
+  width:calc(100% - 20px);
+  margin:10px 10px 11px;
+  border-collapse:collapse;
+  table-layout:fixed;
+  line-height:1.6;
+ }
+ #secret-06 .typeface-table :is(th,td) {
+  padding:7px 8px;
+  border:1px solid #cbd4e0;
+  vertical-align:top;
+  width:auto;
+  white-space:normal;
+ }
+ #secret-06 .typeface-table col.typeface-topic { width:33%; }
+ #secret-06 .typeface-table th {
+  background:#edf2f9;
+  color:#153961;
+  font-size:14px;
+ }
+ #secret-06 .typeface-table td {
+  background:#fff;
+  color:#102744;
+ }
 }
-
 </style>
 <style id="secret-06-visual-layout">
 
@@ -499,8 +630,6 @@
 
 </style>
 <style id="secret-06-full-width-art">
-#secret-06 .typeface-examples{align-items:start}
-#secret-06 .typeface-examples img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
 #secret :is(.ref-zoom,.demo78-image-link),#secret :is(.ref-zoom,.demo78-image-link) img{cursor:default}
 #secret #secret-06 #table-review-06 .r2-adopted-comparison :is(th,td){color:#102944}
 #secret #secret-06 #table-review-06 .r2-adopted-comparison :is(th,.compare-recommended){
@@ -961,9 +1090,6 @@
 }
 </style>
 <style id="secret-06-desktop-comparisons">
-#secret-06 .typeface-desktop-label {
- display:none;
-}
 #secret-06 :is(#case06-tender-03,#secret-06-typefaces,#diagram-review-06-title) {
  scroll-margin-top:88px;
 }
@@ -980,52 +1106,6 @@
   row-gap:0;
   min-width:0;
   margin:0;
- }
-}
-@media(min-width:768px) {
- #secret-06 .s69-typefaces {
-  --typeface-column-gap:clamp(8px,1.55vw,20px);
- }
- #secret-06 .typeface-examples {
-  column-gap:var(--typeface-column-gap);
- }
- #secret-06 .typeface-table {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  column-gap:var(--typeface-column-gap);
-  margin-block-start:5px;
- }
- #secret-06 .typeface-table colgroup {
-  display:none;
- }
- #secret-06 .typeface-table :is(thead,tbody th) {
-  position:absolute;
-  width:1px;
-  height:1px;
-  margin:-1px;
-  padding:0;
-  border:0;
-  overflow:hidden;
-  clip-path:inset(50%);
-  white-space:nowrap;
- }
- #secret-06 .typeface-table :is(tbody,tbody tr) {
-  display:contents;
- }
- #secret-06 .typeface-table td {
-  padding:12px 0;
-  border:0;
-  border-bottom:1px solid #c4d8d9;
-  background:transparent;
-  line-height:1.7;
- }
- #secret-06 .typeface-desktop-label {
-  display:block;
-  margin-block-end:4px;
-  color:#076975;
-  font-family:var(--zero-shingo-bold);
-  font-size:14px;
-  font-weight:700;
  }
 }
 </style>
@@ -1212,40 +1292,30 @@
 
 <p>フォントの選び方も、商材の印象と読みやすさを左右します。</p>
 <section class="s69-typefaces" id="secret-06-typefaces" aria-label="ゴシック体と明朝体の比較">
-<p class="typeface-swipe-hint" id="typeface-swipe-hint">画像は左右にスワイプできます <span aria-hidden="true">↔</span></p>
-<div class="typeface-examples" role="region" aria-label="書体の画像見本" aria-describedby="typeface-swipe-hint" tabindex="0">
-<figure>
-<figcaption><strong>ゴシック体</strong><span>採用支援LP（ラフ案）</span></figcaption>
+<p class="typeface-swipe-hint" id="typeface-swipe-hint">画像と解説は左右にスワイプできます <span aria-hidden="true">↔</span></p>
+<div class="typeface-examples" role="region" aria-label="書体の見本と解説" aria-describedby="typeface-swipe-hint" tabindex="0">
+<article class="typeface-card" aria-labelledby="typeface-example-title-1">
+<header class="typeface-card-title" id="typeface-example-title-1"><strong>ゴシック体</strong><span>採用支援LP（ラフ案）</span></header>
+<div class="typeface-card-art">
 <img src="figures/typefaces/recruiting-full.webp" alt="採用支援LPのラフ案。『採用してから育てる、を変える。』を太いゴシック体で表示。" width="1585" height="992" loading="lazy" decoding="async">
-</figure>
-<figure>
-<figcaption><strong>明朝体</strong><span>ファミリーオフィスLP</span></figcaption>
+</div>
+<table class="typeface-table" role="table" aria-labelledby="typeface-example-title-1"><colgroup><col class="typeface-topic"><col></colgroup><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">特徴</th><td role="cell">太い線で輪郭がはっきりし、「変える。」の勢いが伝わります。</td></tr>
+<tr role="row"><th role="rowheader" scope="row">向いている用途</th><td role="cell">視認性が高く、スマホ閲覧やBtoB・日用品・IT系商材に適している</td></tr>
+</tbody></table>
+</article>
+<article class="typeface-card" aria-labelledby="typeface-example-title-2">
+<header class="typeface-card-title" id="typeface-example-title-2"><strong>明朝体</strong><span>ファミリーオフィスLP</span></header>
+<div class="typeface-card-art">
 <img src="figures/typefaces/advisory-full.png" alt="ファミリーオフィスLPのファーストビュー。『経営者の、その先を設計する。』を明朝体で表示。" width="1440" height="750" loading="lazy" decoding="async">
 <img src="figures/typefaces/advisory-issues-start.png" alt="続きの見出し。相談先はある。それでも、最後の判断は自分に残る。" width="1440" height="151" loading="lazy" decoding="async">
-</figure>
 </div>
-<table class="typeface-table" role="table" aria-label="ゴシック体と明朝体の比較">
-<colgroup><col><col><col></colgroup>
-<thead role="rowgroup">
-<tr role="row">
-<th scope="col" role="columnheader"><span class="visually-hidden">比較項目</span></th>
-<th scope="col" role="columnheader"><span class="visually-hidden">ゴシック体 採用支援LP（ラフ案）</span></th>
-<th scope="col" role="columnheader"><span class="visually-hidden">明朝体 ファミリーオフィスLP</span></th>
-</tr>
-</thead>
-<tbody role="rowgroup">
-<tr role="row">
-<th scope="row" role="rowheader">特徴</th>
-<td role="cell"><span class="typeface-desktop-label" aria-hidden="true">特徴</span>太い線で輪郭がはっきりし、「変える。」の勢いが伝わります。</td>
-<td role="cell"><span class="typeface-desktop-label" aria-hidden="true">特徴</span>縦横の線の強弱が、「その先を設計する。」に落ち着きと品格を添えます。</td>
-</tr>
-<tr role="row">
-<th scope="row" role="rowheader">向いて<span>いる用途</span></th>
-<td role="cell"><span class="typeface-desktop-label" aria-hidden="true">向いている用途</span>視認性が高く、スマホ閲覧やBtoB・日用品・IT系商材に適している</td>
-<td role="cell"><span class="typeface-desktop-label" aria-hidden="true">向いている用途</span>上品さや信頼感、高級感を伝えたい美容・医療・高単価商材の見出しに向いている</td>
-</tr>
-</tbody>
-</table>
+<table class="typeface-table" role="table" aria-labelledby="typeface-example-title-2"><colgroup><col class="typeface-topic"><col></colgroup><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row">特徴</th><td role="cell">縦横の線の強弱が、「その先を設計する。」に落ち着きと品格を添えます。</td></tr>
+<tr role="row"><th role="rowheader" scope="row">向いている用途</th><td role="cell">上品さや信頼感、高級感を伝えたい美容・医療・高単価商材の見出しに向いている</td></tr>
+</tbody></table>
+</article>
+</div>
 <p class="typeface-note">※本文まで細い明朝体にするとスマホでは読みにくくなるため注意する</p>
 </section>
 <p>また、秘訣04で解説したスキャンライン<span class="zero-fullwidth-bracket">（</span>見出しや図解などで全体像が伝わる設計<span class="zero-fullwidth-bracket">）</span>を機能させるには、大見出し・小見出し・本文の文字サイズ差をはっきりつけることが重要です。</p>
