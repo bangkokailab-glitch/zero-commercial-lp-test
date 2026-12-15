@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-15",
   "html_pages": [
     "service/lp/ai-rewrite-before-merge-20261030.html",
     "service/lp/index.html",
@@ -7,7 +7,8 @@
     "service/lp/secrets-06-09-preview-20261209/comparison-options/index.html",
     "service/lp/secrets-06-09-preview-20261209/frame-options/index.html",
     "service/lp/secrets-06-09-preview-20261209/index.html",
-    "service/lp/secrets-06-09-preview-20261209/lp-style-options/index.html"
+    "service/lp/secrets-06-09-preview-20261209/lp-style-options/index.html",
+    "service/lp/seo-kw-test-20261214/index.html"
   ],
   "official_form": "https://zero-s.jp/service/lp/contact/"
 }
